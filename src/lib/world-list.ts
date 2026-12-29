@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { OPEN_THEMES, THEME_IDS, type ThemeId } from "@/themes/registry";
+import { GOAL, OPEN_THEMES, THEME_IDS, type ThemeId } from "@/themes/registry";
 
 const NONE: readonly ThemeId[] = [];
 
@@ -10,13 +10,13 @@ export function parseWorlds(value: string | null): readonly ThemeId[] {
   return THEME_IDS.filter((id) => names.has(id));
 }
 
-/** True once all six open worlds are in the list. The hidden one doesn't count. */
+/** True once six open worlds are in the list. The hidden one doesn't count. */
 export function hasAllSix(list: readonly ThemeId[]): boolean {
-  return OPEN_THEMES.every((id) => list.includes(id));
+  return countOpen(list) === GOAL;
 }
 
 export function countOpen(list: readonly ThemeId[]): number {
-  return OPEN_THEMES.filter((id) => list.includes(id)).length;
+  return Math.min(GOAL, OPEN_THEMES.filter((id) => list.includes(id)).length);
 }
 
 /** A list of worlds that the browser remembers, such as the ones whose game was played. */

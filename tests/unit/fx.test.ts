@@ -132,7 +132,7 @@ describe("cursors", () => {
   it("has a file for every cursor in the stylesheet", () => {
     const css = readFileSync("src/components/fx/cursors.css", "utf8");
     const files = [...css.matchAll(/url\((\/cursors\/[^)]+)\)/g)].map((match) => match[1]);
-    expect(new Set(files).size).toBe(14);
+    expect(new Set(files).size).toBe(16);
     for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
   });
 });
@@ -206,4 +206,14 @@ describe("sound", () => {
     play("tap");
     expect(sources).toHaveLength(perTap * 9);
   });
+});
+
+describe("animations", () => {
+  it.each(["src/components/companion/companion.css", "src/themes/portrait.css", "src/components/scenes/scenes.css", "src/components/playground/playground.css"])(
+    "%s never uses the same name for two animations",
+    (file) => {
+      const names = [...readFileSync(file, "utf8").matchAll(/@keyframes ([\w-]+)/g)].map((match) => match[1]);
+      expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([]);
+    },
+  );
 });

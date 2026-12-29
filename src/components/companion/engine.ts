@@ -47,7 +47,7 @@ export interface EngineOptions {
   lines: Lines;
   /** Extra hellos that point at a secret, while there is one left. */
   hints: () => readonly string[];
-  /** The character that joins after all six games. */
+  /** The character that joins after six games. */
   second: boolean;
   still: boolean;
 }
@@ -62,12 +62,14 @@ const DRAG_START = 6;
 const RUN_SPEED = 440;
 const TRAVEL_SPEED = 1500;
 const IDLE_ACT_AFTER = 8000;
-const SPECIAL_MS: Record<ThemeId, number> = { titan: 1100, note: 1800, gate: 1200, sword: 1150, ninja: 1760, saiyan: 1700, pirate: 1100 };
+const SPECIAL_MS: Record<ThemeId, number> = { titan: 1100, note: 1800, gate: 1200, sword: 1150, ninja: 1760, saiyan: 1700, pirate: 1100, element: 1700 };
 /** The second characters have abilities of their own. */
-const SKILL_MS: Record<ThemeId, number> = { titan: 1300, note: 2400, gate: 1900, sword: 1200, ninja: 1500, saiyan: 1800, pirate: 1400 };
-const SHOUTS: Record<ThemeId, Face> = { titan: "shout", note: "happy", gate: "surprised", sword: "shout", ninja: "shout", saiyan: "shout", pirate: "shout" };
+const SKILL_MS: Record<ThemeId, number> = { titan: 1300, note: 2400, gate: 1900, sword: 1200, ninja: 1500, saiyan: 1800, pirate: 1400, element: 1700 };
+const SHOUTS: Record<ThemeId, Face> = { titan: "shout", note: "happy", gate: "surprised", sword: "shout", ninja: "shout", saiyan: "shout", pirate: "shout", element: "happy" };
+/** Worlds where the character floats back down and glides home. */
+const GLIDES: ReadonlySet<ThemeId> = new Set(["pirate", "element"]);
 /** How long after release each theme starts its way home, if it has not settled before. */
-const AIR_MS: Record<ThemeId, number> = { titan: 950, note: 950, gate: 2100, sword: 2100, ninja: 2100, saiyan: 1900, pirate: 1100 };
+const AIR_MS: Record<ThemeId, number> = { titan: 950, note: 950, gate: 2100, sword: 2100, ninja: 2100, saiyan: 1900, pirate: 1100, element: 1100 };
 
 /**
  * Moves the character. One animation frame loop runs only while something is moving;
@@ -522,14 +524,14 @@ export class CompanionEngine {
       if (theme === "titan") target = 70 + 62 * this.swing() ** 2;
       else if (theme === "note") target = 72 + Math.sin(this.clock * 9) * 10;
       else if (theme === "saiyan") target = 34 + Math.sin(this.clock * 7) * 5;
-      else if (theme === "pirate") target = 22 + Math.sin(this.clock * 5) * 7;
+      else if (GLIDES.has(theme)) target = 22 + Math.sin(this.clock * 5) * 7;
       else if (theme === "sword") target = 3;
     }
     if (target > 0) {
       this.lift = follow(this.lift, target, 9, dt);
       this.fall = 0;
     } else if (this.lift > 0) {
-      const gentle = this.options.theme === "note" || this.options.theme === "saiyan" || this.options.theme === "pirate";
+      const gentle = this.options.theme === "note" || this.options.theme === "saiyan" || GLIDES.has(this.options.theme);
       this.fall = Math.min(this.fall + (gentle ? 700 : 2200) * dt, gentle ? 260 : 1400);
       this.lift -= this.fall * dt;
       if (this.lift <= 0) {
@@ -605,7 +607,7 @@ export class CompanionEngine {
       this.body.rot = follow(this.body.rot, Math.round(this.body.rot / 360) * 360, 12, dt);
       this.setPose("land");
     }
-    const saved = this.modeMs > AIR_MS[theme] && (theme === "titan" || theme === "note" || theme === "pirate");
+    const saved = this.modeMs > AIR_MS[theme] && (theme === "titan" || theme === "note" || GLIDES.has(theme));
     if (this.settledMs > 420 || this.modeMs > AIR_MS[theme] + 900 || saved) this.startReturn();
   }
 
@@ -619,7 +621,7 @@ export class CompanionEngine {
     this.body.vx = 0;
     this.body.vy = 0;
     this.body.spin = 0;
-    if (theme === "titan" || theme === "note" || theme === "pirate") {
+    if (theme === "titan" || theme === "note" || GLIDES.has(theme)) {
       const home = homeX(this.layout, this.progress);
       if (Math.abs(home - this.from.x) > 20) this.facing = Math.sign(home - this.from.x);
       this.setPose("travel");
@@ -671,7 +673,7 @@ export class CompanionEngine {
         this.squash = { value: 0.78, speed: 0 };
         this.arrive();
       }
-    } else if (theme === "note" || theme === "pirate") {
+    } else if (theme === "note" || GLIDES.has(theme)) {
       const length = clamp(Math.hypot(homeAt - from.x, floor - from.y) * 1.7, 900, 1900);
       const t = clamp(modeMs / length, 0, 1);
       const u = easeInOut(t);

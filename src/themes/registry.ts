@@ -1,6 +1,8 @@
 /** The worlds anyone can visit. */
-export const OPEN_THEMES = ["titan", "note", "gate", "sword", "ninja", "saiyan"] as const;
-/** Opens once all of Kareem's forms from the other worlds have been found. */
+export const OPEN_THEMES = ["titan", "note", "gate", "sword", "ninja", "saiyan", "element"] as const;
+/** How many forms, or games, bring the reward. Any six of the open worlds will do. */
+export const GOAL = 6;
+/** Opens once six of Kareem's forms have been found. */
 export const SECRET_THEME = "pirate" as const;
 export const THEME_IDS = [...OPEN_THEMES, SECRET_THEME] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
@@ -155,6 +157,27 @@ export const THEMES: Record<ThemeId, Theme> = {
     toy: { title: "Charge the beam", how: "Hold the button, or hold Space, to raise your power level. Let go to fire." },
     photoHint: "Click to power up",
     photoDone: "Power level 9,001. I liked that suit",
+  },
+  element: {
+    id: "element",
+    series: "Fourfold",
+    short: "Fourfold",
+    kanji: "四つの力",
+    bar: "#d7ebe0",
+    swatch: ["#d7ebe0", "#1f6a5a", "#e2683a"],
+    hero: "Wind, water, stone and fire, plus one engineer to keep them in balance.",
+    lines: {
+      about: "Where the four roads meet.",
+      experience: "The path so far, newest stone first.",
+      projects: "Built with a bit of everything.",
+      skills: "What I carry in the pack.",
+      play: "Every element has one that balances it.",
+      contact: "Leave a letter. The courier passes daily.",
+    },
+    cast: ["Juniper", "Nana Clay", "Quarta"],
+    toy: { title: "Keep the balance", how: "Wind wears down stone, stone holds back water, water puts out fire and fire uses up wind. Pick the element that balances the one you see." },
+    photoHint: "Click to call the elements",
+    photoDone: "All four at once. Click to let go",
   },
   pirate: {
     id: "pirate",

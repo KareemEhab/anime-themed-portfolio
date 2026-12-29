@@ -2,9 +2,9 @@
 
 Live at [anime-themed-portfolio-rho.vercel.app](https://anime-themed-portfolio-rho.vercel.app).
 
-My portfolio, set in six anime worlds. Pick one and the whole site changes with it: colors, font, background, cursor, sounds, windows, and a small character that follows you down the page.
+My portfolio, set in six anime worlds and one I made up. Pick one and the whole site changes with it: colors, font, background, cursor, sounds, windows, and a small character that follows you down the page.
 
-![The six worlds side by side](./docs/worlds.webp)
+![The worlds side by side](./docs/worlds.webp)
 
 Here is what changing worlds looks like:
 
@@ -12,7 +12,7 @@ Here is what changing worlds looks like:
 
 Click my photo and it turns into that world's version of me:
 
-![My photo and its six versions: titan, death god, time traveler, swordsman, ninja and super saiyan](./docs/forms.webp)
+![My photo and its versions: titan, death god, time traveler, swordsman, ninja, super saiyan and keeper of the elements](./docs/forms.webp)
 
 ## The worlds
 
@@ -24,18 +24,33 @@ Click my photo and it turns into that world's version of me:
 | Sword Art Online | A tunnel of light | Link start, then I'm a swordsman with two swords | Fight a boss with combos |
 | Naruto | A smoke bomb | Smoke clears and there's a giant fox behind me | Repeat the hand signs |
 | Dragon Ball | An energy blast | Golden aura, golden hair, one ruined suit | Hold to charge, let go to fire |
+| Fourfold | Four colors close in and turn | Wind, water, stone and fire gather around me | Pick the element that balances the one you see |
+
+Fourfold is an original world about the four elements, with its own valley and people.
 
 Each world also has a small game in the Play section. Click the photo again to turn it back.
 
 The background reacts when the photo changes. The giant leans over the wall and roars, and the dragon flies circles around the frame.
 
-The world picker keeps track of which of the six versions you have found. Find them all and a seventh world opens. I won't say which one.
+The world picker keeps track of which versions you have found. Find any six and a hidden world opens. I won't say which one.
 
 The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind. They have several lines for every moment and never say the same one twice in a row.
 
-Every world has a small game in the Play section. Play all six and a second character joins in each world, with its own ability and lines: a small titan, a detective, a lab member, a fencer, a scroll ninja, an alien warrior or a shark first mate. A button in the dock switches between the two. The second characters are original: Bryn, Fern, Pim, Tilda, Suzu, Bo and Nell.
+The character changes along with the photo. Rook turns into Cairn, a giant of stone and moss, and Mika puts on a brass diving suit to walk through time. Click the photo again and they change back.
 
-You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja` or `saiyan`. The seventh has a link too, but it only works once you have opened it.
+Play the games of any six worlds and a second character joins in each one, with its own walk, ability and lines. A button in the dock switches between the two. All the characters are my own designs: they take the mood of each world and leave the original heroes to their creators.
+
+| World | Character | After the change | Joins later |
+| --- | --- | --- | --- |
+| Attack on Titan | Rook | Cairn | Ember |
+| Death Note | Blot | Vesper | Inspector Vale |
+| Steins;Gate | Mika | Pendula | Nixie |
+| Sword Art Online | Wren | Prism | Lysa |
+| Naruto | Kite | Gale | Aoi |
+| Dragon Ball | Tumble | Comet | Koru |
+| Fourfold | Juniper | Quarta | Nana Clay |
+
+You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja`, `saiyan` or `element`. The hidden one has a link too, but it only works once you have opened it.
 
 ## Run it
 

@@ -56,3 +56,11 @@
   --font-display: var(--f-pirate-display); --font-body: var(--f-pirate-body);
   --display-scale: 0.88; --display-track: -0.01em; --body-size: 1.12rem;
 }
+[data-theme="element"] {
+  color-scheme: light;
+  --bg: #d7ebe0; --ink: #14302b; --muted: #35504a;
+  --panel: #fbf7ea; --panel-ink: #17302c; --panel-muted: #48605a; --panel-accent: #9c3a14;
+  --accent: #1f6a5a; --accent-ink: #ffffff; --second: #e2683a; --line: #b7c4ae; --field: #ffffff;
+  --font-display: var(--f-sword-display); --font-body: var(--f-titan-body);
+  --display-scale: 1.06; --display-track: -0.01em; --body-size: 1.14rem;
+}

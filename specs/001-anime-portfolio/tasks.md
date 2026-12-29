@@ -1,4 +1,4 @@
-# Tasks: Anime portfolio with six switchable worlds
+# Tasks: Anime portfolio with seven switchable worlds
 
 **Input**: plan.md, spec.md, research.md, data-model.md, contracts/
 

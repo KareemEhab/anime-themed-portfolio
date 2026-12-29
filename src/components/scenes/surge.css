@@ -78,3 +78,4 @@
 .surge-spray { position: absolute; bottom: 14%; width: 16px; height: 16px; border-radius: 50%; background: #e8fffb; opacity: 0; animation: surge-spray 1.2s cubic-bezier(0.2, 0.7, 0.5, 1) 2 backwards; }
 @keyframes surge-spray { 0% { opacity: 1; transform: scale(0.6); } 55% { opacity: 1; transform: translateY(-46vh); } 100% { opacity: 0; transform: translateY(-10vh) scale(0.4); } }
 @media (prefers-reduced-motion: reduce) { .scene-stage, .scene-stage [class*="surge-"] { animation: none !important; } }
+[data-surge][data-scene="element"] { --tint: rgb(255 214 130 / 0.36); }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  BOSS_HP, BUG_CAUSES, GAUGE_LIMIT, POWER_MAX, RECOVER_AFTER, WORLD_LINES,
+  balances, nextElement, BOSS_HP, BUG_CAUSES, GAUGE_LIMIT, POWER_MAX, RECOVER_AFTER, WORLD_LINES,
   advancePhase, bandFor, cleanText, fixedLine, hash, healed, hitDamage, hpLevel, isSkill, judgeCut, markerAt,
   nextCombo, powerAt, seconds, signSequence, signsInRound, sweepMs, targetFor, techniqueFor, worldLine, writingPlan,
   TECHNIQUES, CHARGE_MS,
@@ -136,5 +136,16 @@ describe("beam", () => {
   });
   it("picks bigger targets for bigger charges", () => {
     expect([200, 5000, GAUGE_LIMIT, GAUGE_LIMIT + 1].map(targetFor)).toEqual(["rock", "mountain", "mountain", "moon"]);
+  });
+});
+
+describe("balance the elements", () => {
+  const all = [0, 1, 2, 3] as const;
+  it("gives every element exactly one that balances it", () => {
+    for (const asked of all) expect(all.filter((answer) => balances(answer, asked))).toHaveLength(1);
+    expect(new Set(all.map((asked) => all.find((answer) => balances(answer, asked)))).size).toBe(4);
+  });
+  it("never asks the same element twice in a row", () => {
+    for (const last of all) for (const luck of [0, 0.4, 0.99, 1]) expect(nextElement(last, luck)).not.toBe(last);
   });
 });

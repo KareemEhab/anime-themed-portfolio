@@ -1,4 +1,4 @@
-# Feature Specification: Anime portfolio with six switchable worlds
+# Feature Specification: Anime portfolio with seven switchable worlds
 
 **Feature Branch**: `001-anime-portfolio`
 **Created**: 2026-12-29
@@ -52,7 +52,7 @@ A small character for the theme runs along as the visitor scrolls, and reacts wh
 3. **Given** the visitor wants it gone, **When** they hide it in settings, **Then** it stays hidden.
 
 ### User Story 4 - Photo effect (Priority: P2)
-Clicking Kareem's photo plays an effect for the theme and turns the photo into that world's version of Kareem. The picker shows which of the six versions have been found.
+Clicking Kareem's photo plays an effect for the theme and turns the photo into that world's version of Kareem. The picker shows which of the versions have been found.
 
 **Independent Test**: Click the photo in each theme.
 
@@ -87,7 +87,7 @@ Search engines and link previews show the right name, description and image.
 
 ### Functional Requirements
 - **FR-001**: The site MUST show Kareem's introduction, experience, projects, skills, education and contact details in server-rendered HTML.
-- **FR-002**: Visitors MUST be able to switch between six themes: Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto and Dragon Ball.
+- **FR-002**: Visitors MUST be able to switch between seven open themes: Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball and Fourfold, an original world about the four elements.
 - **FR-003**: Each theme MUST have its own colours, fonts, hero scene, panel style, cursor, click effect, ambient effect, sounds, companion, photo effect, toy and transition.
 - **FR-004**: The theme choice MUST be remembered, applied before first paint and shareable by link.
 - **FR-005**: The companion MUST respond to scrolling, hovering, clicking, dragging, throwing and the keyboard, and MUST be hideable.
@@ -101,9 +101,11 @@ Search engines and link previews show the right name, description and image.
 - **FR-013**: The scene MUST move with scroll and pointer to give depth.
 - **FR-014**: The site MUST say it is a fan project and credit the owners of each series.
 - **FR-015**: The background MUST react when the photo transforms, and MUST stay still with reduced motion.
-- **FR-016**: A seventh world MUST stay locked, also by link, until the visitor has found the forms of the six open worlds.
-- **FR-017**: Playing the game in all six open worlds MUST bring an original second character to every world, with its own ability and lines, and a switch between the two that is remembered.
-- **FR-018**: The page MUST tell visitors, with their progress, that finding all six forms and playing all six games each lead to something.
+- **FR-016**: A hidden world MUST stay locked, also by link, until the visitor has found six forms in the open worlds.
+- **FR-017**: Playing the game in any six open worlds MUST bring an original second character to every world, with its own ability and lines, and a switch between the two that is remembered.
+- **FR-018**: The page MUST tell visitors, with their progress, that finding six forms and playing six games each lead to something.
+- **FR-019**: When the photo changes, the main character MUST change into a second form with its own movement, and change back with the photo.
+- **FR-020**: Every character MUST be an original design, not a copy of an existing one.
 - **FR-019**: A character MUST have at least four lines for every moment and MUST NOT say the same line twice in a row.
 
 ### Key Entities

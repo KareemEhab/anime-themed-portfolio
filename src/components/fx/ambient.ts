@@ -143,6 +143,21 @@ const WORLDS: Record<ThemeId, World> = {
       }
     },
   },
+  element: {
+    vx: 14, vy: -12, sway: 26, spin: 0.6,
+    draw(ctx, m, time) {
+      const s = 4 + 6 * m.size * m.depth;
+      ctx.globalAlpha = 0.5 + 0.35 * Math.sin(time * 1.4 + m.phase);
+      if (m.kind < 0.35) {
+        stamp(ctx, leaf(0), m.x, m.y, 0.2 + 0.24 * m.size * m.depth, m.angle, Math.cos(time * 1.6 + m.phase));
+        return;
+      }
+      ctx.fillStyle = m.kind < 0.6 ? "#4fa6c4" : m.kind < 0.8 ? "#e2683a" : "#fffaf0";
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, s * 0.7, 0, TAU);
+      ctx.fill();
+    },
+  },
   pirate: {
     vx: 9, vy: -15, sway: 24, spin: 0.7,
     draw(ctx, m, time) {

@@ -8,6 +8,7 @@ const worlds = {
   sword: "Sword Art Online",
   ninja: "Naruto",
   saiyan: "Dragon Ball",
+  element: "Fourfold",
 } as const;
 const ALL_FORMS = "titan,note,gate,sword,ninja,saiyan";
 const theme = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme);
@@ -70,7 +71,7 @@ test("finding the last form opens the finale, and the picker can reopen it", asy
   await page.goto("/?theme=saiyan");
   await expect(page.getByRole("button", { name: /companion\. / })).toBeVisible();
   await page.getByRole("button", { name: /Photo of Kareem/ }).click();
-  const finale = page.getByRole("dialog", { name: "All six forms" });
+  const finale = page.getByRole("dialog", { name: "Forms you found" });
   await expect(finale.getByRole("button", { name: /^Go to the/ })).toHaveCount(6, { timeout: 15_000 });
   await page.keyboard.press("Escape");
   await expect(finale).toBeHidden();
@@ -83,15 +84,15 @@ test("finding the last form opens the finale, and the picker can reopen it", asy
   await expect.poll(() => theme(page)).toBe("ninja");
 });
 
-test("the seventh world stays locked until every form is found", async ({ page }) => {
+test("the hidden world stays locked until six forms are found", async ({ page }) => {
   await page.goto("/?theme=pirate");
   expect(await theme(page)).toBe("titan");
   await page.getByRole("button", { name: "Change world" }).click();
-  await expect(page.getByText("The seventh world is locked")).toBeVisible();
+  await expect(page.getByText("The hidden world is locked")).toBeVisible();
   await expect(page.getByRole("dialog").getByRole("button", { name: "One Piece" })).toHaveCount(0);
 });
 
-test("the finale leads to the seventh world, and it stays open", async ({ page }) => {
+test("the finale leads to the hidden world, and it stays open", async ({ page }) => {
   await page.addInitScript(() => localStorage.getItem("kh-forms") ?? localStorage.setItem("kh-forms", "titan,note,gate,sword,ninja"));
   await page.goto("/?theme=saiyan");
   await page.getByRole("button", { name: /Photo of Kareem/ }).click();
@@ -100,7 +101,7 @@ test("the finale leads to the seventh world, and it stays open", async ({ page }
   await expect(page.locator(".fx-transition")).toBeHidden();
   await page.reload();
   expect(await theme(page)).toBe("pirate");
-  // Finding the seventh form doesn't play the finale again.
+  // Finding the hidden world's form doesn't play the finale again.
   await page.getByRole("button", { name: /Photo of Kareem/ }).click();
   await page.waitForTimeout(3500);
   await expect(page.getByRole("dialog")).toBeHidden();
@@ -117,7 +118,7 @@ test("changes through every world and remembers the last one", async ({ page }) 
     expect(Date.now() - start).toBeLessThan(6000);
   }
   await page.reload();
-  expect(await theme(page)).toBe("saiyan");
+  expect(await theme(page)).toBe("element");
 });
 
 test("project dialog opens, closes with Escape and returns focus", async ({ page }) => {
@@ -203,8 +204,8 @@ test("content and metadata are there without JavaScript", async ({ browser, requ
 
 test("both secrets are hinted at, under the photo and under the game", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("Forms found: 0 of 6. Transform me in every world and a hidden seventh one opens.")).toBeVisible();
-  await expect(page.getByText("Games played: 0 of 6. Play the one in every world and someone new will join you.")).toBeVisible();
+  await expect(page.getByText("Forms found: 0 of 6. Transform me in any six worlds and a hidden one opens.")).toBeVisible();
+  await expect(page.getByText("Games played: 0 of 6. Play any six and someone new will join you.")).toBeVisible();
   await expect(page.getByRole("button", { name: /Switch to/ })).toHaveCount(0);
 });
 
@@ -224,7 +225,7 @@ test("playing the sixth game brings in the second characters, and the visitor ca
   await expect(page.locator(".dock").getByRole("button", { name: "Switch to Inspector Vale" })).toBeVisible();
 });
 
-for (const id of ["titan", "note", "gate", "sword", "ninja", "saiyan", "pirate"]) {
+for (const id of ["titan", "note", "gate", "sword", "ninja", "saiyan", "element", "pirate"]) {
   test(`${id}: the main character transforms with the photo and back`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("kh-forms", "titan,note,gate,sword,ninja,saiyan"));
     await page.goto(`/?theme=${id}`);

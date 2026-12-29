@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState, type MouseEvent } from "react";
-import { OPEN_THEMES, SECRET_THEME, THEMES, type ThemeId } from "@/themes/registry";
+import { GOAL, OPEN_THEMES, SECRET_THEME, THEMES, type ThemeId } from "@/themes/registry";
 import { forms } from "@/content/forms";
 import { showFinale } from "@/lib/bus";
 import { switchCast, useCast } from "@/lib/cast";
@@ -100,7 +100,7 @@ export function Dock() {
         <h2>Choose a world</h2>
         {secret ? (
           <div className="worlds-found worlds-done">
-            <p>You found all six of my forms, and the seventh world is open.</p>
+            <p>You found six of my forms, and the hidden world is open.</p>
             <button
               type="button"
               className="btn"
@@ -116,12 +116,12 @@ export function Dock() {
           </div>
         ) : (
           <p className="worlds-found">
-            Forms found: {countOpen(found)} of {OPEN_THEMES.length}. Click my photo in each world. Find them all to open the last world.
+            Forms found: {countOpen(found)} of {GOAL}. Click my photo in any six worlds to open the last one.
           </p>
         )}
         {!cast.open && (
           <p className="worlds-found">
-            Games played: {countOpen(games)} of {OPEN_THEMES.length}. Play the one in each world and someone new will join you.
+            Games played: {countOpen(games)} of {GOAL}. Any six bring a new companion.
           </p>
         )}
         <ul className="worlds">
@@ -154,7 +154,7 @@ export function Dock() {
           {!secret && (
             <li className="world-last world-locked">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" strokeWidth="2.500" /><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor" /></svg>
-              <span>The seventh world is locked</span>
+              <span>The hidden world is locked</span>
             </li>
           )}
         </ul>
@@ -173,6 +173,7 @@ function WorldMark({ id }: { id: ThemeId }) {
     sword: (<><path d="M38 34h44l-6 8H44zM46 24h28l5 8H41zM52 12h16l4 10H48zM60 2l5 9H55zM46 44h28L60 58z" fill="#7e93a5" stroke={main} /><path d="M20 50 34 36M100 50 86 36" stroke={detail} strokeWidth="4" /></>),
     ninja: (<><path d="M8 20h104v20H8z" fill={detail} /><rect x="30" y="14" width="60" height="30" rx="5" fill="#cdd5da" stroke="#5d6a72" strokeWidth="2" /><path d="M48 36c-6-14 8-20 18-14 8 6 0 15-6 11-4-3 0-7 3-5m3 7 8 3" fill="none" stroke="#38444b" strokeWidth="3" strokeLinecap="round" /></>),
     saiyan: (<><circle cx="60" cy="30" r="25" fill={main} stroke="#0c1838" strokeWidth="3" /><path d="m60 14 4 11h12l-9 7 3 12-10-7-10 7 3-12-9-7h12z" fill="#c22a10" /><path d="M46 17q4-6 11-7" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" /></>),
+    element: (<><path d="M60 30V4A26 26 0 0 1 86 30z" fill="#e2683a" /><path d="M60 30H86A26 26 0 0 1 60 56z" fill="#7d9a4a" /><path d="M60 30V56A26 26 0 0 1 34 30z" fill="#4fa6c4" /><path d="M60 30H34A26 26 0 0 1 60 4z" fill="#f2e6b8" /><circle cx="60" cy="30" r="8" fill={main} stroke="#fff" strokeWidth="3" /></>),
     pirate: (<><path d="M0 48q10 8 20 0t20 0 20 0 20 0 20 0 20 0V60H0z" fill="#2f9aa3" /><path d="M36 36h48l-7 12H43z" fill="#8a4d26" stroke="#071c26" strokeWidth="2" /><path d="M60 6v30" stroke="#7a4a26" strokeWidth="3" /><path d="M42 11h36q5 10-1 20-17-5-35 0 5-10 0-20z" fill="#fbeecb" stroke="#071c26" strokeWidth="2" /><path d="m54 16-5 5 5 5m12-10 5 5-5 5" fill="none" stroke={detail} strokeWidth="3" /><path d="M60 6h12l-3 3 3 3H60z" fill={main} /></>),
   };
   return <svg viewBox="0 0 120 60">{art[id]}</svg>;

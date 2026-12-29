@@ -12,6 +12,8 @@
   [data-theme="ninja"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/ninja-pointer.svg) 16 16, pointer; }
   [data-theme="saiyan"], [data-theme="saiyan"] body { cursor: url(/cursors/saiyan.svg) 3 3, auto; }
   [data-theme="saiyan"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/saiyan-pointer.svg) 8 4, pointer; }
+  [data-theme="element"], [data-theme="element"] body { cursor: url(/cursors/element.svg) 3 3, auto; }
+  [data-theme="element"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/element-pointer.svg) 16 16, pointer; }
   [data-theme="pirate"], [data-theme="pirate"] body { cursor: url(/cursors/pirate.svg) 3 3, auto; }
   [data-theme="pirate"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/pirate-pointer.svg) 16 16, pointer; }
   [data-theme] :is(input:not([type]), input[type="text"], input[type="email"], input[type="search"], textarea) { cursor: text; }

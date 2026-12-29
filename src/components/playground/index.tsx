@@ -14,6 +14,7 @@ const TOYS: Record<ThemeId, ComponentType> = {
   sword: dynamic(() => import("./SwordToy"), { ssr: false, loading: Waiting }),
   ninja: dynamic(() => import("./NinjaToy"), { ssr: false, loading: Waiting }),
   saiyan: dynamic(() => import("./SaiyanToy"), { ssr: false, loading: Waiting }),
+  element: dynamic(() => import("./ElementToy"), { ssr: false, loading: Waiting }),
   pirate: dynamic(() => import("./PirateToy"), { ssr: false, loading: Waiting }),
 };
 

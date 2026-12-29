@@ -1,4 +1,4 @@
-# Implementation Plan: Anime portfolio with six switchable worlds
+# Implementation Plan: Anime portfolio with seven switchable worlds
 
 **Branch**: `001-anime-portfolio` | **Date**: 2026-12-29 | **Spec**: [spec.md](./spec.md)
 
@@ -14,7 +14,7 @@ One statically rendered Next.js page. The active theme is a `data-theme` attribu
 **Project Type**: Web application
 **Performance Goals**: LCP under 2.5 s, 60 fps scroll, theme change under 2 s
 **Constraints**: No copied assets, WCAG AA, works at 320 px
-**Scale/Scope**: One page, six themes
+**Scale/Scope**: One page, seven open themes and a hidden one
 
 ## Constitution Check
 | Principle | How the plan meets it | Result |

@@ -269,3 +269,21 @@ export function digClue(steps: number): string {
   if (steps === 2) return "Warm. Two steps away.";
   return `Cold. ${steps} steps away.`;
 }
+
+/* Balance */
+
+export const ELEMENTS = ["Wind", "Water", "Stone", "Fire"] as const;
+export type ElementIndex = 0 | 1 | 2 | 3;
+export const BALANCE_ROUNDS = 6;
+
+/** Wind balances stone, water balances fire, stone balances water and fire balances wind. */
+const BALANCED_BY: readonly ElementIndex[] = [3, 2, 0, 1];
+
+export function balances(answer: ElementIndex, asked: ElementIndex): boolean {
+  return BALANCED_BY[asked] === answer;
+}
+
+/** The next question, never the same one twice in a row. `luck` runs from 0 to 1. */
+export function nextElement(last: ElementIndex, luck: number): ElementIndex {
+  return ((last + 1 + Math.min(2, Math.floor(luck * 3))) % 4) as ElementIndex;
+}

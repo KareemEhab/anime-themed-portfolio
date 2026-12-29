@@ -23,6 +23,7 @@ const ENTRANCES: Record<ThemeId, Entrance> = {
   sword: { from: { transform: "translateX(80px)", opacity: 0 }, duration: 600, easing: OUT },
   ninja: { from: { transform: "scaleY(0.04)", opacity: 0.3 }, origin: "50% 0", duration: 700, easing: OUT },
   saiyan: { from: { transform: "scale(1.12) rotate(-1.5deg)", opacity: 0 }, duration: 450, easing: BACK },
+  element: { from: { transform: "translateY(60px) scale(0.97)", opacity: 0 }, duration: 750, easing: BACK },
   pirate: { from: { transform: "translateY(70px) rotate(-2.2deg)", opacity: 0 }, origin: "50% 0", duration: 800, easing: BACK },
 };
 

@@ -15,6 +15,7 @@ const scenes: Record<ThemeId, ComponentType> = {
   sword: dynamic(SCENE_LOADERS.sword, { ssr: false }),
   ninja: dynamic(SCENE_LOADERS.ninja, { ssr: false }),
   saiyan: dynamic(SCENE_LOADERS.saiyan, { ssr: false }),
+  element: dynamic(SCENE_LOADERS.element, { ssr: false }),
   pirate: dynamic(SCENE_LOADERS.pirate, { ssr: false }),
 };
 

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { fontVariables } from "./fonts";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
-import { DEFAULT_THEME, OPEN_THEMES, SECRET_THEME, THEMES } from "@/themes/registry";
+import { DEFAULT_THEME, GOAL, OPEN_THEMES, SECRET_THEME, THEMES } from "@/themes/registry";
 import "./globals.css";
 
 const title = `${profile.name}, ${profile.role}`;
@@ -11,7 +11,7 @@ const title = `${profile.name}, ${profile.role}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${profile.name}` },
-  description: `${profile.summary} An anime portfolio with six worlds to switch between.`,
+  description: `${profile.summary} An anime portfolio with seven worlds to switch between.`,
   applicationName: `${profile.name} portfolio`,
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 
 // Runs before the first paint so a saved or linked world never flashes the default one.
 // The hidden world only counts once every other form has been found.
-const pickTheme = `(function(){var d=document.documentElement,ids=${JSON.stringify(OPEN_THEMES)},t;d.classList.add("js");try{var f=(localStorage.getItem("kh-forms")||"").split(",");if(ids.every(function(i){return f.indexOf(i)>=0}))ids.push("${SECRET_THEME}")}catch(e){}try{t=new URLSearchParams(location.search).get("theme");if(ids.indexOf(t)<0)t=localStorage.getItem("kh-theme")}catch(e){}if(ids.indexOf(t)>=0)d.dataset.theme=t})()`;
+const pickTheme = `(function(){var d=document.documentElement,ids=${JSON.stringify(OPEN_THEMES)},t;d.classList.add("js");try{var f=(localStorage.getItem("kh-forms")||"").split(",");if(ids.filter(function(i){return f.indexOf(i)>=0}).length>=${GOAL})ids.push("${SECRET_THEME}")}catch(e){}try{t=new URLSearchParams(location.search).get("theme");if(ids.indexOf(t)<0)t=localStorage.getItem("kh-theme")}catch(e){}if(ids.indexOf(t)>=0)d.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

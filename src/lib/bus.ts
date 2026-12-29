@@ -41,7 +41,7 @@ export function onCheer(handler: () => void) {
 
 const finales = new Set<() => void>();
 
-/** Opens the screen with all six forms. */
+/** Opens the screen with six forms. */
 export function showFinale() {
   finales.forEach((handler) => handler());
 }

@@ -3,13 +3,13 @@ import { switchCast, useCast } from "@/lib/cast";
 import { useFoundForms, usePlayedGames } from "@/lib/progress";
 import { useTheme } from "@/lib/theme-store";
 import { countOpen, hasAllSix } from "@/lib/world-list";
-import { OPEN_THEMES, SECRET_THEME, THEMES, type ThemeId } from "@/themes/registry";
+import { GOAL, SECRET_THEME, THEMES, type ThemeId } from "@/themes/registry";
 
 /** One mark per open world, filled in when that world is done. */
 function Marks({ done }: { done: readonly ThemeId[] }) {
   return (
     <span className="quest-marks" aria-hidden="true">
-      {OPEN_THEMES.map((id) => <span key={id} data-done={done.includes(id) || undefined} />)}
+      {Array.from({ length: GOAL }, (_, i) => <span key={i} data-done={i < countOpen(done) || undefined} />)}
     </span>
   );
 }
@@ -24,8 +24,8 @@ export function FormQuest() {
       <Marks done={forms} />
       <span>
         {hasAllSix(forms)
-          ? "The hidden seventh world is open. Look in Change world."
-          : `Forms found: ${countOpen(forms)} of 6. Transform me in every world and a hidden seventh one opens.`}
+          ? "The hidden world is open. Look in Change world."
+          : `Forms found: ${countOpen(forms)} of 6. Transform me in any six worlds and a hidden one opens.`}
       </span>
     </p>
   );
@@ -42,8 +42,8 @@ export function GameQuest() {
       <Marks done={games} />
       <p role="status">
         {open
-          ? `You played all six games, so every world has a second character now. Here it's ${other}.`
-          : `Games played: ${countOpen(games)} of 6. Play the one in every world and someone new will join you.`}
+          ? `You played six games, so every world has a second character now. Here it's ${other}.`
+          : `Games played: ${countOpen(games)} of 6. Play any six and someone new will join you.`}
       </p>
       {open && (
         <button type="button" className="btn" onClick={() => switchCast(!second)}>

@@ -85,6 +85,8 @@ function Extras({ theme }: { theme: ThemeId }) {
       ));
     case "saiyan":
       return <svg viewBox="0 0 1000 420" className="surge-bolts" preserveAspectRatio="xMidYMin slice">{BOLTS.map((d, i) => <path key={i} d={d} fill="#fff6b0" style={{ animationDelay: `${300 + i * 420}ms` }} />)}</svg>;
+    case "element":
+      return count(12).map((i) => <span key={i} className="surge-spray" style={{ left: `${10 + spread(i) * 0.8}%`, background: ["#f2e6b8", "#e2683a", "#7d9a4a", "#4fa6c4"][i % 4], animationDelay: `${i * 120}ms` }} />);
     case "pirate":
       return (
         <>

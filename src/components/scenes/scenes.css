@@ -162,3 +162,19 @@ html:is([data-paused], [data-calm]) .layer [class*="-an-"] { animation-play-stat
   .pirate-isle { transform: translate(-420px, 60px); }
   .pirate-king { transform: translate(180px, 300px) scale(0.6); }
 }
+
+/* Fourfold */
+.element-an-drift { animation: element-drift 46s ease-in-out infinite alternate; }
+.element-an-float { animation: element-float 7s ease-in-out infinite alternate; }
+.element-an-smoke { animation: element-smoke 9s ease-in-out infinite alternate; }
+@keyframes element-drift { from { transform: translateX(-50px); } to { transform: translateX(90px); } }
+@keyframes element-float { from { transform: translateY(-9px); } to { transform: translateY(12px); } }
+@keyframes element-smoke { from { transform: translate(-8px, 8px); } to { transform: translate(14px, -14px); } }
+.element-an-mill { animation: element-mill 14s linear infinite; }
+@keyframes element-mill { to { transform: rotate(360deg); } }
+.element-isle { transform: translate(450px, -10px); }
+.element-volcano { transform: translate(-330px, 10px); }
+@media (max-width: 860px) {
+  .element-isle { transform: translate(720px, 60px) scale(0.5); }
+  .element-volcano { transform: translate(-190px, 260px) scale(0.72); }
+}

@@ -485,8 +485,8 @@
 
 /* Nixie: the tubes light up one after the other. */
 [data-theme="gate"] .buddy-root[data-pose="skill"] .buddy-arm-n { transform: rotate(-158deg); }
-[data-theme="gate"] .buddy-root[data-pose="skill"] .buddy-body { animation: buddy-hop 0.38s ease-in-out 5 alternate both; }
-@keyframes buddy-hop { from { transform: rotate(-3deg); } to { transform: translateY(-8px) rotate(3deg); } }
+[data-theme="gate"] .buddy-root[data-pose="skill"] .buddy-body { animation: buddy-skill-hop 0.38s ease-in-out 5 alternate both; }
+@keyframes buddy-skill-hop { from { transform: rotate(-3deg); } to { transform: translateY(-8px) rotate(3deg); } }
 .buddy-root[data-pose="skill"] .buddy-tube { animation: buddy-tube 1.4s ease-out both; }
 @keyframes buddy-tube { 0% { opacity: 0; transform: translateY(26px) scale(0.5); } 18% { opacity: 1; transform: none; } 24% { opacity: 0.35; } 30%, 44% { opacity: 1; } 50% { opacity: 0.45; } 56%, 100% { opacity: 1; } }
 .buddy-root[data-pose="skill"] .buddy-arc { animation: buddy-arc 0.46s linear infinite both; }
@@ -502,8 +502,8 @@
 .buddy-drain { transform-origin: -24px 0; }
 .buddy-root[data-pose="skill"] .buddy-drain { animation: buddy-drain 0.7s steps(6) 0.12s both; }
 @keyframes buddy-drain { to { transform: scaleX(0.04); } }
-.buddy-root[data-pose="skill"] .buddy-combo { animation: buddy-combo 1.2s ease-out both; }
-@keyframes buddy-combo { 0% { opacity: 0; transform: translateY(10px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.buddy-root[data-pose="skill"] .buddy-combo { animation: buddy-skill-combo 1.2s ease-out both; }
+@keyframes buddy-skill-combo { 0% { opacity: 0; transform: translateY(10px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .buddy-root[data-pose="skill"] .buddy-spark { animation: buddy-spark 0.5s ease-out both; }
 @keyframes buddy-spark { 0%, 100% { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; transform: rotate(45deg) scale(1.2); } }
 .buddy-cursor { animation: buddy-cursor 1.6s ease-in-out infinite alternate; }
@@ -519,8 +519,8 @@
 .buddy-root[data-pose="skill"] .buddy-cough { animation: buddy-cough 0.8s ease-out both; }
 @keyframes buddy-cough { 0% { opacity: 0; transform: scale(0.2); } 20%, 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px) scale(2); } }
 .buddy-seal { transform-origin: 50px 99px; }
-.buddy-root[data-pose="skill"] .buddy-seal { animation: buddy-seal 0.5s ease-out both; }
-@keyframes buddy-seal { from { opacity: 0; transform: scale(0.2); } }
+.buddy-root[data-pose="skill"] .buddy-seal { animation: buddy-skill-seal 0.5s ease-out both; }
+@keyframes buddy-skill-seal { from { opacity: 0; transform: scale(0.2); } }
 
 /* Koru: gathers the light, then lets it go. */
 [data-theme="saiyan"] .buddy-root[data-cast="second"][data-pose="skill"] :is(.buddy-arm-n, .buddy-arm-f) { animation: buddy-aim 1.8s cubic-bezier(0.4, 0, 0.2, 1) both; }
@@ -536,8 +536,8 @@
 @keyframes buddy-beam { 0%, 36% { opacity: 0; transform: scale(0, 0.3); } 37% { opacity: 1; } 46% { opacity: 1; transform: none; } 52%, 64%, 76% { transform: scaleY(1.1); } 58%, 70%, 82% { opacity: 1; transform: scaleY(0.92); } 96%, 100% { opacity: 0; transform: scaleY(0); } }
 
 /* Brine: a fist made of sea water. */
-[data-theme="pirate"] .buddy-root[data-cast="second"][data-pose="skill"] .buddy-arm-n { animation: buddy-punch 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) both; }
-@keyframes buddy-punch { 0%, 100% { transform: none; } 18% { transform: rotate(66deg); } 30%, 82% { transform: rotate(-88deg); } }
+[data-theme="pirate"] .buddy-root[data-cast="second"][data-pose="skill"] .buddy-arm-n { animation: buddy-skill-punch 1.4s cubic-bezier(0.3, 0.9, 0.3, 1) both; }
+@keyframes buddy-skill-punch { 0%, 100% { transform: none; } 18% { transform: rotate(66deg); } 30%, 82% { transform: rotate(-88deg); } }
 [data-theme="pirate"] .buddy-root[data-cast="second"][data-pose="skill"] .buddy-body { animation: buddy-step 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 .buddy-fist { transform-origin: 48px 68px; }
 .buddy-root[data-pose="skill"] .buddy-fist { animation: buddy-fist 1.4s cubic-bezier(0.3, 0.9, 0.3, 1.1) both; }
@@ -679,6 +679,67 @@
 [data-theme="saiyan"] .buddy-root[data-cast="form"]:is([data-pose="idle"], [data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-hover 0.9s ease-in-out infinite alternate; }
 [data-theme="saiyan"] .buddy-root[data-cast="form"] .buddy-back { animation: buddy-sway 1.6s ease-in-out infinite; }
 [data-theme="pirate"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-pendulum 0.45s ease-in-out infinite alternate; }
+
+/* ---------- Second characters: each one has a walk of its own ---------- */
+/* Ember marches, knees high and arms straight. */
+[data-theme="titan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-march 0.2s ease-out infinite alternate; }
+[data-theme="titan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-fore-n, .buddy-fore-f) { transform: rotate(-6deg); }
+@keyframes buddy-march { from { transform: translateY(1px); } to { transform: translateY(-7px) rotate(-3deg); } }
+/* Inspector Vale strolls with both hands behind the coat, thinking. */
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) { --buddy-step: 0.72s; }
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-ponder 0.72s ease-in-out infinite alternate; }
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: none; transform: rotate(38deg); }
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(24deg); }
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-fore-n, .buddy-fore-f) { transform: rotate(46deg); }
+[data-theme="note"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-head { transform: rotate(11deg); }
+@keyframes buddy-ponder { from { transform: rotate(5deg); } to { transform: translateY(-1.6px) rotate(9deg); } }
+/* Nixie skips, arms thrown up. */
+[data-theme="gate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-skip 0.26s cubic-bezier(0.2, 0.7, 0.4, 1) infinite alternate; }
+[data-theme="gate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: buddy-soar 0.26s ease-in-out infinite alternate; }
+[data-theme="gate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: buddy-soar-f 0.26s ease-in-out infinite alternate; }
+@keyframes buddy-skip { from { transform: translateY(2px) rotate(-7deg); } to { transform: translateY(-13px) rotate(8deg); } }
+/* Lysa glides low with the blade arm out in front. */
+[data-theme="sword"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-glide 0.5s ease-in-out infinite alternate; }
+[data-theme="sword"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: none; transform: rotate(-78deg); }
+[data-theme="sword"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(52deg); }
+[data-theme="sword"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-fore-n { transform: rotate(-6deg); }
+@keyframes buddy-glide { from { transform: translateY(4px) rotate(13deg); } to { transform: translateY(2px) rotate(17deg); } }
+/* Aoi takes tiny quick steps and keeps the arms still. */
+[data-theme="ninja"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) { --buddy-step: 0.17s; }
+[data-theme="ninja"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: none; transform: rotate(4deg); }
+[data-theme="ninja"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: none; transform: rotate(-46deg); }
+[data-theme="ninja"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(-30deg); }
+[data-theme="ninja"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-fore-n, .buddy-fore-f) { transform: rotate(-64deg); }
+/* Koru does not bother with walking and floats, legs together. */
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-hover 0.8s ease-in-out infinite alternate; }
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: none; transform: rotate(-34deg); }
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(-22deg); }
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-fore-n, .buddy-fore-f) { transform: rotate(-88deg); }
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-leg-n, .buddy-leg-f) { animation: none; transform: rotate(22deg); }
+[data-theme="saiyan"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) :is(.buddy-shin-n, .buddy-shin-f) { animation: none; transform: rotate(18deg); }
+/* Brine rolls from side to side like a deck in a swell. */
+[data-theme="pirate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) { --buddy-step: 0.62s; }
+[data-theme="pirate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-swagger 0.62s ease-in-out infinite alternate; }
+[data-theme="pirate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-n { animation: none; transform: rotate(48deg); }
+[data-theme="pirate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(-48deg); }
+@keyframes buddy-swagger { from { transform: rotate(-13deg); } to { transform: rotate(14deg); } }
+
+/* Fourfold: four elements circle Juniper, and Nana Clay raises her pots. */
+[data-theme="element"] .buddy-root { --skill: 1.7s; }
+.buddy-orbit { transform-origin: 50px 58px; }
+.buddy-root[data-pose="special"] .buddy-orbit { animation: buddy-orbit 1.7s ease-in-out both; }
+@keyframes buddy-orbit { to { transform: rotate(540deg); } }
+[data-theme="element"] .buddy-root[data-pose="special"] .buddy-body { animation: buddy-hover 0.42s ease-in-out infinite alternate; }
+[data-theme="element"] .buddy-root[data-pose="special"] .buddy-arm-n { transform: rotate(120deg); }
+[data-theme="element"] .buddy-root[data-pose="special"] .buddy-arm-f { transform: rotate(-120deg); }
+[data-theme="element"] .buddy-root[data-pose="travel"] .buddy-body { animation: buddy-surf 0.6s ease-in-out infinite alternate; }
+[data-theme="element"] .buddy-root[data-pose="travel"] .buddy-arm-n { transform: rotate(70deg); }
+[data-theme="element"] .buddy-root[data-pose="travel"] .buddy-arm-f { transform: rotate(-70deg); }
+[data-theme="element"] .buddy-root[data-pose="act"] .buddy-body { animation: buddy-bounce 0.28s ease-in-out 6 alternate; }
+[data-theme="element"] .buddy-root[data-pose="act"] .buddy-arm-n { animation: buddy-wave 0.28s ease-in-out 6 alternate; }
+[data-theme="element"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-pendulum 0.5s ease-in-out infinite alternate; }
+[data-theme="element"] .buddy-root[data-cast="second"][data-pose="skill"] .buddy-arm-n { transform: rotate(-130deg); }
+[data-theme="element"] .buddy-root[data-cast="form"]:is([data-pose="idle"], [data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-hover 1.3s ease-in-out infinite alternate; }
 
 /* ---------- Reduced motion ---------- */
 .buddy-root[data-still] *, .buddy-root[data-still] { animation: none !important; transition: none !important; }

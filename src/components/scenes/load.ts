@@ -7,6 +7,7 @@ export const SCENE_LOADERS = {
   sword: () => import("./SwordScene"),
   ninja: () => import("./NinjaScene"),
   saiyan: () => import("./SaiyanScene"),
+  element: () => import("./ElementScene"),
   pirate: () => import("./PirateScene"),
 };
 

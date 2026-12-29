@@ -249,6 +249,19 @@ const EFFECTS: Record<ThemeId, Draw> = {
       }
     }
   },
+  element(ctx, t, { pieces, k }) {
+    const u = outCubic(t);
+    ctx.globalAlpha = 1 - t * t;
+    pieces.forEach((p, i) => {
+      const angle = p.angle + u * 1.6;
+      const far = 78 * p.far * u;
+      ctx.fillStyle = ["#fffaf0", "#e2683a", "#7d9a4a", "#4fa6c4"][i % 4];
+      ctx.beginPath();
+      ctx.arc(Math.cos(angle) * far, Math.sin(angle) * far, (11 * p.size * (1 - t * 0.7)) / Math.sqrt(k), 0, TAU);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  },
   pirate(ctx, t, { pieces }) {
     // A splash: rings on the water, drops, and a few coins.
     for (const [wait, width] of [[0, 8], [0.14, 5]] as const) {

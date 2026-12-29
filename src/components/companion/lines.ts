@@ -12,8 +12,8 @@ export interface Lines {
 }
 
 /** Mixed into the hellos until the visitor has found the secret. */
-export const FORM_HINTS = ["Click Kareem's photo in all six worlds. Something opens.", "I heard there's a seventh world."];
-export const GAME_HINTS = ["Play the game in all six worlds. Someone wants to join.", "Try the games in Play. All six of them."];
+export const FORM_HINTS = ["Click Kareem's photo in six worlds. Something opens.", "I heard there's a hidden world."];
+export const GAME_HINTS = ["Play the game in six worlds. Someone wants to join.", "Try the games in Play. Six will do."];
 
 /** Picks a random line and never the one it picked last. */
 export function createPicker(random: () => number = Math.random) {
@@ -163,6 +163,29 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines, Lines]> = {
       thrown: ["Back into orbit!", "Make a wish!", "See you in seventy years!", "Shooting star, literally!"],
       special: ["Light the sky!", "Burn bright!", "Hotter than the sun!", "Full glow!"],
       cheer: ["Two bright lights in one sky!", "You shine, Kareem!", "Save some sky for me!", "We can be seen from space."],
+    },
+  ],
+  element: [
+    {
+      hello: ["Letter for you! No, wait. Next door.", "The wind isle is lovely before noon.", "I know every road in the valley.", "Never deliver soup near a volcano.", "My poncho has one cloth from each side.", "Got anything to send?"],
+      grab: ["Fragile! I'm fragile!", "This isn't my stop!", "Mind the parcels!", "Who's delivering who?"],
+      thrown: ["Express delivery!", "The wind's got me!", "Return to sender!", "Sign for me, please!"],
+      special: ["All four, together!", "Watch them circle!", "Round and round!", "Everybody gets a turn!"],
+      cheer: ["Kareem's got all four!", "The whole valley felt that!", "I should deliver his mail first.", "Look at him glow!"],
+    },
+    {
+      hello: ["Nana Clay. Sit, have some tea.", "Good clay tells you what it wants.", "That volcano is my oven.", "Every crooked pot is somebody's favorite.", "You're too thin. All of you.", "I made this hill, you know."],
+      grab: ["Wash your hands first!", "Careful with my back!", "I'm not dry yet!", "Put your Nana down!"],
+      thrown: ["I've dropped better pots than this!", "My tea! Save my tea!", "Oh, what a view!", "I'll dent the hill!"],
+      special: ["Up you come!", "Three pots, no cracks.", "The ground owes me a favor.", "Mind your toes!"],
+      cheer: ["He needs a bigger bowl now.", "Four elements and no scarf!", "I'll put him on a vase.", "That's a good strong glaze."],
+    },
+    {
+      hello: ["Quarta. All four at once.", "My left arm is rain today.", "Half of me wants a nap in the sun.", "Stone feet, cloud head."],
+      grab: ["You're holding a river!", "Warm side, careful!", "Part of you will get wet!", "I'm mostly weather!"],
+      thrown: ["The wind part loves this!", "Splash and thud!", "Four landings in one!", "Hold on, feet!"],
+      special: ["Turn, all of you!", "The circle is whole!", "Rain, ember, leaf, breeze!", "Balance!"],
+      cheer: ["We called them together!", "Now the valley has two.", "Kareem, you kept your eyebrows!", "Even the volcano clapped."],
     },
   ],
   pirate: [

@@ -178,6 +178,8 @@ function Front({ theme }: { theme: ThemeId }) {
       return <>{spokes.slice(0, 9).map((n) => <span key={n} className="fx-smoke" style={{ left: `${(n % 3) * 34 - 4}%`, top: `${Math.floor(n / 3) * 32}%`, animationDelay: `${n * 26}ms` }} />)}</>;
     case "saiyan":
       return <span className="fx-flash" />;
+    case "element":
+      return <>{spokes.slice(0, 8).map((n) => <span key={n} className="fx-element" style={{ background: ["#f2e6b8", "#e2683a", "#7d9a4a", "#4fa6c4"][n % 4], left: `${(n * 37) % 90}%`, animationDelay: `${n * 50}ms` }} />)}</>;
     case "pirate":
       return (
         <svg viewBox="0 0 100 125" className="fx-tide" preserveAspectRatio="none">

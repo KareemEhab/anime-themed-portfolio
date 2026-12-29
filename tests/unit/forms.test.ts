@@ -7,9 +7,11 @@ describe("found forms", () => {
     expect(parseForms(null)).toEqual([]);
     expect(parseForms("")).toEqual([]);
   });
-  it("opens the hidden world only when all six are found", () => {
+  it("opens the hidden world once any six open worlds are found", () => {
     expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja"))).toBe(false);
     expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja,pirate"))).toBe(false);
     expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja,saiyan"))).toBe(true);
+    expect(isSecretOpen(parseForms("note,gate,sword,ninja,saiyan,element"))).toBe(true);
+    expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja,saiyan,element"))).toBe(true);
   });
 });

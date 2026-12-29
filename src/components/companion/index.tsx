@@ -28,6 +28,7 @@ const loaders: Record<ThemeId, readonly [ArtLoader, ArtLoader, ArtLoader]> = {
   sword: [() => import("./art/sword"), () => import("./art/sword-second"), () => import("./art/sword-form")],
   ninja: [() => import("./art/ninja"), () => import("./art/ninja-second"), () => import("./art/ninja-form")],
   saiyan: [() => import("./art/saiyan"), () => import("./art/saiyan-second"), () => import("./art/saiyan-form")],
+  element: [() => import("./art/element"), () => import("./art/element-second"), () => import("./art/element-form")],
   pirate: [() => import("./art/pirate"), () => import("./art/pirate-second"), () => import("./art/pirate-form")],
 };
 

@@ -2,28 +2,33 @@
 import Image from "next/image";
 import { useEffect, type CSSProperties } from "react";
 import { forms } from "@/content/forms";
+import { useFoundForms } from "@/lib/progress";
 import { play } from "@/lib/sound";
 import { requestTheme } from "@/lib/theme-store";
-import { OPEN_THEMES, SECRET_THEME, THEMES } from "@/themes/registry";
+import { GOAL, OPEN_THEMES, SECRET_THEME, THEMES } from "@/themes/registry";
 import { Dialog } from "./Dialog";
 import "./finale.css";
 
 const STEP = 170;
 
-/** The reward for finding every form: all six together. Each panel leads to its world. */
+/** The reward for finding six forms: all the found ones together. Each panel leads to its world. */
 export default function Finale({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const found = useFoundForms();
+  const worlds = OPEN_THEMES.filter((id) => found.includes(id));
+  const count = worlds.length;
+
   useEffect(() => {
     if (!open) return;
-    const timers = OPEN_THEMES.map((_, index) => setTimeout(() => play("hit"), 250 + index * STEP));
-    timers.push(setTimeout(() => play("success"), 400 + OPEN_THEMES.length * STEP));
+    const timers = Array.from({ length: count }, (_, index) => setTimeout(() => play("hit"), 250 + index * STEP));
+    timers.push(setTimeout(() => play("success"), 400 + count * STEP));
     return () => timers.forEach(clearTimeout);
-  }, [open]);
+  }, [open, count]);
 
   return (
-    <Dialog open={open} onClose={onClose} label="All six forms" className="dialog-finale">
-      <h2>Six worlds, one Kareem</h2>
+    <Dialog open={open} onClose={onClose} label="Forms you found" className="dialog-finale">
+      <h2>{count > GOAL ? "Seven" : "Six"} worlds, one Kareem</h2>
       <ul className="finale">
-        {OPEN_THEMES.map((id, index) => (
+        {worlds.map((id, index) => (
           <li key={id} style={{ "--wait": `${200 + index * STEP}ms`, "--edge": THEMES[id].swatch[1] } as CSSProperties}>
             <button
               type="button"
@@ -40,7 +45,7 @@ export default function Finale({ open, onClose }: { open: boolean; onClose: () =
         ))}
       </ul>
       <div className="finale-end">
-        <p>You found every form, and that opened a seventh world. It stays in the world picker from now on.</p>
+        <p>Finding six forms opened a hidden world. It stays in the world picker from now on.</p>
         <button
           type="button"
           className="btn"
