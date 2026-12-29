@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 const worlds = {
@@ -56,6 +57,24 @@ test("the photo turns back, starts fresh in a new world, and the picker counts t
   await page.getByRole("button", { name: "Change world" }).click();
   await expect(page.getByText("Forms found: 1 of 6.")).toBeVisible();
   await expect(page.locator(".world-form")).toHaveCount(1);
+});
+
+test("finding the last form opens the finale, and the picker can reopen it", async ({ page }) => {
+  await page.addInitScript(() => localStorage.getItem("kh-forms") ?? localStorage.setItem("kh-forms", "titan,note,gate,sword,ninja"));
+  await page.goto("/?theme=saiyan");
+  await expect(page.getByRole("button", { name: /companion\. / })).toBeVisible();
+  await page.getByRole("button", { name: /Photo of Kareem/ }).click();
+  const finale = page.getByRole("dialog", { name: "All six forms" });
+  await expect(finale.getByRole("button", { name: /^Go to the/ })).toHaveCount(6);
+  await page.keyboard.press("Escape");
+  await expect(finale).toBeHidden();
+  await page.getByRole("button", { name: "Change world" }).click();
+  await page.getByRole("button", { name: "See them together" }).click();
+  await expect(finale).toBeVisible();
+  const problems = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze()).violations.map((v) => v.id);
+  expect(problems).toEqual([]);
+  await finale.getByRole("button", { name: "Go to the Naruto world" }).click();
+  await expect.poll(() => theme(page)).toBe("ninja");
 });
 
 test("changes through every world and remembers the last one", async ({ page }) => {

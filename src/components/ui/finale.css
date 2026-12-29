@@ -1,0 +1,16 @@
+.dialog-finale { width: min(76rem, calc(100vw - 1.6rem)); }
+.finale { display: flex; gap: 6px; height: min(56vh, 31rem); padding-inline: 2.2rem; overflow: hidden; }
+.finale li { flex: 1; min-width: 0; transition: flex-grow 350ms var(--ease-out); animation: finale-drop 520ms cubic-bezier(0.2, 1.25, 0.4, 1) var(--wait) backwards; }
+.finale li:nth-child(even) { --from: 115%; }
+@keyframes finale-drop { from { transform: translateY(var(--from, -115%)); } }
+.finale button { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; transform: skewX(-7deg); border: 4px solid var(--edge); }
+.finale button:focus-visible { outline-offset: -8px; }
+.finale img { position: absolute; left: 50%; top: 0; height: 100%; width: auto; max-width: none; aspect-ratio: 4 / 5; object-fit: cover; transform: translateX(-47%) skewX(7deg) scale(1.16); transform-origin: 50% 20%; }
+.finale button::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; animation: finale-flash 480ms ease-out calc(var(--wait) + 180ms); }
+@keyframes finale-flash { from { opacity: 0.9; } to { opacity: 0; } }
+.finale-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 2rem; margin-top: 1.2rem; }
+.finale-end p { max-width: 52ch; }
+@media (hover: hover) and (pointer: fine) { .finale li:hover { flex-grow: 1.7; } }
+@media (max-width: 700px) {
+  .finale { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); padding-inline: 1.1rem; }
+}

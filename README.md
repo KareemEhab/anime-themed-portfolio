@@ -23,7 +23,7 @@ Click my photo and it turns into that world's version of me:
 | Naruto | A smoke bomb | Smoke clears and there's a giant fox behind me | Repeat the hand signs |
 | Dragon Ball | An energy blast | Golden aura, golden hair, one ruined suit | Hold to charge, let go to fire |
 
-Each world also has a small game in the Play section. Click the photo again to turn it back. The world picker keeps track of which of the six versions you have found.
+Each world also has a small game in the Play section. Click the photo again to turn it back. The world picker keeps track of which of the six versions you have found, and there is a surprise when you have them all.
 
 The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind.
 

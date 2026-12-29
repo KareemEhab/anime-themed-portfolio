@@ -1,12 +1,28 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { onFinale } from "@/lib/bus";
 import { useTheme } from "@/lib/theme-store";
 import { THEMES } from "@/themes/registry";
 
 const PanelMotion = dynamic(() => import("./PanelMotion"), { ssr: false });
 const FxLayer = dynamic(() => import("@/components/fx"), { ssr: false });
 const Companion = dynamic(() => import("@/components/companion"), { ssr: false });
+
+const Finale = dynamic(() => import("./Finale"), { ssr: false });
+
+/** Downloads the finale only when somebody earns it. */
+function FinaleHost() {
+  const [wanted, setWanted] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => onFinale(() => {
+    // Never open on top of another dialog. The world picker has a button for later.
+    if (document.querySelector("dialog[open]")) return;
+    setWanted(true);
+    setOpen(true);
+  }), []);
+  return wanted ? <Finale open={open} onClose={() => setOpen(false)} /> : null;
+}
 
 /** Waits until the page has painted and the browser is idle, or until the visitor does something. */
 function useSettled() {
@@ -70,6 +86,7 @@ export function Effects() {
       <PanelMotion />
       <FxLayer />
       <Companion />
+      <FinaleHost />
     </>
   );
 }

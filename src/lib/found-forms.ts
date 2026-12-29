@@ -24,10 +24,10 @@ export function getFoundForms(): readonly ThemeId[] {
   return found;
 }
 
-/** Remembers that the visitor has seen this world's form. */
-export function markFormFound(id: ThemeId) {
+/** Remembers that the visitor has seen this world's form. Returns true when it was the last one missing. */
+export function markFormFound(id: ThemeId): boolean {
   const current = getFoundForms();
-  if (current.includes(id)) return;
+  if (current.includes(id)) return false;
   found = parseForms([...current, id].join(","));
   try {
     localStorage.setItem(KEY, found.join(","));
@@ -35,6 +35,7 @@ export function markFormFound(id: ThemeId) {
     // Keep it for this visit only.
   }
   listeners.forEach((listener) => listener());
+  return found.length === THEME_IDS.length;
 }
 
 export function useFoundForms(): readonly ThemeId[] {

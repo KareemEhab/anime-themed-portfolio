@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/kareem.webp";
 import { forms } from "@/content/forms";
-import { burstFrom, cheer } from "@/lib/bus";
+import { burstFrom, cheer, showFinale } from "@/lib/bus";
 import { markFormFound } from "@/lib/found-forms";
 import { play } from "@/lib/sound";
 import { useReducedMotion } from "@/lib/motion";
@@ -11,6 +11,8 @@ import { useTheme } from "@/lib/theme-store";
 import { THEMES, type ThemeId } from "@/themes/registry";
 
 const LENGTH = 1300;
+/** Leaves time to enjoy the sixth form before the finale opens. */
+const FINALE_WAIT = 2600;
 
 /** Turns true once the page has loaded, so the second picture never slows the first one down. */
 function useAfterLoad() {
@@ -43,8 +45,12 @@ export function Portrait() {
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const finale = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => {
+    clearTimeout(timer.current);
+    clearTimeout(finale.current);
+  }, []);
 
   return (
     <div
@@ -63,7 +69,7 @@ export function Portrait() {
           wake();
           setChangedIn(changed ? null : theme);
           if (!changed) {
-            markFormFound(theme);
+            if (markFormFound(theme)) finale.current = setTimeout(showFinale, FINALE_WAIT);
             cheer();
           }
           play("special");

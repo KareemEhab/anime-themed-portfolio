@@ -38,3 +38,17 @@ export function onCheer(handler: () => void) {
     cheerers.delete(handler);
   };
 }
+
+const finales = new Set<() => void>();
+
+/** Opens the screen with all six forms. */
+export function showFinale() {
+  finales.forEach((handler) => handler());
+}
+
+export function onFinale(handler: () => void) {
+  finales.add(handler);
+  return () => {
+    finales.delete(handler);
+  };
+}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useRef, useState, type MouseEvent } from "react";
 import { THEMES, THEME_IDS, type ThemeId } from "@/themes/registry";
 import { forms } from "@/content/forms";
+import { showFinale } from "@/lib/bus";
 import { useFoundForms } from "@/lib/found-forms";
 import { requestTheme, useTheme } from "@/lib/theme-store";
 import { setPref, usePref } from "@/lib/prefs";
@@ -78,11 +79,27 @@ export function Dock() {
 
       <Dialog open={open} onClose={() => setOpen(false)} label="Choose a world" className="dialog-worlds">
         <h2>Choose a world</h2>
-        <p className="worlds-found">
-          {found.length === THEME_IDS.length
-            ? "You found all six of my forms. Thanks for playing!"
-            : `Forms found: ${found.length} of ${THEME_IDS.length}. Click my photo in each world to collect them.`}
-        </p>
+        {found.length === THEME_IDS.length ? (
+          <div className="worlds-found worlds-done">
+            <p>You found all six of my forms!</p>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                opener.current?.focus();
+                setOpen(false);
+                // The picker has to close before the next dialog opens.
+                setTimeout(showFinale, 60);
+              }}
+            >
+              See them together
+            </button>
+          </div>
+        ) : (
+          <p className="worlds-found">
+            Forms found: {found.length} of {THEME_IDS.length}. Click my photo in each world. Something happens when you have them all.
+          </p>
+        )}
         <ul className="worlds">
           {THEME_IDS.map((id) => {
             const item = THEMES[id];
