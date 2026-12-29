@@ -4,17 +4,18 @@ import { useEffect, useRef, type ComponentType } from "react";
 import { useTheme } from "@/lib/theme-store";
 import { useReducedMotion } from "@/lib/motion";
 import type { ThemeId } from "@/themes/registry";
+import { SCENE_LOADERS } from "./load";
 import { Surge } from "./Surge";
 import TitanScene from "./TitanScene";
 
 const scenes: Record<ThemeId, ComponentType> = {
   titan: TitanScene,
-  note: dynamic(() => import("./NoteScene"), { ssr: false }),
-  gate: dynamic(() => import("./GateScene"), { ssr: false }),
-  sword: dynamic(() => import("./SwordScene"), { ssr: false }),
-  ninja: dynamic(() => import("./NinjaScene"), { ssr: false }),
-  saiyan: dynamic(() => import("./SaiyanScene"), { ssr: false }),
-  pirate: dynamic(() => import("./PirateScene"), { ssr: false }),
+  note: dynamic(SCENE_LOADERS.note, { ssr: false }),
+  gate: dynamic(SCENE_LOADERS.gate, { ssr: false }),
+  sword: dynamic(SCENE_LOADERS.sword, { ssr: false }),
+  ninja: dynamic(SCENE_LOADERS.ninja, { ssr: false }),
+  saiyan: dynamic(SCENE_LOADERS.saiyan, { ssr: false }),
+  pirate: dynamic(SCENE_LOADERS.pirate, { ssr: false }),
 };
 
 /** Fixed backdrop. Layers with data-depth drift with the scroll and the pointer. */

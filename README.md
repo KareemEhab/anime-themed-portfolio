@@ -33,7 +33,7 @@ The world picker keeps track of which of the six versions you have found. Find t
 
 The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind. They have several lines for every moment and never say the same one twice in a row.
 
-Every world has a small game in the Play section. Play all six and a second character joins in each world, with its own ability and lines. A button in the dock switches between the two. The second characters are original: Bryn, Fern, Pim, Tilda, Suzu, Bo and Nell.
+Every world has a small game in the Play section. Play all six and a second character joins in each world, with its own ability and lines: a small titan, a detective, a lab member, a fencer, a scroll ninja, an alien warrior or a shark first mate. A button in the dock switches between the two. The second characters are original: Bryn, Fern, Pim, Tilda, Suzu, Bo and Nell.
 
 You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja` or `saiyan`. The seventh has a link too, but it only works once you have opened it.
 
@@ -89,7 +89,7 @@ Import the repo at [vercel.com/new](https://vercel.com/new). It needs no setting
 
 ## How it's built
 
-Next.js 16, React 19, TypeScript, Tailwind CSS 4 and GSAP.
+Next.js 16, React 19, TypeScript and Tailwind CSS 4. The motion uses CSS, the Web Animations API and canvas, with no animation library.
 
 The page is prerendered, so all the text is there before any JavaScript runs. Each world's scene, character, toy and transition is a separate download that only happens when you visit that world. The worlds are drawn in SVG or canvas, and the sounds are generated in the browser, so there are no image packs or audio files to load. The second version of my photo loads after the page is ready. Animation stops when the tab is hidden. If your system asks for less motion, the site keeps still.
 

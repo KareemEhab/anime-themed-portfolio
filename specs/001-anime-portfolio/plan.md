@@ -7,7 +7,7 @@ One statically rendered Next.js page. The active theme is a `data-theme` attribu
 
 ## Technical Context
 **Language/Version**: TypeScript 5, Node 22
-**Primary Dependencies**: Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, GSAP with ScrollTrigger
+**Primary Dependencies**: Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS 4, CSS and Web Animations with scroll timelines
 **Storage**: localStorage for theme, sound and companion visibility
 **Testing**: Vitest for logic, Playwright with installed Chrome for behaviour
 **Target Platform**: Current Chrome, Edge, Firefox and Safari; phones and desktop

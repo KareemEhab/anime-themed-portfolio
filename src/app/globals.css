@@ -74,6 +74,13 @@
   .rail { position: relative; padding-left: 2.6rem; }
   .rail-line { position: absolute; left: 0.62rem; top: 0.6rem; bottom: 0.6rem; width: 4px; background: var(--line); }
   .rail-fill { position: absolute; inset: 0; background: var(--panel-accent); transform-origin: top; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rail { view-timeline: --rail block; }
+      .rail-fill { animation: rail-fill linear both; animation-timeline: --rail; animation-range: entry 30% exit-crossing 60%; }
+      @keyframes rail-fill { from { transform: scaleY(0); } }
+    }
+  }
   .rail ol { display: grid; gap: 2.2rem; }
   .rail ol > li { position: relative; }
   .rail-mark { position: absolute; left: -2.6rem; top: 0.25rem; width: 1.5rem; height: 1.5rem; background: var(--panel); border: 4px solid var(--panel-accent); transform: rotate(45deg); }

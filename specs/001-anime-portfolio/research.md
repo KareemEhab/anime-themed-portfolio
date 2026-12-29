@@ -1,7 +1,7 @@
 # Research
 
 - **Theme switching**: CSS variables under `[data-theme]`. A tiny inline script sets the attribute before paint. React context alone would flash the default theme.
-- **Scroll motion**: GSAP ScrollTrigger with `scrub`. It is free for all uses, and its official skill notes were followed (transforms only, `quickTo` for pointer tracking, cleanup with `useGSAP`).
+- **Scroll motion**: CSS scroll timelines and the Web Animations API, which run outside the main thread. GSAP ScrollTrigger was used first and removed, because its script-driven movement made the browser repaint the large backgrounds on every frame.
 - **Transitions**: one full-screen canvas. The View Transitions API was considered, but drawing smoke, lightning or a page of handwriting needs a canvas anyway.
 - **Particles**: one canvas with a config per theme, capped by screen size, paused when hidden.
 - **Sound**: Web Audio synthesis. No files to download or license.

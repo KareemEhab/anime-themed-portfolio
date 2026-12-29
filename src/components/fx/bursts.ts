@@ -1,6 +1,6 @@
 import type { Burst } from "@/lib/bus";
 import type { ThemeId } from "@/themes/registry";
-import { TAU, hash, hump, inCubic, lerp, makeBolt, outBack, outCubic, outExpo, polygon, rng, seg, slash, strokeBolt, type Bolt, type Ctx } from "./kit";
+import { TAU, hash, makeCanvas, hump, inCubic, lerp, makeBolt, outBack, outCubic, outExpo, polygon, rng, seg, slash, strokeBolt, type Bolt, type Ctx } from "./kit";
 import { digit, drawGlow, drawPuff, leaf, shuriken, stamp } from "./sprites";
 
 interface Piece {
@@ -306,6 +306,23 @@ function drawQuiet(ctx: Ctx, hit: Hit, colour: string) {
 }
 
 const MAX_HITS = 10;
+
+/**
+ * Draws one effect out of sight, so its sprites and brushes are ready before the first click needs them.
+ * Reading the canvas back is what makes the graphics card do the work now.
+ */
+export function warmBurst(theme: ThemeId) {
+  const scrap = makeCanvas(420, 420, (ctx) => {
+    for (const power of [1, 2]) {
+      const hit = makeHit(theme, { x: 210, y: 210, power }, 7919);
+      for (const part of [0.1, 0.35, 0.7]) {
+        hit.age = hit.life * part;
+        drawHit(ctx, hit);
+      }
+    }
+  });
+  if ("createImageBitmap" in window) void createImageBitmap(scrap).then((image) => image.close(), () => undefined);
+}
 
 /** Click effects. The loop runs only while something is on screen. */
 export function createBursts(canvas: HTMLCanvasElement, theme: () => ThemeId, quiet: () => boolean) {

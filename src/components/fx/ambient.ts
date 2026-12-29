@@ -1,5 +1,5 @@
 import type { ThemeId } from "@/themes/registry";
-import { TAU, clamp, lerp, polygon, rng, type Ctx, type Random } from "./kit";
+import { TAU, clamp, lerp, rng, type Ctx, type Random } from "./kit";
 import { cloudlet, digit, drawGlow, feather, leaf, stamp, wisp } from "./sprites";
 
 interface Mote {
@@ -100,10 +100,12 @@ const WORLDS: Record<ThemeId, World> = {
       const turn = Math.cos(time * 0.6 + m.phase);
       const sides = m.kind < 0.5 ? 3 : m.kind < 0.8 ? 6 : 4;
       ctx.beginPath();
-      polygon(ctx, Array.from({ length: sides }, (_, i) => {
+      const wide = r * (0.35 + 0.65 * Math.abs(turn));
+      for (let i = 0; i < sides; i++) {
         const a = m.angle + (i / sides) * TAU;
-        return [m.x + Math.cos(a) * r * (0.35 + 0.65 * Math.abs(turn)), m.y + Math.sin(a) * r] as const;
-      }));
+        ctx.lineTo(m.x + Math.cos(a) * wide, m.y + Math.sin(a) * r);
+      }
+      ctx.closePath();
       ctx.globalAlpha = 0.3 + 0.2 * m.depth;
       ctx.fillStyle = m.kind > 0.92 ? "#ffc266" : turn > 0 ? "#ffffff" : "#8ccff5";
       ctx.fill();
@@ -169,7 +171,11 @@ const WORLDS: Record<ThemeId, World> = {
 };
 
 const MARGIN = 110;
-const FRAME = 1000 / 40;
+/** Shortest time between two drawings in ms: every frame of a 60 Hz screen, or every second one. */
+const SMOOTH = 12;
+const LIGHT = 28;
+/** Average frame time that means the device is busy. */
+const BUSY = 24;
 
 export function moteCount(w: number, h: number) {
   const limit = w < 640 ? 12 : 46;
@@ -212,7 +218,9 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
   let w = 0, h = 0, scale = 1;
   let motes: Mote[] = [];
   let raf = 0, last = 0, time = 0;
-  let scrollAt = scrollY, wind = 0;
+  // Reading scrollY inside a frame can force a layout, so the scroll event keeps it up to date.
+  let scrolledTo = scrollY, scrollAt = scrolledTo, wind = 0;
+  let gap = LIGHT, frameAt = 0, average = 1000 / 60;
   let mouseX = -9999, mouseY = -9999;
 
   function resize() {
@@ -224,21 +232,26 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
     canvas.height = Math.round(h * scale);
     // A phone's address bar changes only the height. Keep the particles then.
     if (changed || !motes.length) motes = makeMotes(rand, w, h);
+    gap = w < 640 ? LIGHT : SMOOTH;
   }
 
   function tick(now: number) {
     raf = requestAnimationFrame(tick);
-    if (now - last < FRAME - 4) return;
+    // A device that cannot keep up draws every second frame from then on.
+    average = lerp(average, Math.min(100, now - frameAt), 0.03);
+    frameAt = now;
+    if (average > BUSY) gap = LIGHT;
+    if (now - last < gap) return;
     if (document.documentElement.hasAttribute("data-calm")) {
       last = now;
-      scrollAt = scrollY;
+      scrollAt = scrolledTo;
       return;
     }
     const dt = Math.min(0.06, (now - last) / 1000);
     last = now;
     time += dt;
-    const scrolled = scrollY - scrollAt;
-    scrollAt = scrollY;
+    const scrolled = scrolledTo - scrollAt;
+    scrollAt = scrolledTo;
     wind = lerp(wind, clamp(scrolled / dt, -2600, 2600), 0.22);
     for (const m of motes) {
       const speed = 0.4 + 0.8 * m.depth;
@@ -270,8 +283,8 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
   function run() {
     cancelAnimationFrame(raf);
     if (document.hidden) return;
-    last = performance.now();
-    scrollAt = scrollY;
+    last = frameAt = performance.now();
+    scrollAt = scrolledTo;
     raf = requestAnimationFrame(tick);
   }
   function move(event: PointerEvent) {
@@ -279,13 +292,19 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
     mouseY = event.clientY;
   }
 
+  function scroll() {
+    scrolledTo = scrollY;
+  }
+
   resize();
   run();
+  addEventListener("scroll", scroll, { passive: true });
   addEventListener("resize", resize);
   addEventListener("pointermove", move, { passive: true });
   document.addEventListener("visibilitychange", run);
   return () => {
     cancelAnimationFrame(raf);
+    removeEventListener("scroll", scroll);
     removeEventListener("resize", resize);
     removeEventListener("pointermove", move);
     document.removeEventListener("visibilitychange", run);

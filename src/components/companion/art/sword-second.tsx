@@ -2,38 +2,47 @@ import { locks } from "../rig";
 import { dress, later } from "./second";
 import sword from "./sword";
 
-/** Tilda, who sells potions from a backpack. One bottle makes a shield. */
-const ink = "#241a33";
-const flask = (fill: string) => <><path d="M-3-8H3V-3L8 6C9 10 7 12 4 12H-4C-7 12-9 10-8 6L-3-3Z" fill="#eaf7ff" strokeWidth="1.3" /><path d="M-5.6 3H5.6L7 7C7.6 9.6 6 11 4 11H-4C-6 11-7.6 9.6-7 7Z" fill={fill} stroke="none" /><path d="M-3.6-10H3.6V-7H-3.6Z" fill="#a9713f" strokeWidth="1.1" /></>;
+/** Lysa, a guild fencer. She lands a string of thrusts before you see the first one. */
+const ink = "#161d33";
+const steel = "#eef4fb";
+const rapier = <><path d="M-1.4 2 0 46 1.4 2Z" fill="#f4fbff" strokeWidth="1.3" /><path d="M-7 1C-7-4 7-4 7 1 4 4-4 4-7 1Z" fill="#e7b13c" strokeWidth="1.3" /><path d="M0-9V-2" stroke="#2f5fae" strokeWidth="3" strokeLinecap="round" /></>;
 
 const art = dress({
   ink,
-  tone: ["#b97b52", "#8f5836"],
-  shirt: ["#f7e3b4", "#cfae6d"],
-  vest: ["#d9a02b", "#a87614"],
-  trousers: ["#4d3b6b", "#35284c"],
-  boots: ["#7b4a2f", "#553019"],
+  tone: ["#f6cfae", "#d49d78"],
+  shirt: ["#2f5fae", "#1f4280"],
+  vest: [steel, "#aebfd2"],
+  trousers: ["#24365f", "#182441"],
+  boots: [steel, "#aebfd2"],
   overlay: sword.overlay,
   fxBack: sword.fxBack,
-  eyes: { iris: "#3f8f5c", glow: "#b6f0bd", pupil: "#241a33", shape: "open", brow: "#4b2450", browTilt: -0.3 },
-  back: (
+  eyes: { iris: "#2c9c8f", glow: "#b8fff0", pupil: "#161d33", shape: "sharp", brow: "#1d2a52", browTilt: 0.9 },
+  back: <><path d="M40 58C28 66 22 80 18 95 26 92 31 96 38 93 44 96 52 93 58 95 56 80 54 68 58 58Z" fill="#2c9c8f" /><path d="M33 72 28 90M44 72 42 90" stroke="#1d6f66" strokeWidth="1.6" /><g className="buddy-sheathed" transform="translate(33 70) rotate(24)">{rapier}</g></>,
+  torso: (
     <>
-      <path d="M14 52C14 44 22 42 30 42H40V90H26C18 90 14 86 14 78Z" fill="#8a5a3a" /><path d="M14 66H40" strokeWidth="1.5" /><path d="M18 70H32V82H18Z" fill="#a9713f" strokeWidth="1.4" />
-      <g transform="translate(20 36) rotate(-14)">{flask("#e4508a")}</g><g transform="translate(33 33) rotate(8)">{flask("#48b8d8")}</g>
+      <path d="M40 56.500C47 55 55 55 61 56.500L63 81C55 83 46 83 38.8 81Z" fill="#2f5fae" />
+      <path d="M41 58H60.500L61.5 69 51 75 40 69Z" fill={steel} /><path d="M51 58V75" stroke="#aebfd2" strokeWidth="1.4" /><path d="M51 61.5 54 65 51 68.5 48 65Z" fill="#e7b13c" strokeWidth="1.1" />
+      <path d="M38.6 76Q51 80 63 76" stroke="#e7b13c" strokeWidth="2.6" />
     </>
   ),
-  held: <g className="buddy-drawn" transform="translate(40.5 84)">{flask("#7fe0c0")}</g>,
-  hairBack: <g fill="#5e2c63"><circle cx="50" cy="-5" r="13" /><path d="M29 44C21 24 30 5 52 5 75 5 83 24 76 44L69 48 35 48Z" /></g>,
+  flap: <><path d="M38 77 30 91 43 89 49 79Z" fill="#2f5fae" strokeWidth="1.5" /><path d="M63 77 71 91 58 89 53 79Z" fill="#2f5fae" strokeWidth="1.5" /></>,
+  arm: { width: 6.2, upper: "#2f5fae", lower: steel, upperShade: "#1f4280", lowerShade: "#aebfd2", end: <circle cx="40.5" cy="76.6" r="3.7" fill={steel} strokeWidth="1.5" />, held: <g className="buddy-drawn" transform="translate(40.5 77)">{rapier}</g>, detail: <path d="M34.5 63C34 55.5 47 55.5 46.5 63L40.5 66Z" fill={steel} strokeWidth="1.4" /> },
+  hairBack: <path d="M29 44C21 26 30 5 52 5 75 5 83 26 76 44L71 50 34 50Z" fill="#1d2a52" />,
   hair: (
     <>
-      <path d={locks([[30, 42], [26, 24], [33, 10], [50, 5], [67, 9], [78, 23], [75, 42], [70, 28], [52, 17], [42, 28], [34, 30]], 0.08, -0.05)} fill="#8b4591" />
-      <path d="M37-3C44 3 57 3 63-3L62 3C56 8 44 8 38 3Z" fill="#48b8d8" strokeWidth="1.4" /><path d="M38 14Q46 9 55 10" stroke="#c98bd0" strokeWidth="2" strokeLinecap="round" />
+      <path d={locks([[32, 54], [25, 38], [27, 18], [42, 5], [60, 4], [75, 14], [80, 34], [74, 54], [72, 36], [68, 25], [60, 19], [48, 29], [39, 27], [35, 38]], 0.05, -0.04)} fill="#34498a" />
+      <path d="M38 12Q46 6 56 8" stroke="#93abf0" strokeWidth="2.3" strokeLinecap="round" />
+      <path d="M28 25 22 14 34 18 38 8 44 17" fill="#e7b13c" strokeWidth="1.3" />
+      <g transform="translate(52 -20)"><path className="buddy-cursor" d="M0-9 6 0 0 9-6 0Z" fill="#46d98b" strokeWidth="1.4" /></g>
     </>
   ),
   fxFront: (
     <g className="buddy-fx buddy-fx-skill">
-      <g className="buddy-dome"><path d="M50-34 118 4V76L50 114-18 76V4Z" fill="#7fe0f0" opacity="0.34" /><path d="M50-34 118 4V76L50 114-18 76V4ZM50-34V114M-18 4 118 76M118 4-18 76" fill="none" stroke="#1d7fa3" strokeWidth="2.6" /><path d="M-6 10 40-16" stroke="#fff" strokeWidth="5" strokeLinecap="round" /></g>
-      {[[-22, 20], [120, 34], [20, -30], [94, -18], [-14, 88], [112, 92]].map(([x, y], i) => <g key={i} transform={`translate(${x} ${y})`}><path className="buddy-spark" style={later(i, 0.1, 0.35)} d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="#ffd34d" stroke={ink} strokeWidth="1.2" /></g>)}
+      {[[-14, 0], [16, 0.1], [2, 0.2], [30, 0.3], [-28, 0.4], [8, 0.5]].map(([y, delay], i) => (
+        <g key={i} transform={`translate(74 ${58 + y * 0.8}) rotate(${y * 0.7})`}><g className="buddy-thrust" style={{ animationDelay: `${0.12 + delay}s` }}><path d="M0-2.5 88 0 0 2.5 8 0Z" fill="#d8fbff" stroke="#2c9ccf" strokeWidth="1.6" /><path d="M88-11 91-3 99 0 91 3 88 11 85 3 77 0 85-3Z" fill="#fff" stroke="#e7b13c" strokeWidth="1.6" /></g></g>
+      ))}
+      <g transform="translate(144 -8)"><g className="buddy-combo" stroke={ink} strokeWidth="1.5"><path d="M-34-15H34L28 15H-28Z" fill="#10203f" /><path d="M-24-5H24V5H-24Z" fill="#33456e" /><path className="buddy-drain" d="M-24-5H24V5H-24Z" fill="#46d98b" stroke="none" /></g></g>
+      {[[100, 24], [150, 40], [126, 82], [172, 70]].map(([x, y], i) => <g key={x} transform={`translate(${x} ${y})`}><path className="buddy-spark" style={later(i, 0.14, 0.2)} d="M0-10 2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.500Z" fill="#7fe8ff" stroke="#1d7fa3" strokeWidth="1.2" /></g>)}
     </g>
   ),
 });

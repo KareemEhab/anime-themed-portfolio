@@ -1,3 +1,4 @@
+import { prepareScene } from "@/components/scenes/load";
 import { reducedMotion } from "@/lib/motion";
 import { play } from "@/lib/sound";
 import { commitTheme, type ThemeRequest } from "@/lib/theme-store";
@@ -176,6 +177,7 @@ export function createTransitionRunner(canvas: HTMLCanvasElement) {
   }
 
   async function request(next: ThemeRequest) {
+    prepareScene(next.to);
     if (!sequencer.running && !waiting && next.from === next.to) return;
     if (!sequencer.running && !waiting) play("whoosh");
     if (library || reducedMotion()) {

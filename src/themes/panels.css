@@ -1,5 +1,7 @@
 /* The same markup becomes a stone slab, notebook, CRT, HUD window, scroll or manga panel. */
 .panel { position: relative; background: var(--panel); color: var(--panel-ink); padding: clamp(1.5rem, 4.5vw, 3.6rem); }
+/* Each panel is painted once and then only moved, so the backdrop drifting behind it costs nothing. */
+@media (min-width: 861px) { .panel { will-change: transform; } }
 .dialog-body { background: var(--panel); position: relative; }
 
 /* Titan: a dressed stone slab with a cloak-green strap */

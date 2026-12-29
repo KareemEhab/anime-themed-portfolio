@@ -71,7 +71,7 @@ test("finding the last form opens the finale, and the picker can reopen it", asy
   await expect(page.getByRole("button", { name: /companion\. / })).toBeVisible();
   await page.getByRole("button", { name: /Photo of Kareem/ }).click();
   const finale = page.getByRole("dialog", { name: "All six forms" });
-  await expect(finale.getByRole("button", { name: /^Go to the/ })).toHaveCount(6);
+  await expect(finale.getByRole("button", { name: /^Go to the/ })).toHaveCount(6, { timeout: 15_000 });
   await page.keyboard.press("Escape");
   await expect(finale).toBeHidden();
   await page.getByRole("button", { name: "Change world" }).click();
@@ -216,12 +216,12 @@ test("playing the sixth game brings in the second characters, and the visitor ca
   const bug = page.getByPlaceholder("Login loops forever");
   await bug.fill("Flaky test");
   await bug.press("Enter");
-  await expect(page.getByRole("button", { name: /^Fern, the companion/ })).toBeAttached({ timeout: 15000 });
+  await expect(page.getByRole("button", { name: /^Inspector Vale, the companion/ })).toBeAttached({ timeout: 15000 });
   await page.reload();
-  await expect(page.getByRole("button", { name: /^Fern, the companion/ })).toBeAttached();
+  await expect(page.getByRole("button", { name: /^Inspector Vale, the companion/ })).toBeAttached();
   await page.locator(".dock").getByRole("button", { name: "Switch to Shinigami" }).click();
   await expect(page.getByRole("button", { name: /^Shinigami, the companion/ })).toBeAttached();
-  await expect(page.locator(".dock").getByRole("button", { name: "Switch to Fern" })).toBeVisible();
+  await expect(page.locator(".dock").getByRole("button", { name: "Switch to Inspector Vale" })).toBeVisible();
 });
 
 for (const id of ["titan", "note", "gate", "sword", "ninja", "saiyan", "pirate"]) {

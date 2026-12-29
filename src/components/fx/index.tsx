@@ -4,7 +4,7 @@ import { onBurst } from "@/lib/bus";
 import { reducedMotion, useReducedMotion } from "@/lib/motion";
 import { getTheme, onThemeRequest, useTheme } from "@/lib/theme-store";
 import { startAmbient } from "./ambient";
-import { createBursts } from "./bursts";
+import { createBursts, warmBurst } from "./bursts";
 import { createTransitionRunner } from "./transition-runner";
 import "./cursors.css";
 
@@ -31,6 +31,19 @@ export default function FxLayer() {
   useEffect(() => {
     if (reduced || !ambient.current) return;
     return startAmbient(ambient.current, theme);
+  }, [theme, reduced]);
+
+  // Well after a world change has settled, and only when the browser has nothing better to do.
+  useEffect(() => {
+    if (reduced) return;
+    let idle = 0;
+    const timer = setTimeout(() => {
+      if ("requestIdleCallback" in window) idle = requestIdleCallback(() => warmBurst(theme), { timeout: 2000 });
+    }, 1200);
+    return () => {
+      clearTimeout(timer);
+      if (idle) cancelIdleCallback(idle);
+    };
   }, [theme, reduced]);
 
   useEffect(() => {
