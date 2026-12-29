@@ -8,7 +8,7 @@ My portfolio, set in six anime worlds and one I made up. Pick one and the whole 
 
 Here is what changing worlds looks like:
 
-![The page turning into the Death Note, Steins;Gate and Dragon Ball worlds](./docs/transitions.webp)
+![The page turning into the Death Note, Steins;Gate and Fourfold worlds](./docs/transitions.webp)
 
 Click my photo and it turns into that world's version of me:
 
