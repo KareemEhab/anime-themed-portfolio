@@ -42,7 +42,7 @@ export function Portrait() {
       >
         <span className="portrait-back" key={`back-${run}`} aria-hidden="true">{playing && <Behind theme={theme} />}</span>
         <span className="portrait-frame">
-          <Image src={photo} alt="" preload sizes="(max-width: 860px) 62vw, 380px" className="portrait-photo" />
+          <Image src={photo} alt="" preload fetchPriority="high" sizes="(max-width: 860px) 62vw, 380px" className="portrait-photo" />
           <span className="portrait-ink" data-on={inked || undefined}>
             <Image src={ink} alt="" sizes="(max-width: 860px) 62vw, 380px" loading="lazy" />
           </span>

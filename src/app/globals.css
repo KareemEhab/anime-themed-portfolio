@@ -154,6 +154,13 @@
     .dock-icon:hover { background: color-mix(in srgb, var(--panel-accent) 12%, transparent); }
   }
 
+  /* Short laptop screens: keep the buttons clear of the dock. */
+  @media (min-width: 861px) and (max-height: 760px) {
+    .hero { padding-block: 4.5rem 5.5rem; }
+    .hero h1 { font-size: calc(clamp(3rem, 15vh, 6.5rem) * var(--display-scale)); }
+    .hero-role { margin-top: 0.9rem; }
+    .hero-place { display: none; }
+  }
   @media (max-width: 860px) {
     .topbar nav { display: none; }
     /* On a narrow screen the art sits right behind the text, so fade it back. */

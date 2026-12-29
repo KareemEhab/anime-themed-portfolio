@@ -1,30 +1,36 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { getTheme } from "@/lib/theme-store";
-import { useReducedMotion } from "@/lib/motion";
-import type { ThemeId } from "@/themes/registry";
+import { useEffect, useState } from "react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
+const PanelMotion = dynamic(() => import("./PanelMotion"), { ssr: false });
 const FxLayer = dynamic(() => import("@/components/fx"), { ssr: false });
 const Companion = dynamic(() => import("@/components/companion"), { ssr: false });
 
-/** How a panel arrives in each world. */
-const entrances: Record<ThemeId, gsap.TweenVars> = {
-  titan: { y: 90, rotation: 0.6, duration: 0.8, ease: "power4.out" },
-  note: { rotationY: -38, transformOrigin: "0% 50%", transformPerspective: 1400, opacity: 0, duration: 0.9, ease: "power3.out" },
-  gate: { scaleY: 0.02, opacity: 0.4, duration: 0.5, ease: "expo.out" },
-  sword: { x: 80, opacity: 0, duration: 0.6, ease: "power3.out" },
-  ninja: { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "power3.inOut" },
-  saiyan: { scale: 1.12, rotation: -1.5, opacity: 0, duration: 0.45, ease: "back.out(1.6)" },
-};
+/** Waits until the page has painted and the browser is idle, or until the visitor does something. */
+function useSettled() {
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    const off = new AbortController();
+    const go = () => {
+      off.abort();
+      setSettled(true);
+    };
+    const afterLoad = () => {
+      if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 1500 });
+      else setTimeout(go, 300);
+    };
+    for (const type of ["pointerdown", "pointermove", "keydown", "scroll"]) {
+      addEventListener(type, go, { signal: off.signal, passive: true });
+    }
+    if (document.readyState === "complete") afterLoad();
+    else addEventListener("load", afterLoad, { signal: off.signal });
+    return () => off.abort();
+  }, []);
+  return settled;
+}
 
 export function Effects() {
-  const reduced = useReducedMotion();
+  const settled = useSettled();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -50,26 +56,10 @@ export function Effects() {
     };
   }, []);
 
-  useGSAP(
-    () => {
-      if (reduced) return;
-      ScrollTrigger.batch(".panel", {
-        start: "top 88%",
-        once: true,
-        onEnter: (panels) =>
-          gsap.from(panels, { ...entrances[getTheme()], stagger: 0.08, clearProps: "all" }),
-      });
-      gsap.fromTo(
-        ".rail-fill",
-        { scaleY: 0 },
-        { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".rail", start: "top 70%", end: "bottom 60%", scrub: 0.4 } },
-      );
-    },
-    { dependencies: [reduced], revertOnUpdate: true },
-  );
-
+  if (!settled) return null;
   return (
     <>
+      <PanelMotion />
       <FxLayer />
       <Companion />
     </>
