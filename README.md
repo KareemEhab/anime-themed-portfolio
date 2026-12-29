@@ -1,5 +1,7 @@
 # Kareem Hamouda's anime portfolio
 
+Live at [anime-themed-portfolio-rho.vercel.app](https://anime-themed-portfolio-rho.vercel.app).
+
 My portfolio, set in six anime worlds. Pick one and the whole site changes with it: colors, font, background, cursor, sounds, windows, and a small character that follows you down the page.
 
 ![The six worlds side by side](./docs/worlds.webp)
