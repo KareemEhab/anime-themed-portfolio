@@ -126,7 +126,7 @@ export default function SaiyanScene() {
       </div>
       <div className="layer" data-depth="0.3">
         <svg {...BOX}>
-          <g className="saiyan-dragon">
+          <g className="surge-dragon"><g className="saiyan-dragon">
             <Cloud x={1360} y={96} s={1.15} flip />
             <g className="saiyan-an-coil" style={{ animationDelay: "-5.2s" }}><Coil p={[[1500, 640], [1360, 800], [1120, 720], [1010, 560]]} w0={40} w1={7} belly={1} n={24} /><path d="M1010 566C980 552 950 556 930 530C962 534 974 526 984 514C976 494 978 480 990 462C1000 492 1022 510 1024 552z" fill="#c4421a" stroke={LINE} strokeWidth="5" strokeLinejoin="round" /></g>
             <g className="saiyan-an-coil" style={{ animationDelay: "-3.6s" }}><Coil p={[[1440, 110], [1680, 150], [1690, 500], [1470, 670]]} w0={56} w1={42} belly={1} /></g>
@@ -137,7 +137,7 @@ export default function SaiyanScene() {
               <g className="saiyan-an-whisker" fill="none" stroke={LINE} strokeWidth="9" strokeLinecap="round"><path d="M-150 -18C-210 -30 -232 24 -290 10C-320 2 -330 -20 -322 -40M-140 6C-190 30 -190 78 -240 88C-262 92 -276 82 -280 68" /><path d="M-150 -18C-210 -30 -232 24 -290 10C-320 2 -330 -20 -322 -40M-140 6C-190 30 -190 78 -240 88C-262 92 -276 82 -280 68" stroke="#ffe08a" strokeWidth="4" /></g>
               <Head />
             </g></g>
-          </g>
+          </g></g>
         </svg>
       </div>
       <div className="layer" data-depth="0.5">

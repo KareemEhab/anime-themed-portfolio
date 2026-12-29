@@ -4,6 +4,7 @@ import { useEffect, useRef, type ComponentType } from "react";
 import { useTheme } from "@/lib/theme-store";
 import { useReducedMotion } from "@/lib/motion";
 import type { ThemeId } from "@/themes/registry";
+import { Surge } from "./Surge";
 import TitanScene from "./TitanScene";
 
 const scenes: Record<ThemeId, ComponentType> = {
@@ -13,6 +14,7 @@ const scenes: Record<ThemeId, ComponentType> = {
   sword: dynamic(() => import("./SwordScene"), { ssr: false }),
   ninja: dynamic(() => import("./NinjaScene"), { ssr: false }),
   saiyan: dynamic(() => import("./SaiyanScene"), { ssr: false }),
+  pirate: dynamic(() => import("./PirateScene"), { ssr: false }),
 };
 
 /** Fixed backdrop. Layers with data-depth drift with the scroll and the pointer. */
@@ -39,6 +41,7 @@ export function SceneStage() {
   return (
     <div className="scene-stage" ref={root} data-scene={theme} aria-hidden="true">
       <Scene />
+      <Surge key={theme} stage={root} theme={theme} />
     </div>
   );
 }

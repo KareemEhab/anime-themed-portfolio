@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { fontVariables } from "./fonts";
 import { profile } from "@/content/profile";
 import { siteUrl } from "@/lib/site";
-import { DEFAULT_THEME, THEMES, THEME_IDS } from "@/themes/registry";
+import { DEFAULT_THEME, OPEN_THEMES, SECRET_THEME, THEMES } from "@/themes/registry";
 import "./globals.css";
 
 const title = `${profile.name}, ${profile.role}`;
@@ -29,7 +29,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before the first paint so a saved or linked world never flashes the default one.
-const pickTheme = `(function(){var d=document.documentElement,ids=${JSON.stringify(THEME_IDS)},t;d.classList.add("js");try{t=new URLSearchParams(location.search).get("theme");if(ids.indexOf(t)<0)t=localStorage.getItem("kh-theme")}catch(e){}if(ids.indexOf(t)>=0)d.dataset.theme=t})()`;
+// The hidden world only counts once every other form has been found.
+const pickTheme = `(function(){var d=document.documentElement,ids=${JSON.stringify(OPEN_THEMES)},t;d.classList.add("js");try{var f=(localStorage.getItem("kh-forms")||"").split(",");if(ids.every(function(i){return f.indexOf(i)>=0}))ids.push("${SECRET_THEME}")}catch(e){}try{t=new URLSearchParams(location.search).get("theme");if(ids.indexOf(t)<0)t=localStorage.getItem("kh-theme")}catch(e){}if(ids.indexOf(t)>=0)d.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

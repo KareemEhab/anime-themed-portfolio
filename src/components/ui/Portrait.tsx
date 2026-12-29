@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/kareem.webp";
 import { forms } from "@/content/forms";
 import { burstFrom, cheer, showFinale } from "@/lib/bus";
-import { markFormFound } from "@/lib/found-forms";
+import { markFormFound } from "@/lib/progress";
 import { play } from "@/lib/sound";
 import { useReducedMotion } from "@/lib/motion";
 import { useTheme } from "@/lib/theme-store";
 import { THEMES, type ThemeId } from "@/themes/registry";
+import { FormQuest } from "./Quests";
 
 const LENGTH = 1300;
 /** Leaves time to enjoy the sixth form before the finale opens. */
@@ -46,11 +47,22 @@ export function Portrait() {
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const finale = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const behind = useRef<HTMLCanvasElement>(null);
+  const before = useRef<HTMLCanvasElement>(null);
+  const dragon = useRef<() => void>(undefined);
 
   useEffect(() => () => {
     clearTimeout(timer.current);
     clearTimeout(finale.current);
+    dragon.current?.();
   }, []);
+
+  function callDragon() {
+    void import("./dragon").then(({ flyDragon }) => {
+      dragon.current?.();
+      if (behind.current && before.current) dragon.current = flyDragon(behind.current, before.current);
+    });
+  }
 
   return (
     <div
@@ -60,6 +72,7 @@ export function Portrait() {
       onPointerEnter={wake}
     >
       <span className="portrait-glow" aria-hidden="true" />
+      {theme === "saiyan" && <canvas ref={behind} className="portrait-dragon portrait-dragon-behind" aria-hidden="true" />}
       <button
         type="button"
         className="portrait-button"
@@ -74,6 +87,7 @@ export function Portrait() {
           }
           play("special");
           if (reduced) return;
+          if (theme === "saiyan" && !changed) callDragon();
           burstFrom(event.currentTarget, 2);
           setRun((value) => value + 1);
           setPlaying(true);
@@ -99,7 +113,9 @@ export function Portrait() {
           <span className="portrait-front" key={`front-${run}`} aria-hidden="true">{playing && <Front theme={theme} />}</span>
         </span>
       </button>
+      {theme === "saiyan" && <canvas ref={before} className="portrait-dragon" aria-hidden="true" />}
       <p className="portrait-caption">{changed ? words.photoDone : words.photoHint}</p>
+      <FormQuest />
     </div>
   );
 }
@@ -161,5 +177,13 @@ function Front({ theme }: { theme: ThemeId }) {
       return <>{spokes.slice(0, 9).map((n) => <span key={n} className="fx-smoke" style={{ left: `${(n % 3) * 34 - 4}%`, top: `${Math.floor(n / 3) * 32}%`, animationDelay: `${n * 26}ms` }} />)}</>;
     case "saiyan":
       return <span className="fx-flash" />;
+    case "pirate":
+      return (
+        <svg viewBox="0 0 100 125" className="fx-tide" preserveAspectRatio="none">
+          <path d="M-20 30Q-5 12 10 30Q25 12 40 30Q55 12 70 30Q85 12 100 30Q115 12 130 30V260H-20z" fill="#bff3ec" />
+          <path d="M-20 44Q-2 24 16 44Q34 24 52 44Q70 24 88 44Q106 24 124 44V260H-20z" fill="#2f9aa3" />
+          <path d="M-20 62Q0 40 20 62Q40 40 60 62Q80 40 100 62Q120 40 140 62V260H-20z" fill="#125566" />
+        </svg>
+      );
   }
 }

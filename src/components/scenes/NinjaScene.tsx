@@ -42,7 +42,7 @@ function Fox() {
           {set.map((i) => <g key={i}><path d={TAILS[i].d} fill="#bd3f14" stroke="#5e1407" strokeWidth="5" strokeLinejoin="round" /><path d={TAILS[i].shade} fill="#8a240b" /><path d={TAILS[i].tip} fill="#4a0f05" /><path d={TAILS[i].rim} fill="none" stroke="#ff9a45" strokeWidth="4" /></g>)}
         </g>
       ))}
-      <g transform="translate(128 -268) scale(.94)">
+      <g className="surge-fox-head"><g transform="translate(128 -268) scale(.94)">
         <path d="M-170 460C-160 160 -110 40 0 20C120 40 170 150 190 460z" fill="#8f260c" /><path d="M-170 460C-160 160 -110 40 0 20C-70 70 -120 180 -126 460z" fill="#c4471a" />
         <path d="M-84 10L-134 -166C-96 -150 -56 -112 -36 -62L36 -62C56 -112 96 -150 134 -166L84 10L112 40L82 48L96 84L58 82L22 142L0 158L-22 142L-58 82L-96 84L-82 48L-112 40z" fill="#a83210" />
         <path d="M0 -62H36C56 -112 96 -150 134 -166L84 10L112 40L82 48L96 84L58 82L22 142L0 158z" fill="#7a1d0a" /><path d="M-84 10L-134 -166C-96 -150 -56 -112 -36 -62" fill="none" stroke="#ff8a35" strokeWidth="5" />
@@ -51,7 +51,7 @@ function Fox() {
         <g className="ninja-an-eyes"><path d="M-66 18C-50 12 -32 20 -23 34C-40 36 -58 32 -66 18zM66 18C50 12 32 20 23 34C40 36 58 32 66 18z" fill="#ffd23c" /><path d="M-44 17l5 9 -3 8 -5 -8zM44 17l-5 9 3 8 5 -8z" fill="#5a0f04" /></g>
         <path d="M-14 122L0 112L14 122L0 136z" fill="#240602" /><path d="M-60 88C-40 128 -20 146 0 148C20 146 40 128 60 88" fill="none" stroke="#2a0803" strokeWidth="4" /><path d="M-44 112l5 17 7 -7zM44 112l-5 17 -7 -7zM-25 130l4 14 7 -6zM25 130l-4 14 -7 -6z" fill="#fff0cf" />
         <path d="M-20 -40L0 6L20 -40M-8 60L0 92L8 60" fill="none" stroke="#5e1407" strokeWidth="5" />
-      </g>
+      </g></g>
     </g>
   );
 }
@@ -135,7 +135,7 @@ export default function NinjaScene() {
           <path d="M-100 660C120 620 260 668 420 640C600 610 700 650 900 640V760H-100z" fill="#ffc068" />
         </svg>
       </div>
-      <div className="layer" data-depth="0.15"><svg {...BOX}><g className="ninja-fox"><Fox /></g></svg></div>
+      <div className="layer" data-depth="0.15"><svg {...BOX}><g className="ninja-fox"><g className="surge-fox"><Fox /></g></g></svg></div>
       <div className="layer" data-depth="0.28">
         <svg {...BOX}>
           <g className="ninja-cliff">

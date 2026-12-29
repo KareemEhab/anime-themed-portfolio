@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "re
 import type { CSSProperties, FormEvent } from "react";
 import { burstFrom } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { BUG_MAX, BUG_SECONDS, cleanText, fixedLine, writingPlan, type WritingPlan } from "./logic";
 import { Status, useTimers } from "./kit";
@@ -271,6 +272,7 @@ export default function NoteToy() {
 
   function written(id: number) {
     play("hit");
+    gamePlayed("note");
     const due = Date.now() + BUG_SECONDS * 1000;
     setEntries((list) => list.map((entry) => (entry.id === id && entry.due === null ? { ...entry, due } : entry)));
     setLeft(BUG_SECONDS);

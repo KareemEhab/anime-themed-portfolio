@@ -1,6 +1,7 @@
 import { burst } from "@/lib/bus";
 import { play } from "@/lib/sound";
-import type { Theme, ThemeId } from "@/themes/registry";
+import type { ThemeId } from "@/themes/registry";
+import { createPicker, type Lines } from "./lines";
 import type { Expression } from "./rig";
 import {
   bounce,
@@ -26,7 +27,7 @@ import {
 
 type Mode = "home" | "special" | "drag" | "fly" | "return";
 type Pose =
-  | "idle" | "act" | "wave" | "walk" | "run" | "travel" | "special" | "grab" | "fly" | "land"
+  | "idle" | "act" | "wave" | "walk" | "run" | "travel" | "special" | "skill" | "grab" | "fly" | "land"
   | "rewind" | "shatter" | "respawn" | "gone" | "aim" | "blinkout" | "blinkin";
 type Face = Expression | "shout";
 
@@ -43,7 +44,11 @@ export interface StageElements {
 
 export interface EngineOptions {
   theme: ThemeId;
-  buddy: Theme["buddy"];
+  lines: Lines;
+  /** Extra hellos that point at a secret, while there is one left. */
+  hints: () => readonly string[];
+  /** The character that joins after all six games. */
+  second: boolean;
   still: boolean;
 }
 
@@ -57,10 +62,12 @@ const DRAG_START = 6;
 const RUN_SPEED = 440;
 const TRAVEL_SPEED = 1500;
 const IDLE_ACT_AFTER = 8000;
-const SPECIAL_MS: Record<ThemeId, number> = { titan: 1100, note: 1800, gate: 1200, sword: 1150, ninja: 1760, saiyan: 1700 };
-const SHOUTS: Record<ThemeId, Face> = { titan: "shout", note: "happy", gate: "surprised", sword: "shout", ninja: "shout", saiyan: "shout" };
+const SPECIAL_MS: Record<ThemeId, number> = { titan: 1100, note: 1800, gate: 1200, sword: 1150, ninja: 1760, saiyan: 1700, pirate: 1100 };
+/** The second characters have abilities of their own. */
+const SKILL_MS: Record<ThemeId, number> = { titan: 1300, note: 2400, gate: 1900, sword: 1200, ninja: 1500, saiyan: 1800, pirate: 1400 };
+const SHOUTS: Record<ThemeId, Face> = { titan: "shout", note: "happy", gate: "surprised", sword: "shout", ninja: "shout", saiyan: "shout", pirate: "shout" };
 /** How long after release each theme starts its way home, if it has not settled before. */
-const AIR_MS: Record<ThemeId, number> = { titan: 950, note: 950, gate: 2100, sword: 2100, ninja: 2100, saiyan: 1900 };
+const AIR_MS: Record<ThemeId, number> = { titan: 950, note: 950, gate: 2100, sword: 2100, ninja: 2100, saiyan: 1900, pirate: 1100 };
 
 /**
  * Moves the character. One animation frame loop runs only while something is moving;
@@ -98,7 +105,7 @@ export class CompanionEngine {
   private last = 0;
   private acting: "wave" | "act" | null = null;
   private suppressClick = false;
-  private helloIndex = 0;
+  private readonly pick = createPicker();
   private actTimer = 0;
   private poseTimer = 0;
   private bubbleTimer = 0;
@@ -227,16 +234,27 @@ export class CompanionEngine {
 
   private greet() {
     if (this.mode !== "home") return;
-    this.say(this.options.buddy.hello[this.helloIndex % this.options.buddy.hello.length]);
-    this.helloIndex += 1;
+    this.sayHello();
     if (this.options.still) return;
+    this.act("wave", 1500);
+  }
+
+  private sayHello() {
+    this.say(this.pick([...this.options.lines.hello, ...this.options.hints()]));
+  }
+
+  /** Said by a character that has just taken over from the other one. */
+  introduce() {
+    this.say(this.pick(this.options.lines.hello));
+    if (this.options.still) return;
+    burst({ x: this.body.x, y: this.body.y, power: 1.8 });
     this.act("wave", 1500);
   }
 
   /** Reacts when Kareem's photo transforms. */
   cheer() {
     if (this.mode !== "home") return;
-    this.say(this.options.buddy.cheer);
+    this.say(this.pick(this.options.lines.cheer));
     if (!this.options.still) this.act("wave", 1500);
   }
 
@@ -283,7 +301,7 @@ export class CompanionEngine {
       return;
     }
     if (this.mode !== "home") return;
-    this.say(this.options.buddy.special);
+    this.say(this.pick(this.options.lines.special));
     play("special");
     if (this.options.still) return;
     burst({ x: this.body.x, y: this.body.y, power: 1.6 });
@@ -297,8 +315,10 @@ export class CompanionEngine {
     this.el.root.style.setProperty("--buddy-c2", `${roomRight ? reach : -reach * 2}px`);
     this.placeGhosts(null);
     this.setMode("special");
-    this.setPose("special");
-    this.setFace(SHOUTS[this.options.theme]);
+    // Abilities that reach far point at the middle of the page.
+    if (this.options.second || this.options.theme === "pirate") this.facing = this.body.x > width / 2 ? -1 : 1;
+    this.setPose(this.options.second ? "skill" : "special");
+    this.setFace(this.options.second && this.options.theme === "gate" ? "happy" : SHOUTS[this.options.theme]);
     this.wake();
   };
 
@@ -356,7 +376,7 @@ export class CompanionEngine {
     record(this.path, { x: this.body.x, y: this.body.y, rot: 0 });
     this.setPose("grab");
     this.setFace("surprised");
-    this.say(this.options.buddy.grab);
+    this.say(this.pick(this.options.lines.grab));
     play("grab");
     this.wake();
   }
@@ -374,7 +394,7 @@ export class CompanionEngine {
     this.setMode("fly");
     this.setPose("fly");
     if (Math.hypot(this.body.vx, this.body.vy) > 250) {
-      this.say(this.options.buddy.thrown);
+      this.say(this.pick(this.options.lines.thrown));
       play("throw");
     }
     this.wake();
@@ -502,13 +522,14 @@ export class CompanionEngine {
       if (theme === "titan") target = 70 + 62 * this.swing() ** 2;
       else if (theme === "note") target = 72 + Math.sin(this.clock * 9) * 10;
       else if (theme === "saiyan") target = 34 + Math.sin(this.clock * 7) * 5;
+      else if (theme === "pirate") target = 22 + Math.sin(this.clock * 5) * 7;
       else if (theme === "sword") target = 3;
     }
     if (target > 0) {
       this.lift = follow(this.lift, target, 9, dt);
       this.fall = 0;
     } else if (this.lift > 0) {
-      const gentle = this.options.theme === "note" || this.options.theme === "saiyan";
+      const gentle = this.options.theme === "note" || this.options.theme === "saiyan" || this.options.theme === "pirate";
       this.fall = Math.min(this.fall + (gentle ? 700 : 2200) * dt, gentle ? 260 : 1400);
       this.lift -= this.fall * dt;
       if (this.lift <= 0) {
@@ -520,7 +541,7 @@ export class CompanionEngine {
   }
 
   private stepSpecial() {
-    if (this.modeMs < SPECIAL_MS[this.options.theme]) return;
+    if (this.modeMs < (this.options.second ? SKILL_MS : SPECIAL_MS)[this.options.theme]) return;
     this.setMode("home");
     this.setPose("idle");
     this.setFace("normal");
@@ -584,7 +605,7 @@ export class CompanionEngine {
       this.body.rot = follow(this.body.rot, Math.round(this.body.rot / 360) * 360, 12, dt);
       this.setPose("land");
     }
-    const saved = this.modeMs > AIR_MS[theme] && (theme === "titan" || theme === "note");
+    const saved = this.modeMs > AIR_MS[theme] && (theme === "titan" || theme === "note" || theme === "pirate");
     if (this.settledMs > 420 || this.modeMs > AIR_MS[theme] + 900 || saved) this.startReturn();
   }
 
@@ -598,7 +619,7 @@ export class CompanionEngine {
     this.body.vx = 0;
     this.body.vy = 0;
     this.body.spin = 0;
-    if (theme === "titan" || theme === "note") {
+    if (theme === "titan" || theme === "note" || theme === "pirate") {
       const home = homeX(this.layout, this.progress);
       if (Math.abs(home - this.from.x) > 20) this.facing = Math.sign(home - this.from.x);
       this.setPose("travel");
@@ -650,7 +671,7 @@ export class CompanionEngine {
         this.squash = { value: 0.78, speed: 0 };
         this.arrive();
       }
-    } else if (theme === "note") {
+    } else if (theme === "note" || theme === "pirate") {
       const length = clamp(Math.hypot(homeAt - from.x, floor - from.y) * 1.7, 900, 1900);
       const t = clamp(modeMs / length, 0, 1);
       const u = easeInOut(t);

@@ -1,4 +1,8 @@
-export const THEME_IDS = ["titan", "note", "gate", "sword", "ninja", "saiyan"] as const;
+/** The worlds anyone can visit. */
+export const OPEN_THEMES = ["titan", "note", "gate", "sword", "ninja", "saiyan"] as const;
+/** Opens once all of Kareem's forms from the other worlds have been found. */
+export const SECRET_THEME = "pirate" as const;
+export const THEME_IDS = [...OPEN_THEMES, SECRET_THEME] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export const DEFAULT_THEME: ThemeId = "titan";
 
@@ -17,7 +21,8 @@ export interface Theme {
   /** One line under each section heading. */
   lines: Record<SectionKey, string>;
   hero: string;
-  buddy: { name: string; hello: string[]; grab: string; thrown: string; special: string; cheer: string };
+  /** The character at the bottom, then the one that joins after all six games. */
+  cast: readonly [string, string];
   toy: { title: string; how: string };
   photoHint: string;
   /** Shown under the photo once it has changed. */
@@ -41,14 +46,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Every giant has a weak spot. Timing matters.",
       contact: "Send a messenger. I usually answer within a day.",
     },
-    buddy: {
-      name: "Scout",
-      hello: ["Gas tanks are full.", "Best view is from the top of the wall.", "Which way is the sea?"],
-      grab: "Hey! My cables!",
-      thrown: "Hooks out!",
-      special: "For the scouts!",
-      cheer: "Wait, Kareem is a titan too?!",
-    },
+    cast: ["Scout", "Bryn"],
     toy: { title: "Bring down the giant", how: "Three vines hold it together. Press Strike when the marker is inside the red band to cut one." },
     photoHint: "Click to transform",
     photoDone: "15 meters tall. Click to turn back",
@@ -69,14 +67,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "The bug whose name is written in this note shall be fixed.",
       contact: "Write your name and a message. Nothing bad happens, I promise.",
     },
-    buddy: {
-      name: "Shinigami",
-      hello: ["Got any apples?", "Humans write such interesting things.", "I was bored, so I came here."],
-      grab: "Careful with the wings.",
-      thrown: "I can fly, you know.",
-      special: "An apple! Finally.",
-      cheer: "Nice wings. Is that apple for me?",
-    },
+    cast: ["Shinigami", "Fern"],
     toy: { title: "Write a bug in the note", how: "Write the name of a bug that annoys you. It gets fixed in 40 seconds." },
     photoHint: "Click to write my name",
     photoDone: "Now I have the wings",
@@ -97,14 +88,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Send a message to the past and watch the number change.",
       contact: "Messages to the present are also welcome.",
     },
-    buddy: {
-      name: "Lab member",
-      hello: ["Don't touch the microwave.", "The number moved again.", "I need a cold soda."],
-      grab: "The organization has found me!",
-      thrown: "Rewinding!",
-      special: "Time leap ready.",
-      cheer: "The experiment worked!",
-    },
+    cast: ["Lab member", "Pim"],
     toy: { title: "Send a message back", how: "Type a short message to your past self. Every message leads to a different world line." },
     photoHint: "Click to shift the world line",
     photoDone: "World line 1.048596. Click to go back",
@@ -125,14 +109,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Chain your hits before the boss recovers.",
       contact: "Send a party invite.",
     },
-    buddy: {
-      name: "Swordsman",
-      hello: ["Two swords are better than one.", "Safe zone. We can rest here.", "Next floor?"],
-      grab: "Is this a grab attack?",
-      thrown: "HP dropping!",
-      special: "Switch!",
-      cheer: "Two swords? Good choice.",
-    },
+    cast: ["Swordsman", "Tilda"],
     toy: { title: "Boss fight", how: "Press Attack quickly to build a combo. The boss heals when you stop." },
     photoHint: "Click to start the link",
     photoDone: "Player KAREEM is online",
@@ -153,14 +130,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Repeat the hand signs in order to release the technique.",
       contact: "Send a hawk, or use the form.",
     },
-    buddy: {
-      name: "Young ninja",
-      hello: ["Ramen after this?", "I can do this all day!", "Watch me!"],
-      grab: "Let go of the jacket!",
-      thrown: "Substitution!",
-      special: "Clones!",
-      cheer: "Whoa, a giant fox!",
-    },
+    cast: ["Young ninja", "Suzu"],
     toy: { title: "Hand signs", how: "Watch the signs, then repeat them. Each round adds one more." },
     photoHint: "Click to wake the fox",
     photoDone: "The fox is awake. Click to calm it down",
@@ -181,17 +151,31 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Hold to charge. Let go to fire.",
       contact: "Make a wish. No orbs needed.",
     },
-    buddy: {
-      name: "Fighter",
-      hello: ["I'm hungry.", "You look strong. Want to spar?", "Race you to the footer!"],
-      grab: "Whoa, you're strong!",
-      thrown: "Wheee!",
-      special: "Haaaaa!",
-      cheer: "That hair turned gold!",
-    },
+    cast: ["Fighter", "Bo"],
     toy: { title: "Charge the beam", how: "Hold the button, or hold Space, to raise your power level. Let go to fire." },
     photoHint: "Click to power up",
     photoDone: "Power level 9,001. I liked that suit",
+  },
+  pirate: {
+    id: "pirate",
+    series: "One Piece",
+    short: "Pirate",
+    kanji: "海賊王",
+    bar: "#0d3442",
+    swatch: ["#0d3442", "#e5b53a", "#d8352c"],
+    hero: "You found the last island. I'm the engineer who drew the map.",
+    lines: {
+      about: "The captain's log, page one.",
+      experience: "Every sea I've sailed so far.",
+      projects: "Treasure I dug up myself.",
+      skills: "What's in the hold.",
+      play: "X marks the spot, but someone rubbed out the X.",
+      contact: "Put a message in a bottle. I'm looking for a crew.",
+    },
+    cast: ["Captain", "Nell"],
+    toy: { title: "Dig up the chest", how: "Pick a square to dig. The number tells you how many steps away the chest is." },
+    photoHint: "Click to claim the reward",
+    photoDone: "Reward: 500,000,000. Click to hide again",
   },
 };
 

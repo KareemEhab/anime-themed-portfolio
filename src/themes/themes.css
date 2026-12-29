@@ -48,3 +48,11 @@
   --font-display: var(--f-saiyan-display); --font-body: var(--f-saiyan-body);
   --display-scale: 0.82; --display-track: -0.03em; --body-size: 1.04rem;
 }
+[data-theme="pirate"] {
+  color-scheme: dark;
+  --bg: #0d3442; --ink: #fff3d6; --muted: #bcd6d2;
+  --panel: #f1dfb4; --panel-ink: #2c1a0e; --panel-muted: #5f4426; --panel-accent: #96201b;
+  --accent: #e5b53a; --accent-ink: #2a1606; --second: #d8352c; --line: #b98c4a; --field: #fff8e3;
+  --font-display: var(--f-pirate-display); --font-body: var(--f-pirate-body);
+  --display-scale: 0.88; --display-track: -0.01em; --body-size: 1.12rem;
+}

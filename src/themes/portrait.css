@@ -95,3 +95,19 @@ html:is([data-paused], [data-calm]) .portrait-glow { animation-play-state: pause
 @keyframes fx-aura { 0% { opacity: 0; transform: scale(0.6); } 12%, 32%, 52%, 72% { opacity: 1; transform: scale(1.03, 1.08); } 22%, 42%, 62% { opacity: 1; transform: scale(0.97, 0.99); } 100% { opacity: 0; transform: scale(1.1, 1.25); } }
 [data-theme="titan"] .portrait[data-playing] .portrait-button, [data-theme="saiyan"] .portrait[data-playing] .portrait-button { animation: fx-shake 520ms linear; }
 @keyframes fx-shake { 0%, 100% { transform: none; } 15% { transform: translate(-7px, 4px); } 30% { transform: translate(6px, -5px); } 45% { transform: translate(-5px, -3px); } 60% { transform: translate(5px, 3px); } 80% { transform: translate(-2px, 1px); } }
+
+/* The dragon that winds around the photo in the Dragon Ball world. */
+.portrait-dragon { position: absolute; left: -42%; top: -26%; width: 184%; height: 146%; pointer-events: none; z-index: 2; }
+.portrait-dragon-behind { z-index: -1; }
+
+/* Pirate: a wanted poster that floods. */
+[data-theme="pirate"] { --form-off: inset(100% 0 0 0); --form-on: inset(0 0 0 0); --glow: rgb(214 255 248 / 0.7); }
+[data-theme="pirate"] .portrait { padding-top: 3.6rem; }
+[data-theme="pirate"] .portrait-button { width: 88%; margin-inline: auto; }
+[data-theme="pirate"] .portrait-button::before { content: "WANTED"; position: absolute; inset: -4.1rem -1.5rem -1.5rem; padding-top: 0.75rem; text-align: center; font: 400 2.9rem/1 var(--f-pirate-display); letter-spacing: 0.06em; color: #3a2010; background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(120 70 20 / 0.45)), #ecd7a4; clip-path: polygon(0 1%, 9% 0, 22% 1%, 47% 0, 70% 1.4%, 88% 0, 100% 1%, 99% 24%, 100% 46%, 98.8% 71%, 100% 99%, 80% 100%, 61% 98.8%, 38% 100%, 17% 99%, 0 100%, 1.2% 77%, 0 52%, 1% 27%); }
+[data-theme="pirate"] .portrait-frame { border: 4px solid #3a2010; }
+[data-theme="pirate"] .portrait-caption { margin-top: 2.2rem; }
+[data-theme="pirate"] .portrait[data-changed] .portrait-form img { animation: form-surface 1100ms var(--ease-out) 200ms backwards; }
+@keyframes form-surface { from { transform: translateY(16%) scale(1.15); filter: brightness(1.7) saturate(0.5) hue-rotate(20deg); } }
+.fx-tide { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: fx-tide 1300ms cubic-bezier(0.4, 0, 0.5, 1) both; }
+@keyframes fx-tide { 0% { transform: translate(6%, 100%); } 45% { transform: translate(-6%, -34%); } 100% { transform: translate(5%, 112%); } }

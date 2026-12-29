@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { burstFrom } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { CUTS_TO_WIN, advancePhase, bandFor, judgeCut, markerAt, seconds, sweepMs } from "./logic";
 import { PressButton, Status, now, useLoop, useTimers } from "./kit";
@@ -149,6 +150,7 @@ export default function TitanToy() {
       return;
     }
     play("hit");
+    gamePlayed("titan");
     if (nape.current) burstFrom(nape.current, result === "perfect" ? 2 : 1.4);
     const total = cuts + 1;
     setCuts(total);

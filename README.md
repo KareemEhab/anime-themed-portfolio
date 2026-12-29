@@ -23,11 +23,17 @@ Click my photo and it turns into that world's version of me:
 | Naruto | A smoke bomb | Smoke clears and there's a giant fox behind me | Repeat the hand signs |
 | Dragon Ball | An energy blast | Golden aura, golden hair, one ruined suit | Hold to charge, let go to fire |
 
-Each world also has a small game in the Play section. Click the photo again to turn it back. The world picker keeps track of which of the six versions you have found, and there is a surprise when you have them all.
+Each world also has a small game in the Play section. Click the photo again to turn it back.
 
-The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind.
+The background reacts when the photo changes. The giant leans over the wall and roars, and the dragon flies circles around the frame.
 
-You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja` or `saiyan`.
+The world picker keeps track of which of the six versions you have found. Find them all and a seventh world opens. I won't say which one.
+
+The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind. They have several lines for every moment and never say the same one twice in a row.
+
+Every world has a small game in the Play section. Play all six and a second character joins in each world, with its own ability and lines. A button in the dock switches between the two. The second characters are original: Bryn, Fern, Pim, Tilda, Suzu, Bo and Nell.
+
+You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja` or `saiyan`. The seventh has a link too, but it only works once you have opened it.
 
 ## Run it
 
@@ -58,13 +64,13 @@ You can reuse the code for your own portfolio. These are the files to change:
 2. `src/content/projects.ts` has the projects. Put their screenshots in `src/assets`.
 3. `src/assets/kareem.webp` is the photo, and `src/assets/forms` has one version of it per world. Use the same 4:5 shape and the same pose for all of them, so they line up when they change.
 4. `public/Kareem-Hamouda-CV.pdf` is the CV. If you rename it, update `cv` in `profile.ts`.
-5. `src/themes/registry.ts` has the text for each world, including what the characters say.
+5. `src/themes/registry.ts` has the text for each world. What the characters say is in `src/components/companion/lines.ts`.
 
 Please swap out my photo, CV and details before you publish.
 
 ### Add a world
 
-Add its id and text to `src/themes/registry.ts`, its colors and fonts to `src/themes/themes.css`, and its window style to `src/themes/panels.css`. Then add a scene, a character, a toy and a transition in the matching folders under `src/components`. TypeScript will complain until every piece is there.
+Add its id to `OPEN_THEMES` and its text to `THEMES` in `src/themes/registry.ts`, its colors and fonts to `src/themes/themes.css`, and its window style to `src/themes/panels.css`. Then add a scene, two characters and their lines, a toy and a transition in the matching folders under `src/components`. TypeScript will complain until every piece is there.
 
 ## Contact form
 
@@ -91,7 +97,7 @@ I planned it with [Spec Kit](https://github.com/github/spec-kit). The spec, plan
 
 ## Credits
 
-This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto and Dragon Ball belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The six versions of my photo were made from it with an AI image model (Higgsfield). The fonts come from Google Fonts under the SIL Open Font License.
+This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball and One Piece belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The other versions of my photo were made from it with an AI image model (Higgsfield). The fonts come from Google Fonts under the SIL Open Font License.
 
 ## Author
 

@@ -157,7 +157,7 @@ export default function TitanScene() {
           </defs>
           <g className="titan-shift titan-peek">
             <g transform="translate(1290 24) scale(1.22 1.08)">
-              <g className="titan-an-head">
+              <g className="surge-head"><g className="titan-an-head">
                 <path d="M-330 640C-300 520 -200 480 -110 470H110C200 480 300 520 330 640z" fill="#762b20" />
                 <path d={fibres([-300, 560], [-120, 480], [-180, 640], [-60, 640], 12, 12) + fibres([300, 560], [120, 480], [180, 640], [60, 640], 12, -12)} className="titan-fib" />
                 <HalfFace />
@@ -167,11 +167,17 @@ export default function TitanScene() {
                   <path d="M-206 130C-180 50 -100 6 -10 4C-90 24 -160 70 -184 150C-196 200 -190 240 -190 262C-204 236 -214 180 -206 130z" fill="#efb48c" fillOpacity=".55" />
                   <rect x="-340" y="330" width="680" height="320" fill="url(#titan-haze)" />
                 </g>
+                <g className="surge-mouth">
+                  <path d="M-104 392C-70 372 70 372 104 392C112 450 72 520 0 522C-72 520 -112 450 -104 392z" fill="#210706" stroke="#4c1511" strokeWidth="5" />
+                  <path d="M-58 486C-30 456 30 456 58 486C36 512 -36 512 -58 486z" fill="#a8392c" />
+                  <path d="M-92 390l6 30 18 -36 6 42 20 -46 6 48 18 -50 4 50 18 -50 14 48 16 -46 14 40 14 -34 14 24V386C60 372 -60 372 -92 384z" fill="#f4ecd0" />
+                </g>
                 <g className="titan-an-eye">
                   <circle cx="-72" cy="241" r="15" fill="#f4ecd0" /><circle cx="72" cy="241" r="15" fill="#dccfac" />
                   <circle cx="-74" cy="242" r="5.5" fill="#1d0807" /><circle cx="70" cy="242" r="5.5" fill="#1d0807" />
+                  <g className="surge-eyes" fill="#7dffb0"><circle cx="-72" cy="241" r="17" /><circle cx="72" cy="241" r="17" /><circle cx="-72" cy="241" r="34" fillOpacity=".35" /><circle cx="72" cy="241" r="34" fillOpacity=".35" /></g>
                 </g>
-              </g>
+              </g></g>
             </g>
             {STEAM.map(([x, y, s, d]) => (
               <g key={x} transform={`translate(${x} ${y})`}><g className="titan-an-steam" style={{ animationDelay: `${d}s` }}><ellipse rx={s} ry={s * 0.62} fill="url(#titan-steam)" /><ellipse cx={s * 0.5} cy={-s * 0.4} rx={s * 0.7} ry={s * 0.5} fill="url(#titan-steam)" /></g></g>

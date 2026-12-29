@@ -16,6 +16,7 @@ const entrances: Record<ThemeId, gsap.TweenVars> = {
   sword: { x: 80, opacity: 0, duration: 0.6, ease: "power3.out" },
   ninja: { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "power3.inOut" },
   saiyan: { scale: 1.12, rotation: -1.5, opacity: 0, duration: 0.45, ease: "back.out(1.6)" },
+  pirate: { y: 70, rotation: -2.2, transformOrigin: "50% 0%", opacity: 0, duration: 0.8, ease: "back.out(1.4)" },
 };
 
 /** Panel entrances and the experience line that fills as you scroll. */

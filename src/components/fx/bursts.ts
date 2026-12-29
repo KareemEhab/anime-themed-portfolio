@@ -249,6 +249,39 @@ const EFFECTS: Record<ThemeId, Draw> = {
       }
     }
   },
+  pirate(ctx, t, { pieces }) {
+    // A splash: rings on the water, drops, and a few coins.
+    for (const [wait, width] of [[0, 8], [0.14, 5]] as const) {
+      const ring = seg(t, wait, 0.62 + wait);
+      if (ring <= 0 || ring >= 1) continue;
+      ctx.strokeStyle = wait ? "#8adbd2" : "#ffffff";
+      ctx.lineWidth = width * (1 - ring);
+      ctx.beginPath();
+      ctx.ellipse(0, 16, 74 * outCubic(ring), 26 * outCubic(ring), 0, 0, TAU);
+      ctx.stroke();
+    }
+    pieces.forEach((p, i) => {
+      const x = Math.cos(p.angle) * 58 * p.far * outCubic(t);
+      const y = 12 - hump(Math.min(1, t * 1.12)) * 66 * p.far * p.size + 34 * t * t;
+      const s = 7 * p.size * (1 - inCubic(t));
+      ctx.lineWidth = 2;
+      if (i % 3 === 0) {
+        ctx.fillStyle = "#e8b23a";
+        ctx.strokeStyle = "#6a4408";
+        ctx.beginPath();
+        ctx.ellipse(x, y, s * Math.max(0.2, Math.abs(Math.cos(p.spin * t))), s, 0, 0, TAU);
+      } else {
+        ctx.fillStyle = i % 2 ? "#e8fffb" : "#4fb4b4";
+        ctx.strokeStyle = "#0d3442";
+        ctx.beginPath();
+        ctx.moveTo(x, y - s * 1.5);
+        ctx.quadraticCurveTo(x + s, y, x, y + s * 0.7);
+        ctx.quadraticCurveTo(x - s, y, x, y - s * 1.5);
+      }
+      ctx.fill();
+      ctx.stroke();
+    });
+  },
 };
 
 export function drawHit(ctx: Ctx, hit: Hit) {

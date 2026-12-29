@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 import { burstFrom } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { MESSAGE_MAX, cleanText, hash, worldLine } from "./logic";
 import { Status, useTimers } from "./kit";
@@ -117,6 +118,7 @@ export default function GateToy() {
     setPhase("ready");
     setMessage(line);
     play("success");
+    gamePlayed("gate");
     if (sign.current) burstFrom(sign.current, 2);
   }
 

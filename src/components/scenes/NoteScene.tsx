@@ -165,7 +165,7 @@ export default function NoteScene() {
           <path d="M930 730L1170 730 700 1000H300zM1200 730H1420L1180 1000H800z" fill="#8d80b0" fillOpacity=".07" />
         </svg>
       </div>
-      <div className="layer" data-depth="0.3"><svg {...BOX}><g className="note-window"><Reaper /></g></svg></div>
+      <div className="layer" data-depth="0.3"><svg {...BOX}><g className="note-window"><g className="surge-reaper"><Reaper /></g></g></svg></div>
       <div className="layer" data-depth="0.5">
         <svg {...BOX}>
           <g className="note-chains"><g transform="translate(0 -110)">

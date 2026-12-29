@@ -37,10 +37,13 @@ const saiyanBody = localFont({
   preload: false,
   display: "swap",
 });
+const pirateDisplay = localFont({ src: "../fonts/pirate-display.woff2", variable: "--f-pirate-display", preload: false, display: "swap" });
+const pirateBody = localFont({ src: "../fonts/pirate-body.woff2", variable: "--f-pirate-body", weight: "400 700", preload: false, display: "swap" });
 
 export const fontVariables = [
   titanDisplay, titanBody, noteDisplay, noteBody, noteHand, gateDisplay, gateBody,
   swordDisplay, swordBody, ninjaDisplay, ninjaBody, saiyanDisplay, saiyanBody,
+  pirateDisplay, pirateBody,
 ]
   .map((font) => font.variable)
   .join(" ");

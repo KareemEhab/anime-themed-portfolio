@@ -140,6 +140,11 @@
   .worlds-found { margin: -0.4rem 0 1.1rem; }
   .worlds-done { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; font-weight: 700; }
   .world-form { width: 100%; height: 5.2rem; object-fit: cover; object-position: 50% 14%; }
+  .world-last { grid-column: 1 / -1; }
+  .world-last .world { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.2rem; }
+  .world-last .world-art { width: 15rem; max-width: 45%; }
+  .world-locked { display: flex; align-items: center; justify-content: center; gap: 0.7rem; padding: 0.7rem; border: 2px dashed currentColor; color: var(--panel-muted); font-weight: 700; }
+  .world-locked svg { width: 1.3rem; height: 1.3rem; }
   .worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; }
   .world { position: relative; width: 100%; height: 100%; min-height: 10.5rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 0.6rem; padding: 0.9rem; text-align: left; background: var(--bg); color: var(--ink); border: 3px solid var(--ink); transition: transform 200ms var(--ease-out); }
   .world-art { width: 100%; }
@@ -196,3 +201,17 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
 }
+
+/* The two secrets: progress under the photo and under the game */
+.quest { display: flex; align-items: center; gap: 0.6rem 0.9rem; }
+.quest-marks { display: flex; flex: none; gap: 5px; }
+.quest-marks span { width: 11px; height: 11px; border: 2px solid currentColor; transform: rotate(45deg); }
+.quest-marks [data-done] { background: currentColor; }
+.quest-forms { width: fit-content; max-width: 23rem; margin: 0.6rem auto 0; padding: 0.35rem 0.9rem; background: var(--panel); color: var(--panel-ink); font-size: 0.9rem; line-height: 1.3; }
+@media (max-width: 860px) { .quest-forms { flex-direction: column; gap: 0.4rem; text-align: center; } }
+.quest-games { flex-wrap: wrap; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 2px solid var(--line); }
+.quest-games p { flex: 1 1 18rem; margin: 0; }
+.world-done { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; }
+.world-done span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.world-done span::before { content: ""; width: 9px; height: 9px; border: 2px solid currentColor; transform: rotate(45deg); }
+.world-done [data-done]::before { background: currentColor; }

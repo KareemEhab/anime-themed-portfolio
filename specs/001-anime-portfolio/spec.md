@@ -100,6 +100,11 @@ Search engines and link previews show the right name, description and image.
 - **FR-012**: The site MUST provide metadata, structured data, sitemap, robots file, web manifest and preview image.
 - **FR-013**: The scene MUST move with scroll and pointer to give depth.
 - **FR-014**: The site MUST say it is a fan project and credit the owners of each series.
+- **FR-015**: The background MUST react when the photo transforms, and MUST stay still with reduced motion.
+- **FR-016**: A seventh world MUST stay locked, also by link, until the visitor has found the forms of the six open worlds.
+- **FR-017**: Playing the game in all six open worlds MUST bring an original second character to every world, with its own ability and lines, and a switch between the two that is remembered.
+- **FR-018**: The page MUST tell visitors, with their progress, that finding all six forms and playing all six games each lead to something.
+- **FR-019**: A character MUST have at least four lines for every moment and MUST NOT say the same line twice in a row.
 
 ### Key Entities
 - **Theme**: id, series, colours, fonts, wording for each section, lines for the companion.

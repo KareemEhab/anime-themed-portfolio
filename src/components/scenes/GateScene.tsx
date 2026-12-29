@@ -56,11 +56,11 @@ function Gear({ x, y, R, teeth, holes, back, tone }: { x: number; y: number; R: 
   const d = gear(teeth, R, holes);
   return (
     <g transform={`translate(${x} ${y})`}>
-      <g className={back ? "gate-an-gear gate-back" : "gate-an-gear"} style={{ animationDuration: `${teeth * 3.4}s` }}>
+      <g className={back ? "surge-gear surge-gear-back" : "surge-gear"}><g className={back ? "gate-an-gear gate-back" : "gate-an-gear"} style={{ animationDuration: `${teeth * 3.4}s` }}>
         <path d={d} transform="translate(0 7)" fill={tone[2]} fillRule="evenodd" /><path d={d} fill={tone[0]} stroke={tone[1]} strokeWidth="2.4" fillRule="evenodd" />
         <circle r={r(R * 0.78)} fill="none" stroke={tone[1]} strokeOpacity=".5" strokeWidth="2" />
         <circle r={r(R * 0.21)} fill={tone[1]} /><circle r={r(R * 0.11)} fill={tone[2]} />
-      </g>
+      </g></g>
     </g>
   );
 }

@@ -132,7 +132,7 @@ describe("cursors", () => {
   it("has a file for every cursor in the stylesheet", () => {
     const css = readFileSync("src/components/fx/cursors.css", "utf8");
     const files = [...css.matchAll(/url\((\/cursors\/[^)]+)\)/g)].map((match) => match[1]);
-    expect(new Set(files).size).toBe(12);
+    expect(new Set(files).size).toBe(14);
     for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
   });
 });

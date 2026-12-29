@@ -1,10 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { parseForms } from "@/lib/found-forms";
+import { hasAllSix as isSecretOpen, parseWorlds as parseForms } from "@/lib/world-list";
 
 describe("found forms", () => {
   it("reads a stored list and drops anything unknown or repeated", () => {
     expect(parseForms("saiyan,titan,titan,bleach")).toEqual(["titan", "saiyan"]);
     expect(parseForms(null)).toEqual([]);
     expect(parseForms("")).toEqual([]);
+  });
+  it("opens the hidden world only when all six are found", () => {
+    expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja"))).toBe(false);
+    expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja,pirate"))).toBe(false);
+    expect(isSecretOpen(parseForms("titan,note,gate,sword,ninja,saiyan"))).toBe(true);
   });
 });

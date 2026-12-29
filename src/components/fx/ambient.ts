@@ -141,6 +141,31 @@ const WORLDS: Record<ThemeId, World> = {
       }
     },
   },
+  pirate: {
+    vx: 9, vy: -15, sway: 24, spin: 0.7,
+    draw(ctx, m, time) {
+      if (m.kind < 0.28) {
+        // A gold coin turning over
+        const s = 5 + 7 * m.size * m.depth;
+        const turn = Math.abs(Math.cos(time * 1.8 + m.phase));
+        for (const [k, colour] of [[1.22, "#6a4408"], [1, "#e8b23a"], [0.62, "#ffe58a"]] as const) {
+          ctx.fillStyle = colour;
+          ctx.beginPath();
+          ctx.ellipse(m.x, m.y, s * k * Math.max(0.16, turn), s * k, m.angle * 0.3, 0, TAU);
+          ctx.fill();
+        }
+        return;
+      }
+      const blink = 0.5 + 0.5 * Math.sin(time * 1.3 + m.phase);
+      ctx.globalAlpha = 0.25 + 0.6 * blink;
+      const r = 6 + 9 * m.size * m.depth;
+      drawGlow(ctx, m.kind < 0.65 ? "255,224,138" : "150,240,228", m.x, m.y, r);
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, r * 0.13, 0, TAU);
+      ctx.fill();
+    },
+  },
 };
 
 const MARGIN = 110;

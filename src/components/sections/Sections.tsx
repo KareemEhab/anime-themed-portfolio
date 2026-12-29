@@ -4,6 +4,7 @@ import { ActiveSeries, SectionLine, ToyIntro } from "@/components/ui/ThemeText";
 import { ProjectGrid } from "@/components/ui/ProjectGrid";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { PlaygroundMount } from "@/components/ui/PlaygroundMount";
+import { GameQuest } from "@/components/ui/Quests";
 import type { SectionKey } from "@/themes/registry";
 
 const nav: { id: SectionKey; label: string }[] = [
@@ -115,6 +116,7 @@ export function Play() {
     <Section id="play" title="Play">
       <ToyIntro />
       <PlaygroundMount />
+      <GameQuest />
     </Section>
   );
 }
@@ -144,9 +146,9 @@ export function Footer() {
     <footer className="footer">
       <p>Built by Kareem Hamouda. You are in the <ActiveSeries /> world.</p>
       <p>
-        This is a personal fan project. Every drawing and sound was made for this site, and the six
-        versions of my photo were made with AI. Attack on Titan, Death Note,
-        Steins;Gate, Sword Art Online, Naruto and Dragon Ball belong to their creators and publishers.
+        This is a personal fan project. Every drawing and sound was made for this site, and the
+        other versions of my photo were made with AI. Attack on Titan, Death Note,
+        Steins;Gate, Sword Art Online, Naruto, Dragon Ball and One Piece belong to their creators and publishers.
       </p>
     </footer>
   );

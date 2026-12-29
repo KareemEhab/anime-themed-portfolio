@@ -1,8 +1,8 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-type Key = "kh-sound" | "kh-buddy";
-const defaults: Record<Key, boolean> = { "kh-sound": false, "kh-buddy": true };
+type Key = "kh-sound" | "kh-buddy" | "kh-cast";
+const defaults: Record<Key, boolean> = { "kh-sound": false, "kh-buddy": true, "kh-cast": false };
 const memory = new Map<Key, boolean>();
 const listeners = new Set<() => void>();
 

@@ -1,11 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { THEME_IDS } from "../../src/themes/registry";
+import { OPEN_THEMES, SECRET_THEME, THEME_IDS } from "../../src/themes/registry";
 
 for (const id of THEME_IDS) {
   test(`${id}: no accessibility problems, also in dialogs and at 320px`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
+    if (id === SECRET_THEME) await page.addInitScript((forms) => localStorage.setItem("kh-forms", forms), OPEN_THEMES.join());
     await page.goto(`/?theme=${id}`);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", id);
     await page.locator("#play").scrollIntoViewIfNeeded();
     await expect(page.locator(".playground button").first()).toBeVisible();
     const scan = async () =>
@@ -40,6 +42,18 @@ test("Sword Art Online: attacks hurt the boss", async ({ page }) => {
   await attack.click();
   await attack.click();
   await expect(status).not.toHaveText(before!);
+});
+
+test("One Piece: digging gives clues, also with the arrow keys", async ({ page }) => {
+  await page.addInitScript((forms) => localStorage.setItem("kh-forms", forms), OPEN_THEMES.join());
+  await page.goto(`/?theme=${SECRET_THEME}`);
+  await page.locator("#play").scrollIntoViewIfNeeded();
+  const map = page.getByRole("group", { name: "Treasure map" });
+  await map.getByRole("button", { name: "Row 3, column 3" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(map.getByRole("button", { name: "Row 3, column 4" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".playground .toy-status")).toContainText(/4 left|You found it/);
 });
 
 test("Dragon Ball: holding Space charges the beam", async ({ page }) => {

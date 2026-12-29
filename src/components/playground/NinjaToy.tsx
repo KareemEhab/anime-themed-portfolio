@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { burstFrom } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { SIGNS, TECHNIQUES, signSequence, signsInRound, techniqueFor, type SignIndex } from "./logic";
 import { Status, now, useTimers } from "./kit";
@@ -172,6 +173,7 @@ export default function NinjaToy() {
       setPhase("failed");
       setMessage(`The technique fizzled at round ${round}. It was ${SIGNS[list[step]]}.`);
       play("grab");
+      gamePlayed("ninja");
       if (stage.current) burstFrom(stage.current, 1.2);
       return;
     }
@@ -179,6 +181,7 @@ export default function NinjaToy() {
     setStep(step + 1);
     if (step + 1 < list.length) return;
     setPhase("technique");
+    gamePlayed("ninja");
     setBest(Math.max(best, round));
     setMessage(`${TECHNIQUES[techniqueFor(round)]}! Round ${round} done.`);
     timers.after(200, () => {

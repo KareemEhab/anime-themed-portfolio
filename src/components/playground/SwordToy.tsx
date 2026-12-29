@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { burstFrom } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { BOSS_HP, DROPS, RECOVER_AFTER, healed, hitDamage, hpLevel, isSkill, nextCombo, pick, seconds } from "./logic";
 import { PressButton, Status, now, useTimers } from "./kit";
@@ -151,6 +152,7 @@ export default function SwordToy() {
     setFight(next);
     shake(skill ? 9 : 3);
     play(skill ? "special" : "hit");
+    if (skill || hp === 0) gamePlayed("sword");
     if (skill && boss.current) burstFrom(boss.current, 2);
     if (fight.phase === "ready") setMessage("It woke up. Keep hitting.");
     else if (skill) setMessage(`${combo} hits. Big skill!`);

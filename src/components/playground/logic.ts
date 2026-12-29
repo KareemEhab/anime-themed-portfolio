@@ -1,4 +1,4 @@
-/** Pure rules for the six toys. Nothing here touches the DOM, the clock or Math.random. */
+/** Pure rules for the toys. Nothing here touches the DOM, the clock or Math.random. */
 
 export function hash(text: string): number {
   let h = 0x811c9dc5;
@@ -251,4 +251,21 @@ export type TargetName = "rock" | "mountain" | "moon";
 export function targetFor(power: number): TargetName {
   if (power > GAUGE_LIMIT) return "moon";
   return power >= 4000 ? "mountain" : "rock";
+}
+
+/* Treasure map */
+
+export const MAP_SIZE = 5;
+export const DIGS = 5;
+
+/** Steps between two squares, counted from 0 at the top left. A diagonal step counts as one. */
+export function digDistance(a: number, b: number): number {
+  const rows = Math.abs(Math.floor(a / MAP_SIZE) - Math.floor(b / MAP_SIZE));
+  return Math.max(rows, Math.abs((a % MAP_SIZE) - (b % MAP_SIZE)));
+}
+
+export function digClue(steps: number): string {
+  if (steps === 1) return "Very close, one step away in any direction.";
+  if (steps === 2) return "Warm. Two steps away.";
+  return `Cold. ${steps} steps away.`;
 }

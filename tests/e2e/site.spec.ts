@@ -9,6 +9,7 @@ const worlds = {
   ninja: "Naruto",
   saiyan: "Dragon Ball",
 } as const;
+const ALL_FORMS = "titan,note,gate,sword,ninja,saiyan";
 const theme = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme);
 
 async function pick(page: Page, name: string) {
@@ -16,11 +17,12 @@ async function pick(page: Page, name: string) {
   await page.getByRole("dialog").getByRole("button", { name }).click();
 }
 
-for (const [id, name] of Object.entries(worlds)) {
+for (const [id, name] of [...Object.entries(worlds), ["pirate", "One Piece"]] as const) {
   test(`${name}: loads by link, fits the screen and has no errors`, async ({ page }) => {
     const problems: string[] = [];
     page.on("pageerror", (error) => problems.push(error.message));
     page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
+    if (id === "pirate") await page.addInitScript((forms) => localStorage.setItem("kh-forms", forms), ALL_FORMS);
     await page.goto(`/?theme=${id}`);
     expect(await theme(page)).toBe(id);
     await expect(page.locator(`.scene-stage[data-scene="${id}"] [data-depth]`).first()).toBeAttached();
@@ -28,7 +30,11 @@ for (const [id, name] of Object.entries(worlds)) {
     await expect(page.locator(".playground button").first()).toBeVisible();
     await page.getByRole("button", { name: /Photo of Kareem/ }).click();
     await expect(page.locator(".portrait")).toHaveAttribute("data-changed", "true");
+    // The background answers, then settles down again.
+    await expect(page.locator(".scene-stage")).toHaveAttribute("data-surge", "");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect(page.locator(".scene-stage")).not.toHaveAttribute("data-surge", "", { timeout: 8000 });
+    await expect(page.locator(".surge")).toHaveCount(0);
     expect(problems).toEqual([]);
   });
 }
@@ -55,7 +61,7 @@ test("the photo turns back, starts fresh in a new world, and the picker counts t
   await expect(photo).toHaveAttribute("aria-pressed", "false");
   await expect(page.locator(".fx-transition")).toBeHidden();
   await page.getByRole("button", { name: "Change world" }).click();
-  await expect(page.getByText("Forms found: 1 of 6.")).toBeVisible();
+  await expect(page.getByRole("dialog").getByText("Forms found: 1 of 6.")).toBeVisible();
   await expect(page.locator(".world-form")).toHaveCount(1);
 });
 
@@ -75,6 +81,29 @@ test("finding the last form opens the finale, and the picker can reopen it", asy
   expect(problems).toEqual([]);
   await finale.getByRole("button", { name: "Go to the Naruto world" }).click();
   await expect.poll(() => theme(page)).toBe("ninja");
+});
+
+test("the seventh world stays locked until every form is found", async ({ page }) => {
+  await page.goto("/?theme=pirate");
+  expect(await theme(page)).toBe("titan");
+  await page.getByRole("button", { name: "Change world" }).click();
+  await expect(page.getByText("The seventh world is locked")).toBeVisible();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "One Piece" })).toHaveCount(0);
+});
+
+test("the finale leads to the seventh world, and it stays open", async ({ page }) => {
+  await page.addInitScript(() => localStorage.getItem("kh-forms") ?? localStorage.setItem("kh-forms", "titan,note,gate,sword,ninja"));
+  await page.goto("/?theme=saiyan");
+  await page.getByRole("button", { name: /Photo of Kareem/ }).click();
+  await page.getByRole("button", { name: "Set sail" }).click();
+  await expect.poll(() => theme(page)).toBe("pirate");
+  await expect(page.locator(".fx-transition")).toBeHidden();
+  await page.reload();
+  expect(await theme(page)).toBe("pirate");
+  // Finding the seventh form doesn't play the finale again.
+  await page.getByRole("button", { name: /Photo of Kareem/ }).click();
+  await page.waitForTimeout(3500);
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
 
 test("changes through every world and remembers the last one", async ({ page }) => {
@@ -150,6 +179,9 @@ test("reduced motion still changes worlds", async ({ browser }) => {
   await page.goto("/");
   await pick(page, "Naruto");
   await expect.poll(() => theme(page)).toBe("ninja");
+  await page.getByRole("button", { name: /Photo of Kareem/ }).click();
+  await expect(page.locator(".portrait")).toHaveAttribute("data-changed", "true");
+  await expect(page.locator(".surge")).toHaveCount(0);
   await context.close();
 });
 
@@ -168,3 +200,53 @@ test("content and metadata are there without JavaScript", async ({ browser, requ
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });
+
+test("both secrets are hinted at, under the photo and under the game", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("Forms found: 0 of 6. Transform me in every world and a hidden seventh one opens.")).toBeVisible();
+  await expect(page.getByText("Games played: 0 of 6. Play the one in every world and someone new will join you.")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Switch to/ })).toHaveCount(0);
+});
+
+test("playing the sixth game brings in the second characters, and the visitor can switch", async ({ page }) => {
+  await page.addInitScript(() => localStorage.getItem("kh-games") ?? localStorage.setItem("kh-games", "titan,gate,sword,ninja,saiyan"));
+  await page.goto("/?theme=note");
+  await expect(page.getByRole("button", { name: /^Shinigami, the companion/ })).toBeAttached();
+  await page.locator("#play").scrollIntoViewIfNeeded();
+  const bug = page.getByPlaceholder("Login loops forever");
+  await bug.fill("Flaky test");
+  await bug.press("Enter");
+  await expect(page.getByRole("button", { name: /^Fern, the companion/ })).toBeAttached({ timeout: 15000 });
+  await page.reload();
+  await expect(page.getByRole("button", { name: /^Fern, the companion/ })).toBeAttached();
+  await page.locator(".dock").getByRole("button", { name: "Switch to Shinigami" }).click();
+  await expect(page.getByRole("button", { name: /^Shinigami, the companion/ })).toBeAttached();
+  await expect(page.locator(".dock").getByRole("button", { name: "Switch to Fern" })).toBeVisible();
+});
+
+for (const id of ["titan", "note", "gate", "sword", "ninja", "saiyan", "pirate"]) {
+  test(`${id}: the second character loads, uses its ability and doesn't repeat a line`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      const six = "titan,note,gate,sword,ninja,saiyan";
+      localStorage.setItem("kh-games", six);
+      localStorage.setItem("kh-forms", six);
+      localStorage.setItem("kh-cast", "on");
+    });
+    await page.goto(`/?theme=${id}`);
+    const buddy = page.locator('.buddy-root[data-cast="second"]');
+    await expect(buddy).toHaveAttribute("data-ready", "");
+    let last = "";
+    for (let i = 0; i < 2; i += 1) {
+      await buddy.evaluate((element: HTMLElement) => element.click());
+      await expect(buddy).toHaveAttribute("data-pose", "skill");
+      const line = (await page.locator(".buddy-bubble").innerText()).trim();
+      expect(line).not.toBe("");
+      expect(line).not.toBe(last);
+      last = line;
+      await expect(buddy).not.toHaveAttribute("data-pose", "skill", { timeout: 8000 });
+    }
+    expect(errors).toEqual([]);
+  });
+}

@@ -114,13 +114,13 @@ export default function SwordScene() {
           <defs><linearGradient id="sword-iron" x1="0" x2="1"><stop offset="0" stopColor="#c9d8e4" /><stop offset=".28" stopColor="#a3b7c9" /><stop offset=".64" stopColor="#6f889f" /><stop offset="1" stopColor="#4a627a" /></linearGradient></defs>
           <g className="sword-castle">
             <g transform="translate(1285 0)">
-              <g className="sword-an-ring"><g transform="translate(0 440)" fill="none" stroke="#0a5f96" strokeOpacity=".34"><circle r="432" strokeWidth="2" /><circle r="408" strokeWidth="9" strokeDasharray="420 220" strokeOpacity=".2" /><path d={ring(420, 120, 7)} strokeWidth="2" /></g></g>
-              <g className="sword-an-bob">
+              <g className="surge-ring"><g className="sword-an-ring"><g transform="translate(0 440)" fill="none" stroke="#0a5f96" strokeOpacity=".34"><circle r="432" strokeWidth="2" /><circle r="408" strokeWidth="9" strokeDasharray="420 220" strokeOpacity=".2" /><path d={ring(420, 120, 7)} strokeWidth="2" /></g></g></g>
+              <g className="surge-castle"><g className="sword-an-bob">
                 <path d="M-74 742L-50 800L-34 782L-16 862L0 818L14 872L30 790L48 806L74 742z" fill="#6b8298" /><path d="M6 742L14 872L30 790L48 806L74 742z" fill="#465c73" />
                 {FLOORS.map(([w, y, h], i) => <Floor key={y} w={w} y={y} h={h} i={i} />)}
                 <path d="M-44 210V160H44V210zM-26 160V112H26V160z" fill="#a9bccd" /><path d="M8 210V112H26V160H44V210z" fill="#5f7891" /><path d="M-50 162L-35 122L-20 162zM20 162L35 122L50 162zM-30 114L0 34L30 114z" fill="#3c6794" /><path d="M0 34L30 114H6zM35 122L50 162H38z" fill="#274766" /><path d="M0 34V4M0 6L26 13L0 22" stroke="#f08a00" strokeWidth="3" fill="#f08a00" /><path d="M-12 210v-24q12 -14 24 0v24zM-8 146v-16q8 -10 16 0v16z" fill="#ffd98a" />
                 {[[-300, 534, 58], [304, 534, 62], [-206, 386, 44], [204, 386, 46]].map(([x, y, h]) => <g key={x} transform={`translate(${x} ${y})`}><path d={`M-11 0V${-h}H11V0z`} fill="#b7c8d7" /><path d={`M2 0V${-h}H11V0z`} fill="#6a8299" /><path d={`M-15 ${-h}L0 ${-h - 40}L15 ${-h}z`} fill="#3c6794" /><path d={`M0 ${-h - 40}L15 ${-h}H4z`} fill="#274766" /></g>)}
-              </g>
+              </g></g>
             </g>
           </g>
         </svg>

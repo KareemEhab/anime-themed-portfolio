@@ -1,0 +1,80 @@
+/* What each background does for about four seconds after the photo transforms.
+   Every move starts and ends at rest, so nothing jumps. */
+.surge { position: absolute; inset: 0; overflow: hidden; --sx: 74%; --sy: 44%; }
+@media (max-width: 860px) { .surge { --sx: 50%; --sy: 62%; } }
+/* The tint stays on the photo's side, so the text next to it keeps its contrast. */
+.surge-tint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(46vw 78vh at var(--sx) var(--sy), var(--tint, transparent) 30%, transparent); animation: surge-tint 4.2s ease-in-out both; }
+@keyframes surge-tint { 0%, 100% { opacity: 0; } 12%, 76% { opacity: 1; } }
+.surge-head, .surge-reaper, .surge-gear, .surge-ring, .surge-castle, .surge-fox, .surge-dragon, .surge-king, .surge-ship { animation: none; }
+/* On a wide screen the photo covers the creatures, so they lean out to its left. */
+[data-surge] { --lean: 1; }
+@media (max-aspect-ratio: 1/1) { [data-surge] { --lean: 0; } }
+.surge-mouth, .surge-eyes { opacity: 0; }
+
+/* Titan: the giant lunges over the wall and roars. */
+[data-surge][data-scene="titan"] { animation: surge-shake 1.5s linear 0.85s; --tint: rgb(255 226 150 / 0.55); }
+@keyframes surge-shake { 0%, 100% { transform: none; } 10%, 50% { transform: translate(-7px, 4px); } 20%, 60% { transform: translate(6px, -5px); } 30%, 70% { transform: translate(-5px, -4px); } 40%, 80% { transform: translate(5px, 4px); } }
+[data-surge] .surge-head { animation: surge-head 4.2s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes surge-head { 0%, 100% { transform: none; } 12% { transform: translate(calc(var(--lean) * -90px), 46px); } 24%, 68% { transform: translate(calc(var(--lean) * -335px), calc(var(--lean) * 60px - 34px)) scale(1.05); } 32%, 48% { transform: translate(calc(var(--lean) * -338px), calc(var(--lean) * 60px - 38px)) scale(1.07) rotate(-1.5deg); } 40%, 58% { transform: translate(calc(var(--lean) * -331px), calc(var(--lean) * 60px - 32px)) scale(1.06) rotate(1.5deg); } }
+.surge-mouth { transform-origin: 0 396px; }
+[data-surge] .surge-mouth { animation: surge-mouth 4.2s ease-in-out; }
+@keyframes surge-mouth { 0%, 16%, 74%, 100% { opacity: 0; transform: scaleY(0.05); } 18%, 70% { opacity: 1; } 25%, 62% { opacity: 1; transform: none; } 34%, 52% { opacity: 1; transform: scale(1.06, 1.12); } 43% { opacity: 1; transform: scale(0.98, 0.94); } }
+[data-surge] .surge-eyes { animation: surge-tint 4.2s ease-in-out; }
+.surge-roar { position: absolute; left: var(--sx); top: var(--sy); width: 26vmax; height: 26vmax; margin: -13vmax; border-radius: 50%; border: 10px solid rgb(255 252 236 / 0.85); opacity: 0; animation: surge-roar 1.1s ease-out backwards; }
+@keyframes surge-roar { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(3.4); } }
+.surge-steam { position: absolute; bottom: 4%; width: 24vmax; height: 24vmax; margin-left: -8vmax; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 253 242 / 0.9), rgb(246 243 228 / 0.4) 60%, transparent); opacity: 0; animation: surge-steam 3.2s ease-out backwards; }
+@keyframes surge-steam { 0% { opacity: 0; transform: translateY(40%) scale(0.4); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-190%) scale(1.5); } }
+
+/* Note: the reaper leans in and feathers pour down. */
+[data-surge][data-scene="note"] { --tint: rgb(190 16 44 / 0.42); }
+.surge-reaper, .surge-fox { transform-box: fill-box; transform-origin: 50% 70%; }
+[data-surge] .surge-reaper { animation: surge-loom 4.2s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes surge-loom { 0%, 100% { transform: none; } 24%, 74% { transform: translate(calc(var(--lean) * -590px), calc(var(--lean) * 90px)) scale(1.2); } 50% { transform: translate(calc(var(--lean) * -600px), calc(var(--lean) * 90px)) scale(1.24) rotate(-1.5deg); } }
+.surge-feather { position: absolute; top: -12%; opacity: 0; animation: surge-feather 2.5s linear backwards; }
+@keyframes surge-feather { 0% { opacity: 1; transform: rotate(-40deg); } 33% { transform: translate(40px, 42vh) rotate(50deg); } 66% { transform: translate(-30px, 84vh) rotate(-30deg); opacity: 1; } 100% { opacity: 1; transform: translate(30px, 130vh) rotate(60deg); } }
+
+/* Gate: every gear races and the picture slips. */
+[data-surge][data-scene="gate"] { --tint: rgb(255 146 56 / 0.34); }
+[data-surge] .surge-gear { animation: surge-gear 4.2s cubic-bezier(0.5, 0, 0.2, 1); }
+[data-surge] .surge-gear-back { animation-direction: reverse; }
+@keyframes surge-gear { to { transform: rotate(1080deg); } }
+.surge-bolts { position: absolute; inset: 0; width: 100%; height: 100%; }
+.surge-bolts path { opacity: 0; animation: surge-bolt 1.4s linear 2 backwards; }
+@keyframes surge-bolt { 0%, 14%, 100% { opacity: 0; } 2%, 6%, 10% { opacity: 1; } 4%, 8% { opacity: 0.15; } }
+.surge-slip { position: absolute; left: 38%; right: 0; height: 5%; opacity: 0; background: linear-gradient(90deg, transparent, rgb(255 146 56 / 0.5) 30%, rgb(143 214 184 / 0.55) 70%, transparent); animation: surge-slip 0.7s steps(5) 4 backwards; }
+@keyframes surge-slip { 0% { opacity: 0.9; transform: translateX(-60%); } 60% { opacity: 0.6; transform: translateX(30%); } 100% { opacity: 0; transform: translateX(80%) scaleY(0.2); } }
+
+/* Sword: the castle climbs on columns of light. */
+[data-surge][data-scene="sword"] { --tint: rgb(120 220 255 / 0.42); }
+.surge-ring { transform-origin: 0 440px; }
+[data-surge] .surge-ring { animation: surge-ring 4.2s cubic-bezier(0.5, 0, 0.2, 1); }
+@keyframes surge-ring { to { transform: rotate(360deg); } }
+[data-surge] .surge-castle { animation: surge-climb 4.2s ease-in-out; }
+@keyframes surge-climb { 0%, 100% { transform: none; } 35%, 70% { transform: translateY(-64px) scale(1.06); } }
+.surge-beam { position: absolute; bottom: 0; height: 100%; opacity: 0; background: linear-gradient(transparent, #29c4f2 45%, #fff 70%, transparent); transform-origin: 50% 100%; animation: surge-beam 1.8s ease-out 1 backwards; }
+@keyframes surge-beam { 0% { opacity: 0; transform: scaleY(0); } 30% { opacity: 0.85; transform: none; } 100% { opacity: 0; transform: translateY(-60%) scaleX(0.2); } }
+
+/* Ninja: the fox rears up in its own fire. */
+[data-surge][data-scene="ninja"] { --tint: rgb(255 92 16 / 0.42); }
+[data-surge] .surge-fox { animation: surge-fox 4.2s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes surge-fox { 0%, 100% { transform: none; } 10% { transform: translateY(30px) scale(0.97); } 24%, 72% { transform: translate(calc(var(--lean) * -190px), calc(var(--lean) * 60px - 20px)) scale(1.1); } 34%, 54% { transform: translate(calc(var(--lean) * -194px), calc(var(--lean) * 60px - 24px)) scale(1.12) rotate(1.2deg); } 44%, 64% { transform: translate(calc(var(--lean) * -188px), calc(var(--lean) * 60px - 20px)) scale(1.11) rotate(-1.2deg); } }
+[data-surge] .surge-fox-head { animation: surge-fox-head 4.2s cubic-bezier(0.4, 0, 0.3, 1); }
+@keyframes surge-fox-head { 0%, 100% { transform: none; } 26%, 70% { transform: translate(calc(var(--lean) * -330px), calc(var(--lean) * 50px)); } }
+.surge-flame { position: absolute; bottom: -4%; width: 9vw; min-width: 60px; opacity: 0; transform-origin: 50% 100%; animation: surge-flame 0.7s ease-in-out 5 backwards; }
+@keyframes surge-flame { 0%, 100% { opacity: 0; transform: scale(0.8, 0.1); } 40% { opacity: 1; transform: none; } 60% { opacity: 1; transform: scale(0.92, 1.25) skewX(4deg); } }
+
+/* Saiyan: the sky goes dark and the dragon leaves the clouds to circle the photo. */
+[data-surge][data-scene="saiyan"] { --tint: rgb(10 22 70 / 0.8); }
+[data-surge] .surge-dragon { animation: surge-dragon 4.2s cubic-bezier(0.5, 0, 0.5, 1); }
+@keyframes surge-dragon { 0%, 100% { transform: none; } 16%, 84% { transform: translate(60px, -1150px); } }
+
+/* Pirate: a sea king breaks the surface under the ship. */
+[data-surge][data-scene="pirate"] { --tint: rgb(4 18 30 / 0.55); }
+.surge-king { transform: translateY(980px); visibility: hidden; }
+[data-surge] .surge-king { visibility: visible; animation: surge-king 4.2s cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes surge-king { 0%, 100% { transform: translateY(980px); } 26%, 70% { transform: none; } 38% { transform: translateY(16px) rotate(1.2deg); } 54% { transform: translateY(-6px) rotate(-1.2deg); } }
+[data-surge] .surge-ship { animation: surge-ship 4.2s ease-in-out; }
+@keyframes surge-ship { 0%, 100% { transform: none; } 16% { transform: translateY(-40px) rotate(-6deg); } 32%, 66% { transform: translateY(120px) rotate(7deg); } 48% { transform: translateY(150px) rotate(-6deg); } }
+.surge-spray { position: absolute; bottom: 14%; width: 16px; height: 16px; border-radius: 50%; background: #e8fffb; opacity: 0; animation: surge-spray 1.2s cubic-bezier(0.2, 0.7, 0.5, 1) 2 backwards; }
+@keyframes surge-spray { 0% { opacity: 1; transform: scale(0.6); } 55% { opacity: 1; transform: translateY(-46vh); } 100% { opacity: 0; transform: translateY(-10vh) scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .scene-stage, .scene-stage [class*="surge-"] { animation: none !important; } }

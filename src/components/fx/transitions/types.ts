@@ -28,7 +28,7 @@ export interface Scene {
   draw: (ctx: Ctx, t: number) => void;
 }
 
-/** Hides the state type, so all six transitions fit in one table. */
+/** Hides the state type, so all the transitions fit in one table. */
 export function define<S>(transition: Transition<S>) {
   return (stage: Stage): Scene => {
     const state = transition.init(stage);

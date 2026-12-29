@@ -3,6 +3,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import { burst } from "@/lib/bus";
 import { reducedMotion } from "@/lib/motion";
+import { gamePlayed } from "@/lib/cast";
 import { play } from "@/lib/sound";
 import { FIRE_MS, IMPACT_MS, drawBeam, type BeamScene } from "./beamArt";
 import { GAUGE_LIMIT, powerAt, targetFor, type TargetName } from "./logic";
@@ -71,6 +72,7 @@ export default function SaiyanToy() {
   function impact() {
     const s = scene.current;
     play("hit");
+    gamePlayed("saiyan");
     const box = canvas.current?.getBoundingClientRect();
     if (box) {
       const spot = { rock: [0.62, 0.78], mountain: [0.79, 0.6], moon: [0.88, 0.26] }[s.target];

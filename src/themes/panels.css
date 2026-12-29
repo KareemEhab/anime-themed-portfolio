@@ -63,6 +63,16 @@
 [data-theme="saiyan"] .project-shot { border: 4px solid var(--ink); border-radius: 10px 26px 10px 26px; }
 [data-theme="saiyan"] .btn { border-width: 3px; }
 
+/* Pirate: a weathered wanted poster, nailed at the corners */
+[data-theme="pirate"] { --btn-radius: 6px; --chip-radius: 4px; --dock-radius: 8px; }
+[data-theme="pirate"] .panel, [data-theme="pirate"] .dialog-body {
+  clip-path: polygon(0 6px, 8% 0, 21% 5px, 39% 1px, 58% 6px, 77% 0, 92% 5px, 100% 0, calc(100% - 5px) 18%, 100% 37%, calc(100% - 6px) 61%, 100% 83%, calc(100% - 3px) 100%, 86% calc(100% - 6px), 63% 100%, 44% calc(100% - 5px), 24% 100%, 9% calc(100% - 6px), 0 100%, 5px 79%, 0 58%, 6px 33%, 1px 15%);
+  background: radial-gradient(circle at 22px 24px, #59636b 0 6px, transparent 7px), radial-gradient(circle at calc(100% - 22px) 24px, #59636b 0 6px, transparent 7px), radial-gradient(130% 100% at 50% 50%, transparent 62%, rgb(122 74 38 / 0.38)), var(--panel);
+}
+[data-theme="pirate"] .section-head { border-bottom: 4px double #7a4a26; padding-bottom: 1rem; }
+[data-theme="pirate"] .project-shot { border: 6px solid #7a4a26; }
+[data-theme="pirate"] .panel h3 { color: var(--panel-accent); }
+
 /* Each world opens its dialogs its own way */
 .dialog[open] { animation: dlg-rise 380ms var(--ease-out); }
 .dialog[open]::backdrop { animation: dlg-fade 200ms ease-out; }
@@ -71,6 +81,7 @@
 [data-theme="sword"] .dialog[open] { animation-name: dlg-hud; }
 [data-theme="ninja"] .dialog[open] { animation-name: dlg-scroll; animation-duration: 480ms; }
 [data-theme="saiyan"] .dialog[open] { animation-name: dlg-slam; }
+[data-theme="pirate"] .dialog[open] { animation-name: dlg-scroll; animation-duration: 420ms; }
 @keyframes dlg-fade { from { opacity: 0; } }
 @keyframes dlg-rise { from { opacity: 0; transform: translateY(60px); } }
 @keyframes dlg-page { from { opacity: 0; transform: perspective(1400px) rotateY(-50deg); } }

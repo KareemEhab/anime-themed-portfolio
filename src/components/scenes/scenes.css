@@ -134,3 +134,26 @@ html:is([data-paused], [data-calm]) .layer [class*="-an-"] { animation-play-stat
 @media (prefers-reduced-motion: reduce) {
   .layer [class*="-an-"] { animation: none; will-change: auto; }
 }
+
+/* Pirate */
+.pirate-an-sea { animation: pirate-sea 10s linear infinite; }
+/* On a wide screen the sea king faces the ship, so the photo hides its neck and not its head. */
+.pirate-king { transform: translate(2110px, 80px) scaleX(-1); }
+.pirate-back { animation-direction: reverse; }
+.pirate-an-bob { animation: pirate-bob 5.4s ease-in-out infinite alternate; }
+.pirate-an-drift { animation: pirate-drift 50s ease-in-out infinite alternate; }
+.pirate-an-flag { animation: pirate-flag 1.1s ease-in-out infinite alternate; transform-origin: 2px -458px; }
+.pirate-an-palm { animation: pirate-palm 6s ease-in-out infinite alternate; transform-origin: 150px -192px; }
+.layer .pirate-an-lamp { animation: pirate-lamp 2.8s ease-in-out infinite alternate; will-change: opacity; }
+@keyframes pirate-sea { to { transform: translateX(var(--len)); } }
+@keyframes pirate-bob { from { transform: translateY(-9px) rotate(-2.2deg); } to { transform: translateY(9px) rotate(2.4deg); } }
+@keyframes pirate-drift { from { transform: translateX(-60px); } to { transform: translateX(90px); } }
+@keyframes pirate-flag { from { transform: skewY(-7deg); } to { transform: skewY(8deg) scaleX(0.92); } }
+@keyframes pirate-palm { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+@keyframes pirate-lamp { from { opacity: 0.45; } to { opacity: 1; } }
+@media (max-aspect-ratio: 4/5) {
+  .pirate-moon { transform: translate(-230px, 20px) scale(0.9); }
+  .pirate-ship { transform: translate(230px, 240px) scale(0.66); }
+  .pirate-isle { transform: translate(-420px, 60px); }
+  .pirate-king { transform: translate(180px, 300px) scale(0.6); }
+}
