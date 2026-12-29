@@ -30,7 +30,7 @@
   main, .footer, .topbar { position: relative; z-index: 10; }
 
   /* Top bar */
-  .topbar { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.1rem, 4vw, 3.5rem); }
+  .topbar { position: absolute; z-index: 11; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem clamp(1.1rem, 4vw, 3.5rem); }
   .topbar::before { content: ""; position: absolute; inset: 0 0 -2.2rem; z-index: -1; pointer-events: none; background: linear-gradient(color-mix(in srgb, var(--bg) 88%, transparent) 45%, transparent); }
   .topbar-name { font-family: var(--font-display); font-size: calc(1.5rem * var(--display-scale)); text-decoration: none; line-height: 1; }
   .topbar ul { display: flex; gap: clamp(0.8rem, 2vw, 1.8rem); }
@@ -167,6 +167,7 @@
     .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 560px) {
+    [data-theme="note"] .toy-waiting, [data-theme="gate"] .toy-waiting { height: 650px; }
     .project, .project-lead { grid-column: 1 / -1; }
     .rail { padding-left: 2rem; }
     .rail-mark { left: -2.05rem; width: 1.2rem; height: 1.2rem; }

@@ -36,7 +36,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       experience: "Postings so far, newest first.",
       projects: "What I brought back from beyond the wall.",
       skills: "Gear check before the next expedition.",
-      play: "The weak spot is at the back of the neck. Timing matters.",
+      play: "Every giant has a weak spot. Timing matters.",
       contact: "Send a messenger. I usually answer within a day.",
     },
     buddy: {
@@ -46,7 +46,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       thrown: "Hooks out!",
       special: "For the scouts!",
     },
-    toy: { title: "Cut the nape", how: "Press Strike when the blade marker is inside the red band. Three clean cuts bring the titan down." },
+    toy: { title: "Bring down the giant", how: "Three vines hold it together. Press Strike when the marker is inside the red band to cut one." },
     photoHint: "Click for lightning",
   },
   note: {
@@ -98,7 +98,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       thrown: "Rewinding!",
       special: "Time leap ready.",
     },
-    toy: { title: "Send a D-mail", how: "Type a short message to your past self. Every message leads to a different world line." },
+    toy: { title: "Send a message back", how: "Type a short message to your past self. Every message leads to a different world line." },
     photoHint: "Click to shift the world line",
   },
   sword: {

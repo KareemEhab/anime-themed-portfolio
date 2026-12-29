@@ -8,7 +8,7 @@ My portfolio, set in six anime worlds. Pick one and the whole site changes with 
 
 | World | How it changes | What the photo does | The toy |
 | --- | --- | --- | --- |
-| Attack on Titan | Lightning, then steam | Lightning strike | Cut the nape with good timing |
+| Attack on Titan | Lightning, then steam | Lightning strike | Cut the vines that hold a giant together |
 | Death Note | Pages turn and the name gets written | A pen writes across it | Write a bug in the note and it gets fixed in 40 seconds |
 | Steins;Gate | The screen glitches and the meter spins | Slips to another world line | Send a message to the past and see the number change |
 | Sword Art Online | A tunnel of light | Link start rings | Fight a boss with combos |
