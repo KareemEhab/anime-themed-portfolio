@@ -147,7 +147,7 @@ const MARGIN = 110;
 const FRAME = 1000 / 40;
 
 export function moteCount(w: number, h: number) {
-  const limit = w < 640 ? 20 : 46;
+  const limit = w < 640 ? 12 : 46;
   return Math.round(clamp(9 + (w * h) / 42_000, 10, limit));
 }
 
@@ -194,7 +194,7 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
     const changed = Math.abs(canvas.clientWidth - w) > 1;
     w = canvas.clientWidth;
     h = canvas.clientHeight;
-    scale = Math.min(devicePixelRatio || 1, 1.5);
+    scale = w < 640 ? 1 : Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(h * scale);
     // A phone's address bar changes only the height. Keep the particles then.

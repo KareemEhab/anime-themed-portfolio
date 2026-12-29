@@ -4,6 +4,10 @@ My portfolio, set in six anime worlds. Pick one and the whole site changes with 
 
 ![The six worlds side by side](./docs/worlds.webp)
 
+Here is what changing worlds looks like:
+
+![The page turning into the Death Note, Steins;Gate and Dragon Ball worlds](./docs/transitions.webp)
+
 ## The worlds
 
 | World | How it changes | What the photo does | The toy |
@@ -15,7 +19,7 @@ My portfolio, set in six anime worlds. Pick one and the whole site changes with 
 | Naruto | A smoke bomb | Smoke and two clones | Repeat the hand signs |
 | Dragon Ball | An energy blast | Golden aura | Hold to charge, let go to fire |
 
-Click the photo in any world and it turns into a manga ink print. Click again to get me back.
+Each world also has a small game in the Play section. Click the photo in any world and it turns into a manga ink print. Click again to turn it back.
 
 The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind.
 
