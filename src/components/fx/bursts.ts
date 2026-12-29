@@ -288,7 +288,8 @@ export function createBursts(canvas: HTMLCanvasElement, theme: () => ThemeId, qu
 
   function tick(now: number) {
     if (!ctx) return;
-    const elapsed = Math.min(50, now - last);
+    // The first frame can be stamped slightly before the click that started it.
+    const elapsed = Math.max(0, Math.min(50, now - last));
     last = now;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
