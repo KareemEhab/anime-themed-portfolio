@@ -1,0 +1,50 @@
+/* One block of tokens per world. Text on --bg uses --ink; text on panels uses --panel-ink. */
+:root,
+[data-theme="titan"] {
+  color-scheme: light;
+  --bg: #cfd6c8; --ink: #18201a; --muted: #3d4838;
+  --panel: #e7eae0; --panel-ink: #1a211b; --panel-muted: #47513f; --panel-accent: #7c1f16;
+  --accent: #7c1f16; --accent-ink: #fff6ee; --second: #2f4b36; --line: #8f9a86; --field: #f6f7f2;
+  --font-display: var(--f-titan-display); --font-body: var(--f-titan-body);
+  --display-scale: 1.12; --display-track: -0.01em; --body-size: 1.16rem;
+}
+[data-theme="note"] {
+  color-scheme: dark;
+  --bg: #141017; --ink: #f1ede5; --muted: #b9b1bd;
+  --panel: #f2efe6; --panel-ink: #1a161d; --panel-muted: #55505a; --panel-accent: #a4142a;
+  --accent: #c01f38; --accent-ink: #ffffff; --second: #f2efe6; --line: #c5c9d6; --field: #ffffff;
+  --font-display: var(--f-note-display); --font-body: var(--f-note-body);
+  --display-scale: 1.15; --display-track: 0.01em; --body-size: 1.16rem;
+}
+[data-theme="gate"] {
+  color-scheme: dark;
+  --bg: #1d140e; --ink: #f6e4cd; --muted: #c9ab8b;
+  --panel: #2a1d14; --panel-ink: #f6e4cd; --panel-muted: #cbae90; --panel-accent: #ffa04d;
+  --accent: #ff9238; --accent-ink: #1d0f04; --second: #8fd6b8; --line: #6b4a31; --field: #1a110b;
+  --font-display: var(--f-gate-display); --font-body: var(--f-gate-body);
+  --display-scale: 0.86; --display-track: -0.04em; --body-size: 0.98rem;
+}
+[data-theme="sword"] {
+  color-scheme: light;
+  --bg: #dce8f2; --ink: #12202c; --muted: #3c5163;
+  --panel: #f8fbfd; --panel-ink: #16232f; --panel-muted: #475b6c; --panel-accent: #0a5f96;
+  --accent: #0a5f96; --accent-ink: #ffffff; --second: #f08a00; --line: #a9c0d2; --field: #ffffff;
+  --font-display: var(--f-sword-display); --font-body: var(--f-sword-body);
+  --display-scale: 1.08; --display-track: -0.02em; --body-size: 1.02rem;
+}
+[data-theme="ninja"] {
+  color-scheme: light;
+  --bg: #ff9a33; --ink: #23150a; --muted: #4a2a0c;
+  --panel: #fff4d8; --panel-ink: #2a1a0c; --panel-muted: #654a2c; --panel-accent: #17406f;
+  --accent: #17406f; --accent-ink: #ffffff; --second: #c4320a; --line: #d9b06b; --field: #fffdf6;
+  --font-display: var(--f-ninja-display); --font-body: var(--f-ninja-body);
+  --display-scale: 0.88; --display-track: -0.03em; --body-size: 1.04rem;
+}
+[data-theme="saiyan"] {
+  color-scheme: light;
+  --bg: #5cc6f3; --ink: #0c1838; --muted: #17305c;
+  --panel: #ffffff; --panel-ink: #0c1838; --panel-muted: #41506f; --panel-accent: #b93a00;
+  --accent: #0c1838; --accent-ink: #ffd62e; --second: #ff7a14; --line: #0c1838; --field: #fffbe6;
+  --font-display: var(--f-saiyan-display); --font-body: var(--f-saiyan-body);
+  --display-scale: 0.82; --display-track: -0.03em; --body-size: 1.04rem;
+}
