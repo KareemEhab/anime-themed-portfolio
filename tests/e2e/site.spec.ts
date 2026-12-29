@@ -108,7 +108,7 @@ test("reduced motion still changes worlds", async ({ browser }) => {
   await context.close();
 });
 
-test("content and metadata are there without JavaScript", async ({ browser }) => {
+test("content and metadata are there without JavaScript", async ({ browser, request }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/");
@@ -120,6 +120,6 @@ test("content and metadata are there without JavaScript", async ({ browser }) =>
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
   await context.close();
   for (const path of ["/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/Kareem-Hamouda-CV.pdf"]) {
-    expect((await page.request.get(path).catch(() => null))?.status() ?? 200).toBe(200);
+    expect((await request.get(path)).status(), path).toBe(200);
   }
 });
