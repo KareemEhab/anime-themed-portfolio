@@ -1,0 +1,17 @@
+/* Drawn cursors for each world. They stay native, so they never lag behind the pointer. */
+@media (pointer: fine) {
+  [data-theme="titan"], [data-theme="titan"] body { cursor: url(/cursors/titan.svg) 3 3, auto; }
+  [data-theme="titan"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/titan-pointer.svg) 16 16, pointer; }
+  [data-theme="note"], [data-theme="note"] body { cursor: url(/cursors/note.svg) 3 3, auto; }
+  [data-theme="note"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/note-pointer.svg) 16 16, pointer; }
+  [data-theme="gate"], [data-theme="gate"] body { cursor: url(/cursors/gate.svg) 3 3, auto; }
+  [data-theme="gate"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/gate-pointer.svg) 16 16, pointer; }
+  [data-theme="sword"], [data-theme="sword"] body { cursor: url(/cursors/sword.svg) 3 3, auto; }
+  [data-theme="sword"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/sword-pointer.svg) 8 4, pointer; }
+  [data-theme="ninja"], [data-theme="ninja"] body { cursor: url(/cursors/ninja.svg) 3 3, auto; }
+  [data-theme="ninja"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/ninja-pointer.svg) 16 16, pointer; }
+  [data-theme="saiyan"], [data-theme="saiyan"] body { cursor: url(/cursors/saiyan.svg) 3 3, auto; }
+  [data-theme="saiyan"] :is(a, button, summary, label, select, [role="button"]) { cursor: url(/cursors/saiyan-pointer.svg) 8 4, pointer; }
+  [data-theme] :is(input:not([type]), input[type="text"], input[type="email"], input[type="search"], textarea) { cursor: text; }
+  [data-theme] :is(button, select):disabled { cursor: not-allowed; }
+}
