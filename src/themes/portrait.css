@@ -1,4 +1,5 @@
 .portrait { position: relative; width: min(100%, 24rem); justify-self: end; }
+@media (max-width: 860px) { .portrait { justify-self: center; width: min(60vw, 18rem); } }
 .portrait-button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; transition: transform 250ms var(--ease-out); }
 .portrait-button:active { transform: scale(0.985); }
 .portrait-frame { position: absolute; inset: 0; overflow: hidden; background: var(--panel); }
