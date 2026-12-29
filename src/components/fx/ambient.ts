@@ -204,6 +204,11 @@ export function startAmbient(canvas: HTMLCanvasElement, theme: ThemeId) {
   function tick(now: number) {
     raf = requestAnimationFrame(tick);
     if (now - last < FRAME - 4) return;
+    if (document.documentElement.hasAttribute("data-calm")) {
+      last = now;
+      scrollAt = scrollY;
+      return;
+    }
     const dt = Math.min(0.06, (now - last) / 1000);
     last = now;
     time += dt;

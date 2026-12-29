@@ -34,8 +34,8 @@ export function commitTheme(id: ThemeId) {
 /** Asks for a theme. Plays the transition when the effects layer is mounted. */
 export function requestTheme(to: ThemeId, origin?: { x: number; y: number }) {
   const from = getTheme();
-  if (from === to) return;
-  if (!handler) return commitTheme(to);
+  // The layer also hears about the current world, because that cancels a queued one.
+  if (!handler) return from === to ? undefined : commitTheme(to);
   handler({ from, to, origin: origin ?? { x: innerWidth / 2, y: innerHeight / 2 } });
 }
 

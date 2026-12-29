@@ -30,7 +30,24 @@ export function Effects() {
     const root = document.documentElement;
     const sync = () => root.toggleAttribute("data-paused", document.hidden);
     document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
+
+    // On phones the panels cover the art, so it holds still while scrolling and below the hero.
+    const phone = matchMedia("(max-width: 860px)");
+    let rest = 0;
+    const settle = () => root.toggleAttribute("data-calm", phone.matches && scrollY > innerHeight * 0.8);
+    const onScroll = () => {
+      if (phone.matches) root.setAttribute("data-calm", "");
+      clearTimeout(rest);
+      rest = window.setTimeout(settle, 180);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    phone.addEventListener("change", settle);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      removeEventListener("scroll", onScroll);
+      phone.removeEventListener("change", settle);
+      clearTimeout(rest);
+    };
   }, []);
 
   useGSAP(

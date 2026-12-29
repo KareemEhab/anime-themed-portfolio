@@ -130,7 +130,7 @@
 }
 
 /* Stop everything when the visitor asks for less motion or the tab is hidden. */
-html[data-paused] .layer [class*="-an-"] { animation-play-state: paused; }
+html:is([data-paused], [data-calm]) .layer [class*="-an-"] { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .layer [class*="-an-"] { animation: none; will-change: auto; }
 }

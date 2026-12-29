@@ -30,7 +30,7 @@ export function SceneStage() {
   useGSAP(
     () => {
       const stage = root.current;
-      if (!stage || reduced) return;
+      if (!stage || reduced || matchMedia("(max-width: 860px)").matches) return;
       let clean: (() => void) | undefined;
 
       const attach = () => {

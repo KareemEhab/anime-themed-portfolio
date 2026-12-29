@@ -10,6 +10,8 @@ export interface SequencerOptions<R> {
   maxStep?: number;
   commit: (request: R) => void;
   end: () => void;
+  /** True when both requests lead to the same place, so the second one needs no run. */
+  same?: (a: R, b: R) => boolean;
 }
 
 export type DrawFrame<R> = (request: R, progress: number, covering: boolean) => void;
@@ -47,7 +49,7 @@ export function createSequencer<R>(options: SequencerOptions<R>) {
     },
     request(request: R) {
       if (active === null) begin(request);
-      else if (committed) queued = request;
+      else if (committed) queued = options.same?.(active, request) ? null : request;
       // Not covered yet: keep the clock and swap the target, so the cover never opens again.
       else active = request;
     },

@@ -49,6 +49,7 @@ export function createTransitionRunner(canvas: HTMLCanvasElement) {
       play("whoosh");
     },
     end: hide,
+    same: (a, b) => a.to === b.to,
   });
 
   function load() {
@@ -175,6 +176,7 @@ export function createTransitionRunner(canvas: HTMLCanvasElement) {
   }
 
   async function request(next: ThemeRequest) {
+    if (!sequencer.running && !waiting && next.from === next.to) return;
     if (!sequencer.running && !waiting) play("whoosh");
     if (library || reducedMotion()) {
       begin(next);

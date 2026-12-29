@@ -63,6 +63,17 @@ describe("transition sequencer", () => {
     expect(end).toHaveBeenCalledTimes(1);
   });
 
+  it("drops the queue when the current target is picked again", () => {
+    const commit = vi.fn();
+    const sequencer = createSequencer<string>({ duration: () => 1000, commit, end: vi.fn(), same: (a, b) => a === b });
+    sequencer.request("gate");
+    for (let i = 0; i < 30; i++) sequencer.frame(20, () => {});
+    sequencer.request("note");
+    sequencer.request("gate");
+    for (let i = 0; i < 120; i++) sequencer.frame(20, () => {});
+    expect(commit.mock.calls).toEqual([["gate"]]);
+  });
+
   it("still commits and ends when drawing throws", () => {
     const { commit, end, sequencer } = setup();
     sequencer.request("gate");
