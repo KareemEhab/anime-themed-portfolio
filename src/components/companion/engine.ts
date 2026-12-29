@@ -233,6 +233,13 @@ export class CompanionEngine {
     this.act("wave", 1500);
   }
 
+  /** Reacts when Kareem's photo transforms. */
+  cheer() {
+    if (this.mode !== "home") return;
+    this.say(this.options.buddy.cheer);
+    if (!this.options.still) this.act("wave", 1500);
+  }
+
   private readonly onDown = (event: PointerEvent) => {
     if (event.button !== 0 || this.pointerId !== null) return;
     this.pointerId = event.pointerId;

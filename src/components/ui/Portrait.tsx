@@ -2,8 +2,9 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/kareem.webp";
-import ink from "@/assets/kareem-ink.webp";
-import { burstFrom } from "@/lib/bus";
+import { forms } from "@/content/forms";
+import { burstFrom, cheer } from "@/lib/bus";
+import { markFormFound } from "@/lib/found-forms";
 import { play } from "@/lib/sound";
 import { useReducedMotion } from "@/lib/motion";
 import { useTheme } from "@/lib/theme-store";
@@ -11,11 +12,34 @@ import { THEMES, type ThemeId } from "@/themes/registry";
 
 const LENGTH = 1300;
 
-/** Kareem's photo. A click plays the world's effect and swaps the photo for its ink print. */
+/** Turns true once the page has loaded, so the second picture never slows the first one down. */
+function useAfterLoad() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const go = () => {
+      timer = setTimeout(() => setReady(true), 400);
+    };
+    if (document.readyState === "complete") go();
+    else addEventListener("load", go, { once: true });
+    return () => {
+      removeEventListener("load", go);
+      clearTimeout(timer);
+    };
+  }, []);
+  return [ready, () => setReady(true)] as const;
+}
+
+/** Kareem's photo. A click plays the world's effect and turns the photo into that world's version of Kareem. */
 export function Portrait() {
   const theme = useTheme();
   const reduced = useReducedMotion();
-  const [inked, setInked] = useState(false);
+  const [ready, wake] = useAfterLoad();
+  // Both are kept per world, so a new world starts from the photo.
+  const [changedIn, setChangedIn] = useState<ThemeId | null>(null);
+  const [loadedIn, setLoadedIn] = useState<ThemeId | null>(null);
+  const changed = changedIn === theme;
+  const words = THEMES[theme];
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -23,14 +47,25 @@ export function Portrait() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
-    <div className="portrait" data-playing={playing || undefined}>
+    <div
+      className="portrait"
+      data-playing={playing || undefined}
+      data-changed={(changed && loadedIn === theme) || undefined}
+      onPointerEnter={wake}
+    >
+      <span className="portrait-glow" aria-hidden="true" />
       <button
         type="button"
         className="portrait-button"
-        aria-pressed={inked}
-        aria-label="Photo of Kareem. Press to switch between the photo and an ink drawing."
+        aria-pressed={changed}
+        aria-label="Photo of Kareem. Press to transform it to match this world."
         onClick={(event) => {
-          setInked((value) => !value);
+          wake();
+          setChangedIn(changed ? null : theme);
+          if (!changed) {
+            markFormFound(theme);
+            cheer();
+          }
           play("special");
           if (reduced) return;
           burstFrom(event.currentTarget, 2);
@@ -43,27 +78,24 @@ export function Portrait() {
         <span className="portrait-back" key={`back-${run}`} aria-hidden="true">{playing && <Behind theme={theme} />}</span>
         <span className="portrait-frame">
           <Image src={photo} alt="" preload fetchPriority="high" sizes="(max-width: 860px) 62vw, 380px" className="portrait-photo" />
-          <span className="portrait-ink" data-on={inked || undefined}>
-            <Image src={ink} alt="" sizes="(max-width: 860px) 62vw, 380px" loading="lazy" />
+          <span className="portrait-form">
+            {ready && (
+              <Image
+                key={theme}
+                src={forms[theme]}
+                alt=""
+                loading="eager"
+                sizes="(max-width: 860px) 62vw, 380px"
+                onLoad={() => setLoadedIn(theme)}
+              />
+            )}
           </span>
           <span className="portrait-front" key={`front-${run}`} aria-hidden="true">{playing && <Front theme={theme} />}</span>
         </span>
       </button>
-      <PortraitCaption theme={theme} inked={inked} />
+      <p className="portrait-caption">{changed ? words.photoDone : words.photoHint}</p>
     </div>
   );
-}
-
-function PortraitCaption({ theme, inked }: { theme: ThemeId; inked: boolean }) {
-  const after: Record<ThemeId, string> = {
-    titan: "Transformed. Click to turn back",
-    note: "Kareem Hamouda. Cause: too much anime",
-    gate: "World line 1.048596. Click to go back",
-    sword: "Player KAREEM is online",
-    ninja: "That was a clone. Click to find me",
-    saiyan: "Power level: 9,001",
-  };
-  return <p className="portrait-caption">{inked ? after[theme] : THEMES[theme].photoHint}</p>;
 }
 
 const spokes = Array.from({ length: 14 }, (_, index) => index);

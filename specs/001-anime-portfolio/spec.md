@@ -52,12 +52,13 @@ A small character for the theme runs along as the visitor scrolls, and reacts wh
 3. **Given** the visitor wants it gone, **When** they hide it in settings, **Then** it stays hidden.
 
 ### User Story 4 - Photo effect (Priority: P2)
-Clicking Kareem's photo plays an effect for the theme and swaps between the photo and a manga ink print of it.
+Clicking Kareem's photo plays an effect for the theme and turns the photo into that world's version of Kareem. The picker shows which of the six versions have been found.
 
 **Independent Test**: Click the photo in each theme.
 
 **Acceptance Scenarios**:
-1. **Given** the photo, **When** it is clicked, **Then** the theme's effect plays and the picture changes style. Clicking again brings the photo back.
+1. **Given** the photo, **When** it is clicked, **Then** the theme's effect plays and the picture for that world appears, lined up with the photo. Clicking again brings the photo back.
+2. **Given** a transformed photo, **When** another world is picked, **Then** the new world starts from the photo.
 
 ### User Story 5 - Try each world's toy (Priority: P3)
 Each theme has one small interactive piece, such as writing a bug into the notebook in the Death Note theme and watching it appear in handwriting.

@@ -17,9 +17,11 @@ export interface Theme {
   /** One line under each section heading. */
   lines: Record<SectionKey, string>;
   hero: string;
-  buddy: { name: string; hello: string[]; grab: string; thrown: string; special: string };
+  buddy: { name: string; hello: string[]; grab: string; thrown: string; special: string; cheer: string };
   toy: { title: string; how: string };
   photoHint: string;
+  /** Shown under the photo once it has changed. */
+  photoDone: string;
 }
 
 export const THEMES: Record<ThemeId, Theme> = {
@@ -45,9 +47,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "Hey! My cables!",
       thrown: "Hooks out!",
       special: "For the scouts!",
+      cheer: "Wait, Kareem is a titan too?!",
     },
     toy: { title: "Bring down the giant", how: "Three vines hold it together. Press Strike when the marker is inside the red band to cut one." },
-    photoHint: "Click for lightning",
+    photoHint: "Click to transform",
+    photoDone: "15 meters tall. Click to turn back",
   },
   note: {
     id: "note",
@@ -71,9 +75,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "Careful with the wings.",
       thrown: "I can fly, you know.",
       special: "An apple! Finally.",
+      cheer: "Nice wings. Is that apple for me?",
     },
     toy: { title: "Write a bug in the note", how: "Write the name of a bug that annoys you. It gets fixed in 40 seconds." },
-    photoHint: "Click to write the name",
+    photoHint: "Click to write my name",
+    photoDone: "Now I have the wings",
   },
   gate: {
     id: "gate",
@@ -97,9 +103,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "The organization has found me!",
       thrown: "Rewinding!",
       special: "Time leap ready.",
+      cheer: "The experiment worked!",
     },
     toy: { title: "Send a message back", how: "Type a short message to your past self. Every message leads to a different world line." },
     photoHint: "Click to shift the world line",
+    photoDone: "World line 1.048596. Click to go back",
   },
   sword: {
     id: "sword",
@@ -123,9 +131,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "Is this a grab attack?",
       thrown: "HP dropping!",
       special: "Switch!",
+      cheer: "Two swords? Good choice.",
     },
     toy: { title: "Boss fight", how: "Press Attack quickly to build a combo. The boss heals when you stop." },
     photoHint: "Click to start the link",
+    photoDone: "Player KAREEM is online",
   },
   ninja: {
     id: "ninja",
@@ -149,9 +159,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "Let go of the jacket!",
       thrown: "Substitution!",
       special: "Clones!",
+      cheer: "Whoa, a giant fox!",
     },
     toy: { title: "Hand signs", how: "Watch the signs, then repeat them. Each round adds one more." },
-    photoHint: "Click for a smoke bomb",
+    photoHint: "Click to wake the fox",
+    photoDone: "The fox is awake. Click to calm it down",
   },
   saiyan: {
     id: "saiyan",
@@ -175,9 +187,11 @@ export const THEMES: Record<ThemeId, Theme> = {
       grab: "Whoa, you're strong!",
       thrown: "Wheee!",
       special: "Haaaaa!",
+      cheer: "That hair turned gold!",
     },
     toy: { title: "Charge the beam", how: "Hold the button, or hold Space, to raise your power level. Let go to fire." },
     photoHint: "Click to power up",
+    photoDone: "Power level 9,001. I liked that suit",
   },
 };
 

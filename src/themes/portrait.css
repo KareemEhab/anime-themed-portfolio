@@ -6,39 +6,68 @@
 .portrait-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .portrait-back { position: absolute; inset: 0; }
 .portrait-front { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.portrait-ink { position: absolute; inset: 0; background: var(--ink-paper, #fff); clip-path: var(--ink-off); transition: clip-path 620ms var(--ease-in-out) 140ms; }
-.portrait-ink img { mix-blend-mode: multiply; }
-.portrait-ink[data-on] { clip-path: var(--ink-on); }
+/* The second picture. Each world sets how it is hidden and how it arrives. */
+.portrait-form { position: absolute; inset: 0; clip-path: var(--form-off); transition: clip-path 620ms var(--ease-in-out) 140ms; }
+.portrait[data-changed] .portrait-form { clip-path: var(--form-on); }
+/* A soft light that stays on while the photo is transformed. */
+.portrait-glow { position: absolute; inset: -24% -30%; z-index: -1; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, var(--glow) 45%, transparent); transition: opacity 500ms ease; }
+.portrait[data-changed] .portrait-glow { opacity: 1; animation: glow 2.6s ease-in-out 600ms infinite alternate; }
+html:is([data-paused], [data-calm]) .portrait-glow { animation-play-state: paused !important; }
+@keyframes glow { to { opacity: 0.5; transform: scale(1.07); } }
 .portrait-caption { margin-top: 1rem; text-align: center; font-weight: 700; width: fit-content; margin-inline: auto; background: var(--panel); color: var(--panel-ink); padding: 0.15rem 0.8rem; }
 
-[data-theme="titan"] { --ink-off: polygon(0 0, 0 0, -60% 100%, -60% 100%); --ink-on: polygon(0 0, 160% 0, 100% 100%, -60% 100%); --ink-paper: #e2e7da; }
+[data-theme="titan"] { --form-off: polygon(0 0, 0 0, -60% 100%, -60% 100%); --form-on: polygon(0 0, 160% 0, 100% 100%, -60% 100%); --glow: rgb(255 214 92 / 0.75); }
 [data-theme="titan"] .portrait-frame { clip-path: polygon(0 0, 50% 5%, 100% 0, 100% 72%, 50% 100%, 0 72%); }
 [data-theme="titan"] .portrait-button::before { content: ""; position: absolute; inset: -11px -10px -13px; background: linear-gradient(90deg, #2f4b36 50%, #263d2c 50%); clip-path: polygon(0 0, 50% 5%, 100% 0, 100% 72%, 50% 100%, 0 72%); }
 
-[data-theme="note"] { --ink-off: inset(0 100% 0 0); --ink-on: inset(0 0 0 0); --ink-paper: #f2efe6; }
+[data-theme="note"] { --form-off: inset(0 100% 0 0); --form-on: inset(0 0 0 0); --glow: rgb(217 45 67 / 0.6); }
 [data-theme="note"] .portrait-button { transform: rotate(2deg); }
 [data-theme="note"] .portrait-frame { border: 14px solid #f6f3ea; border-bottom-width: 30px; }
 [data-theme="note"] .portrait-button::before { content: ""; position: absolute; inset: -26px -34px -30px -22px; transform: rotate(-5deg); background: linear-gradient(90deg, #050406 0 18px, transparent 18px), repeating-linear-gradient(#f2efe6 0 25px, #c5ccde 25px 26px); border: 7px solid #050406; box-shadow: 0 0 0 1px #4d4456; }
 [data-theme="note"] .portrait-caption { font-family: var(--f-note-hand); font-size: 1.9rem; line-height: 1.05; font-weight: 400; margin-top: 2.6rem; }
 
-[data-theme="gate"] { --ink-off: inset(0 0 100% 0); --ink-on: inset(0 0 0 0); --ink-paper: #ffb066; }
+[data-theme="gate"] { --form-off: inset(0 0 100% 0); --form-on: inset(0 0 0 0); --glow: rgb(255 146 56 / 0.6); }
 [data-theme="gate"] .portrait-frame { border-radius: 26px; border: 16px solid #3f2a1b; box-shadow: 0 0 0 2px #7d5838, 0 0 60px rgb(255 146 56 / 0.25); }
 [data-theme="gate"] .portrait-frame::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(rgb(20 8 0 / 0.22) 0 1px, transparent 1px 4px); }
 
-[data-theme="sword"] { --ink-off: circle(0 at 50% 45%); --ink-on: circle(100% at 50% 45%); --ink-paper: #e9f4fb; }
+[data-theme="sword"] { --form-off: circle(0 at 50% 45%); --form-on: circle(100% at 50% 45%); --glow: rgb(60 214 255 / 0.6); }
 [data-theme="sword"] .portrait-frame { clip-path: polygon(0 0, 82% 0, 100% 14%, 100% 100%, 18% 100%, 0 86%); }
 [data-theme="sword"] .portrait-button::before { content: ""; position: absolute; inset: -9px; clip-path: polygon(0 0, 82% 0, 100% 14%, 100% 100%, 18% 100%, 0 86%); background: linear-gradient(160deg, #f08a00 0 26%, #0a5f96 26%); }
 
-[data-theme="ninja"] { --ink-off: circle(0 at 50% 50%); --ink-on: circle(100% at 50% 50%); --ink-paper: #fff0c9; }
+[data-theme="ninja"] { --form-off: circle(0 at 50% 50%); --form-on: circle(100% at 50% 50%); --glow: rgb(255 236 150 / 0.85); }
 [data-theme="ninja"] .portrait-button { aspect-ratio: 1; }
 [data-theme="ninja"] .portrait-frame { border-radius: 50%; border: 9px solid #17406f; box-shadow: 0 0 0 8px #fff4d8, 0 0 0 13px #c4320a; }
 [data-theme="ninja"] .portrait-frame img { object-position: 50% 12%; }
 [data-theme="ninja"] .portrait-caption { margin-top: 1.9rem; }
 
-[data-theme="saiyan"] { --ink-off: circle(0 at 50% 60%); --ink-on: circle(110% at 50% 60%); --ink-paper: #ffe26b; }
+[data-theme="saiyan"] { --form-off: circle(0 at 50% 60%); --form-on: circle(110% at 50% 60%); --glow: rgb(255 226 60 / 0.95); }
 [data-theme="saiyan"] .portrait-frame { clip-path: polygon(5% 3%, 100% 0, 95% 97%, 0 100%); }
 [data-theme="saiyan"] .portrait-button::before { content: ""; position: absolute; inset: -9px; background: var(--ink); clip-path: polygon(5% 3%, 100% 0, 95% 97%, 0 100%); }
 [data-theme="saiyan"] .portrait-back { z-index: -1; }
+
+/* How each form arrives. They start under the flash, smoke or streaks drawn on top. */
+[data-theme="titan"] .portrait[data-changed] .portrait-form img { animation: form-rise 1000ms var(--ease-out) 120ms backwards; }
+@keyframes form-rise { from { transform: translateY(46%) scale(0.72); filter: brightness(2.4); } }
+[data-theme="note"] .portrait[data-changed] .portrait-form img { animation: form-dread 1100ms ease-out 140ms backwards; }
+@keyframes form-dread { from { filter: grayscale(1) contrast(2.2) brightness(0.35); } }
+[data-theme="gate"] .portrait[data-changed] .portrait-form { animation: form-slip 700ms steps(1) 60ms; }
+@keyframes form-slip {
+  0% { clip-path: inset(0 0 82% 0); transform: translateX(-9%); }
+  16% { clip-path: inset(54% 0 22% 0); transform: translateX(11%); }
+  32% { clip-path: inset(18% 0 48% 0); transform: translateX(-6%); }
+  48% { clip-path: inset(0 0 30% 0); transform: translateX(5%); }
+  64% { clip-path: inset(36% 0 0 0); transform: translateX(-3%); }
+  80%, 100% { clip-path: inset(0); transform: none; }
+}
+[data-theme="sword"] .portrait[data-changed] .portrait-form img { animation: form-link 900ms var(--ease-out) 160ms backwards; }
+@keyframes form-link { from { transform: scale(1.5); filter: brightness(2.2) saturate(0.4); } }
+[data-theme="ninja"] .portrait[data-changed] .portrait-form img { animation: form-wake 900ms var(--ease-out) 240ms backwards; }
+@keyframes form-wake { from { transform: scale(1.25) rotate(-9deg); filter: saturate(2) brightness(1.6); } }
+/* The classic flicker between the two before it holds. */
+[data-theme="saiyan"] .portrait[data-changed] .portrait-form { clip-path: inset(0); transition: none; animation: form-flicker 1050ms steps(1); }
+@keyframes form-flicker { 0%, 24%, 46%, 64% { opacity: 0; } 14%, 36%, 56%, 72%, 100% { opacity: 1; } }
+[data-theme="saiyan"] .portrait[data-changed] .portrait-form img { animation: form-power 1050ms var(--ease-out) backwards; }
+@keyframes form-power { from { filter: brightness(1.9) saturate(1.6); transform: scale(1.06); } }
 
 /* Effects. All of them run once per click. */
 .fx-flash { position: absolute; inset: 0; background: #fffbe0; opacity: 0; animation: fx-flash 620ms ease-out; }

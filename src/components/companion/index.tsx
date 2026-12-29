@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { onCheer } from "@/lib/bus";
 import { useReducedMotion } from "@/lib/motion";
 import { usePref } from "@/lib/prefs";
 import { useTheme } from "@/lib/theme-store";
@@ -73,7 +74,11 @@ function Stage({ theme, art, still }: { theme: ThemeId; art: BuddyArt; still: bo
       },
       { theme, buddy: THEMES[theme].buddy, still },
     );
-    return () => engine.destroy();
+    const stop = onCheer(() => engine.cheer());
+    return () => {
+      stop();
+      engine.destroy();
+    };
   }, [theme, still]);
 
   return (

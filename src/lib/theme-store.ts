@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { DEFAULT_THEME, THEMES, isThemeId, type ThemeId } from "@/themes/registry";
+import { DEFAULT_THEME, isThemeId, type ThemeId } from "@/themes/registry";
 
 export interface ThemeRequest {
   from: ThemeId;
@@ -22,11 +22,16 @@ export function getTheme(): ThemeId {
 /** Applies a theme at once. The transition layer calls this while the screen is covered. */
 export function commitTheme(id: ThemeId) {
   document.documentElement.dataset.theme = id;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEMES[id].bar);
   try {
     localStorage.setItem("kh-theme", id);
   } catch {
     // Storage can be blocked. The theme still applies for this visit.
+  }
+  // A ?theme= link wins over the saved choice, so keep it in step or a reload would undo the change.
+  const url = new URL(location.href);
+  if (url.searchParams.has("theme")) {
+    url.searchParams.set("theme", id);
+    history.replaceState(history.state, "", url);
   }
   listeners.forEach((listener) => listener());
 }

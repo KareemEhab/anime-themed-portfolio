@@ -144,7 +144,8 @@ export function Footer() {
     <footer className="footer">
       <p>Built by Kareem Hamouda. You are in the <ActiveSeries /> world.</p>
       <p>
-        This is a personal fan project. Every drawing and sound was made for this site. Attack on Titan, Death Note,
+        This is a personal fan project. Every drawing and sound was made for this site, and the six
+        versions of my photo were made with AI. Attack on Titan, Death Note,
         Steins;Gate, Sword Art Online, Naruto and Dragon Ball belong to their creators and publishers.
       </p>
     </footer>

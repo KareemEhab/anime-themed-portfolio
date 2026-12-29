@@ -24,3 +24,17 @@ export function burstFrom(element: Element, power = 1) {
   const box = element.getBoundingClientRect();
   burst({ x: box.left + box.width / 2, y: box.top + box.height / 2, power });
 }
+
+const cheerers = new Set<() => void>();
+
+/** Tells the companion that Kareem's photo has just transformed. */
+export function cheer() {
+  cheerers.forEach((handler) => handler());
+}
+
+export function onCheer(handler: () => void) {
+  cheerers.add(handler);
+  return () => {
+    cheerers.delete(handler);
+  };
+}

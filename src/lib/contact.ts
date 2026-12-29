@@ -8,6 +8,11 @@ export type ContactErrors = Partial<Record<keyof ContactInput, string>>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** For fields that end up in an email header, where a line break could start a new header. */
+function line(value: unknown): string {
+  return text(value).replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+}
+
 function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -15,9 +20,9 @@ function text(value: unknown): string {
 export function readContact(body: unknown): ContactInput {
   const source = (typeof body === "object" && body !== null ? body : {}) as Record<string, unknown>;
   return {
-    name: text(source.name),
-    email: text(source.email),
-    subject: text(source.subject),
+    name: line(source.name),
+    email: line(source.email),
+    subject: line(source.subject),
     message: text(source.message),
   };
 }

@@ -26,11 +26,37 @@ for (const [id, name] of Object.entries(worlds)) {
     await page.locator("#play").scrollIntoViewIfNeeded();
     await expect(page.locator(".playground button").first()).toBeVisible();
     await page.getByRole("button", { name: /Photo of Kareem/ }).click();
-    await expect(page.locator(".portrait-ink")).toHaveAttribute("data-on", "true");
+    await expect(page.locator(".portrait")).toHaveAttribute("data-changed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect(problems).toEqual([]);
   });
 }
+
+test("a world picked after opening a link survives a reload", async ({ page }) => {
+  await page.goto("/?theme=note");
+  await pick(page, "Naruto");
+  await expect.poll(() => theme(page)).toBe("ninja");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#ff9a33");
+  await page.reload();
+  expect(await theme(page)).toBe("ninja");
+});
+
+test("the photo turns back, starts fresh in a new world, and the picker counts the forms", async ({ page }) => {
+  await page.goto("/");
+  const photo = page.getByRole("button", { name: /Photo of Kareem/ });
+  await photo.click();
+  await expect(page.locator(".portrait")).toHaveAttribute("data-changed", "true");
+  await photo.click();
+  await expect(page.locator(".portrait")).not.toHaveAttribute("data-changed", "true");
+  await photo.click();
+  await pick(page, "Dragon Ball");
+  await expect.poll(() => theme(page)).toBe("saiyan");
+  await expect(photo).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".fx-transition")).toBeHidden();
+  await page.getByRole("button", { name: "Change world" }).click();
+  await expect(page.getByText("Forms found: 1 of 6.")).toBeVisible();
+  await expect(page.locator(".world-form")).toHaveCount(1);
+});
 
 test("changes through every world and remembers the last one", async ({ page }) => {
   await page.goto("/");

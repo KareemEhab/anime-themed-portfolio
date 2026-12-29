@@ -1,6 +1,9 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState, type MouseEvent } from "react";
 import { THEMES, THEME_IDS, type ThemeId } from "@/themes/registry";
+import { forms } from "@/content/forms";
+import { useFoundForms } from "@/lib/found-forms";
 import { requestTheme, useTheme } from "@/lib/theme-store";
 import { setPref, usePref } from "@/lib/prefs";
 import { play } from "@/lib/sound";
@@ -33,6 +36,7 @@ export function Dock() {
   const theme = useTheme();
   const sound = usePref("kh-sound");
   const buddy = usePref("kh-buddy");
+  const found = useFoundForms();
   const [open, setOpen] = useState(false);
   const opener = useRef<HTMLButtonElement>(null);
 
@@ -74,6 +78,11 @@ export function Dock() {
 
       <Dialog open={open} onClose={() => setOpen(false)} label="Choose a world" className="dialog-worlds">
         <h2>Choose a world</h2>
+        <p className="worlds-found">
+          {found.length === THEME_IDS.length
+            ? "You found all six of my forms. Thanks for playing!"
+            : `Forms found: ${found.length} of ${THEME_IDS.length}. Click my photo in each world to collect them.`}
+        </p>
         <ul className="worlds">
           {THEME_IDS.map((id) => {
             const item = THEMES[id];
@@ -86,7 +95,9 @@ export function Dock() {
                   aria-current={id === theme || undefined}
                   onClick={(event) => pick(id, event)}
                 >
-                  <span className="world-art" aria-hidden="true"><WorldMark id={id} /></span>
+                  <span className="world-art" aria-hidden="true">
+                    {found.includes(id) ? <Image src={forms[id]} alt="" sizes="280px" className="world-form" /> : <WorldMark id={id} />}
+                  </span>
                   <span className="world-name">{item.series}</span>
                   {id === theme && <span className="world-now">You are here</span>}
                 </button>

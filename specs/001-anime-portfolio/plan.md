@@ -29,7 +29,7 @@ One statically rendered Next.js page. The active theme is a `data-theme` attribu
 ```text
 src/
 ├── app/            layout, page, metadata files, contact route
-├── assets/         photo, ink print, project images
+├── assets/         photo, one version of it per world, project images
 ├── components/
 │   ├── sections/   server-rendered content
 │   ├── scenes/     one hero scene per theme

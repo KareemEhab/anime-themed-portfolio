@@ -12,6 +12,11 @@ describe("contact checks", () => {
   it("names every field that needs fixing", () => {
     expect(Object.keys(checkContact(readContact({}))).sort()).toEqual(["email", "message", "name", "subject"]);
   });
+  it("keeps line breaks out of everything but the message", () => {
+    const read = readContact({ ...good, subject: "Hi\r\nBcc: a@b.co", message: "One\nTwo" });
+    expect(read.subject).toBe("Hi Bcc: a@b.co");
+    expect(read.message).toBe("One\nTwo");
+  });
   it("trims text and ignores other types", () => {
     expect(readContact({ name: "  Mai ", email: 4 })).toEqual({ name: "Mai", email: "", subject: "", message: "" });
     expect(readContact(null).name).toBe("");

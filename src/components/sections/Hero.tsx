@@ -12,11 +12,11 @@ export function Hero() {
         </h1>
         <p className="hero-role">{profile.role}, {profile.stack}</p>
         <HeroLine />
+        <p className="hero-place">{profile.location}</p>
         <div className="actions">
           <a className="btn" href="#projects">See my projects</a>
           <a className="btn btn-quiet" href="#contact">Send a message</a>
         </div>
-        <p className="hero-place">{profile.location}</p>
       </div>
       <Portrait />
     </section>

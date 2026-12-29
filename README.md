@@ -8,18 +8,22 @@ Here is what changing worlds looks like:
 
 ![The page turning into the Death Note, Steins;Gate and Dragon Ball worlds](./docs/transitions.webp)
 
+Click my photo and it turns into that world's version of me:
+
+![My photo and its six versions: titan, death god, time traveler, swordsman, ninja and super saiyan](./docs/forms.webp)
+
 ## The worlds
 
 | World | How it changes | What the photo does | The toy |
 | --- | --- | --- | --- |
-| Attack on Titan | Lightning, then steam | Lightning strike | Cut the vines that hold a giant together |
-| Death Note | Pages turn and the name gets written | A pen writes across it | Write a bug in the note and it gets fixed in 40 seconds |
-| Steins;Gate | The screen glitches and the meter spins | Slips to another world line | Send a message to the past and see the number change |
-| Sword Art Online | A tunnel of light | Link start rings | Fight a boss with combos |
-| Naruto | A smoke bomb | Smoke and two clones | Repeat the hand signs |
-| Dragon Ball | An energy blast | Golden aura | Hold to charge, let go to fire |
+| Attack on Titan | Lightning, then steam | Lightning strikes and I turn into a titan | Cut the vines that hold a giant together |
+| Death Note | Pages turn and the name gets written | A pen writes my name and I become a death god | Write a bug in the note and it gets fixed in 40 seconds |
+| Steins;Gate | The screen glitches and the meter spins | Slips to a world line where I'm the mad scientist | Send a message to the past and see the number change |
+| Sword Art Online | A tunnel of light | Link start, then I'm a swordsman with two swords | Fight a boss with combos |
+| Naruto | A smoke bomb | Smoke clears and there's a giant fox behind me | Repeat the hand signs |
+| Dragon Ball | An energy blast | Golden aura, golden hair, one ruined suit | Hold to charge, let go to fire |
 
-Each world also has a small game in the Play section. Click the photo in any world and it turns into a manga ink print. Click again to turn it back.
+Each world also has a small game in the Play section. Click the photo again to turn it back. The world picker keeps track of which of the six versions you have found.
 
 The little character at the bottom runs as you scroll. You can hover over it, click it, or pick it up and throw it. Each one has its own way of getting home. The Steins;Gate one rewinds time, and the Naruto one leaves a log behind.
 
@@ -52,7 +56,7 @@ You can reuse the code for your own portfolio. These are the files to change:
 
 1. `src/content/profile.ts` has the bio, jobs, education, skills and links.
 2. `src/content/projects.ts` has the projects. Put their screenshots in `src/assets`.
-3. `src/assets/kareem.webp` and `kareem-ink.webp` are the photo and its ink version. Keep both the same size.
+3. `src/assets/kareem.webp` is the photo, and `src/assets/forms` has one version of it per world. Use the same 4:5 shape and the same pose for all of them, so they line up when they change.
 4. `public/Kareem-Hamouda-CV.pdf` is the CV. If you rename it, update `cv` in `profile.ts`.
 5. `src/themes/registry.ts` has the text for each world, including what the characters say.
 
@@ -79,7 +83,7 @@ Import the repo at [vercel.com/new](https://vercel.com/new). It needs no setting
 
 Next.js 16, React 19, TypeScript, Tailwind CSS 4 and GSAP.
 
-The page is prerendered, so all the text is there before any JavaScript runs. Each world's scene, character, toy and transition is a separate download that only happens when you visit that world. Everything is drawn in SVG or canvas, and the sounds are generated in the browser, so there are no image packs or audio files to load. Animation stops when the tab is hidden. If your system asks for less motion, the site keeps still.
+The page is prerendered, so all the text is there before any JavaScript runs. Each world's scene, character, toy and transition is a separate download that only happens when you visit that world. The worlds are drawn in SVG or canvas, and the sounds are generated in the browser, so there are no image packs or audio files to load. The second version of my photo loads after the page is ready. Animation stops when the tab is hidden. If your system asks for less motion, the site keeps still.
 
 Sound is off until you turn it on.
 
@@ -87,7 +91,7 @@ I planned it with [Spec Kit](https://github.com/github/spec-kit). The spec, plan
 
 ## Credits
 
-This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto and Dragon Ball belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The fonts come from Google Fonts under the SIL Open Font License.
+This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto and Dragon Ball belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The six versions of my photo were made from it with an AI image model (Higgsfield). The fonts come from Google Fonts under the SIL Open Font License.
 
 ## Author
 

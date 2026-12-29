@@ -1,6 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { useTheme } from "@/lib/theme-store";
+import { THEMES } from "@/themes/registry";
 
 const PanelMotion = dynamic(() => import("./PanelMotion"), { ssr: false });
 const FxLayer = dynamic(() => import("@/components/fx"), { ssr: false });
@@ -31,6 +33,12 @@ function useSettled() {
 
 export function Effects() {
   const settled = useSettled();
+  const theme = useTheme();
+
+  // The server sends the default colour, so a saved or linked world has to set its own.
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEMES[theme].bar);
+  }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;
