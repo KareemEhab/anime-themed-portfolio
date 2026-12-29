@@ -25,14 +25,14 @@ export function createPicker(random: () => number = Math.random) {
   };
 }
 
-/** The first character of each world, then the one that joins after all six games. */
-export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
+/** The first character of each world, the one that joins after the games, and what the first one turns into. */
+export const LINES: Record<ThemeId, readonly [Lines, Lines, Lines]> = {
   titan: [
     {
-      hello: ["Gas tanks are full.", "Best view is from the top of the wall.", "Which way is the sea?", "Did you hear footsteps? Big ones?", "I counted every brick up here.", "Lunch break on the roof?"],
+      hello: ["Both ropes are checked.", "Best view is from the top of the wall.", "Which way is the sea?", "Did you hear footsteps? Big ones?", "I counted every brick up here.", "Lunch break on the roof?"],
       grab: ["Hey! My cables!", "Put me down, I can walk!", "Careful, I just polished these boots!", "Wrong handle!"],
-      thrown: ["Hooks out!", "I meant to do that!", "Higher than the wall!", "Mind the rooftops!"],
-      special: ["For the scouts!", "Spin and cut!", "Watch this turn!", "Full speed!"],
+      thrown: ["Ropes out!", "I meant to do that!", "Higher than the wall!", "Mind the rooftops!"],
+      special: ["For the climbers!", "Spin and cut!", "Watch this turn!", "Full speed!"],
       cheer: ["Wait, Kareem is a titan too?!", "Fifteen meters, easily.", "So that's his secret.", "Nobody told the scouts!"],
     },
     {
@@ -42,27 +42,41 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       special: ["RAAAAH!", "Stand back. I grow.", "Look up!", "Now try to climb me!"],
       cheer: ["Finally, somebody my size!", "Kareem's one of us!", "Welcome to the family.", "Nice steam. Good form."],
     },
+    {
+      hello: ["I'm Cairn now. Mind the moss.", "The wall and I are related.", "Birds nest on me. I allow it.", "Slow steps. Big ones."],
+      grab: ["You can lift a wall?!", "Careful, I crumble!", "That tickles the moss!", "My flowers! Mind my flowers!"],
+      thrown: ["Rockslide!", "Heavy thing coming down!", "I leave a dent wherever I land!", "Boulder, coming through!"],
+      special: ["Stone spin!", "Hold on to your roof!", "Watch the pebbles!", "Solid as a wall!"],
+      cheer: ["Look at us, both enormous!", "Kareem, you've grown!", "Two giants, one page.", "The wall feels small now."],
+    },
   ],
   note: [
     {
-      hello: ["Got any apples?", "Humans write such interesting things.", "I was bored, so I came here.", "You dropped a notebook. Or I did.", "The apples back home taste like sand.", "It's quiet tonight. I like it."],
+      hello: ["Got any pears?", "Humans write such interesting things.", "I was bored, so I came here.", "You dropped a notebook. Or I did.", "I live between page six and seven.", "It's quiet tonight. I like it."],
       grab: ["Careful with the wings.", "Bold human.", "You can touch me? Interesting.", "Heh. This is new."],
       thrown: ["I can fly, you know.", "Again, but higher.", "Rude, but fun.", "Gravity is a human problem."],
-      special: ["An apple! Finally.", "Juicy.", "I do tricks for apples.", "Crunchy. Ten out of ten."],
-      cheer: ["Nice wings. Is that apple for me?", "He looks like family.", "Heh. Humans are fun.", "Now that is a good suit."],
+      special: ["A pear! Finally.", "Juicy.", "I do tricks for pears.", "Crunchy. Ten out of ten."],
+      cheer: ["Nice wings. Is that pear for me?", "He looks like family.", "Heh. Humans are fun.", "Now that is a good suit."],
     },
     {
-      hello: ["Inspector Vale. I have questions.", "Whose notebook is this?", "Everyone is a suspect. Even the footer.", "Somebody left apple cores here.", "I haven't slept since the first page.", "Interesting. You scrolled right past it."],
+      hello: ["Inspector Vale. I have questions.", "Whose notebook is this?", "Everyone is a suspect. Even the footer.", "Somebody left pear cores here.", "I haven't slept since the first page.", "Interesting. You scrolled right past it."],
       grab: ["Obstructing an investigation!", "Mind the coat, it's evidence!", "I'll note that down.", "So it was you."],
       thrown: ["This proves nothing!", "I'll be back with a warrant!", "A clue! From above!", "Case still open!"],
       special: ["It all connects!", "Follow the string.", "Here's what happened.", "The culprit is on this page."],
       cheer: ["Kareem? You were the suspect all along?", "That wasn't in the file.", "Add him to the board.", "I knew it. 4 percent sure."],
     },
+    {
+      hello: ["Call me Vesper.", "These wings are made of old pages.", "Is that a lamp? I love lamps.", "I only read by moonlight."],
+      grab: ["Don't crease the wings!", "Paper cuts, careful!", "I bruise like wet paper!", "Fingers off the ink!"],
+      thrown: ["Page turner!", "Catch the wind!", "A draft! I love a draft!", "Turning over a new leaf!"],
+      special: ["Even moths like pears.", "A midnight snack.", "Dinner by candlelight.", "Shh, I'm snacking."],
+      cheer: ["We both got wings!", "A fine evening to change.", "Kareem, follow the lamp!", "Paper suits us both."],
+    },
   ],
   gate: [
     {
       hello: ["Don't touch the microwave.", "The number moved again.", "I need a cold soda.", "Someone is listening. Speak softly.", "I labeled every cable. Twice.", "Is it still Tuesday?"],
-      grab: ["The organization has found me!", "Unhand the lab coat!", "This was not in the plan!", "My notes! Mind my notes!"],
+      grab: ["Hey, I was mid-experiment!", "Unhand the lab coat!", "This was not in the plan!", "My notes! Mind my notes!"],
       thrown: ["Rewinding!", "I've seen this throw before.", "Back we go!", "Time will save me!"],
       special: ["Time leap ready.", "To the past!", "Three, two, one, leap!", "Hold my soda."],
       cheer: ["The experiment worked!", "He crossed the world line!", "Write that down. Write everything down!", "All according to plan!"],
@@ -74,10 +88,17 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       special: ["Pim-pam-pooom!", "Reading the world line!", "The number changed!", "Tubes on. Hold tight!"],
       cheer: ["The needle jumped! Kareem did it!", "A new world line!", "Can I put a tube on him?", "Pim-pam-pooom, Kareem!"],
     },
+    {
+      hello: ["Pendula, time diver.", "It's always now in here.", "My chest says five past four.", "The past is colder than it looks."],
+      grab: ["Mind the glass!", "You'll stop my clock!", "This suit weighs a ton!", "Check my air hose!"],
+      thrown: ["Diving!", "See you yesterday!", "I'll land last Thursday!", "Mind the time gap!"],
+      special: ["Winding back!", "Tick, tock, jump!", "Down to the past we go!", "Set the clock back!"],
+      cheer: ["Two travelers, one world line.", "Your clock looks fast, Kareem.", "We both jumped!", "Did we do this already?"],
+    },
   ],
   sword: [
     {
-      hello: ["Two swords are better than one.", "Safe zone. We can rest here.", "Next floor?", "This coat has great stats.", "The weather settings are perfect today.", "I saved some potions for later."],
+      hello: ["Two swords are better than one.", "Safe zone. We can rest here.", "Next floor?", "This scarf has great stats.", "The weather settings are perfect today.", "I saved some potions for later."],
       grab: ["Is this a grab attack?", "Hey, that's against the code!", "Where's the escape button?", "I'm stuck! Is it a bug?"],
       thrown: ["HP dropping!", "Need a potion!", "Fall damage is real!", "I should have stayed in town!"],
       special: ["Switch!", "Count the hits.", "Faster!", "Both blades, now!"],
@@ -90,11 +111,18 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       special: ["Switch! I'll finish it!", "Six hits. Did you count?", "Too slow!", "Critical!"],
       cheer: ["Dual blades? My guild wants him.", "Kareem hit level one hundred!", "He's a front liner now.", "That skill isn't in the guide!"],
     },
+    {
+      hello: ["Prism armor, fully grown.", "I ring when you tap me.", "Light goes in, colors come out.", "This set has no weak side."],
+      grab: ["Fingerprints! On crystal!", "I just polished this!", "You'll chip an edge!", "Handle with gloves, please!"],
+      thrown: ["Please don't shatter!", "Fragile! Fragile!", "Look, a flying chandelier!", "I hope the grass is soft!"],
+      special: ["Split the light!", "Every color at once!", "Sharp on every side!", "Now you see seven of me!"],
+      cheer: ["Matching armor!", "Kareem, you're glowing!", "Party bonus, both of us!", "Level up, together!"],
+    },
   ],
   ninja: [
     {
       hello: ["Ramen after this?", "I can do this all day!", "Watch me!", "Extra noodles, please!", "Training starts now!", "I climbed that gate twice today."],
-      grab: ["Let go of the jacket!", "Hey! No fair!", "I wasn't ready!", "Is this a test?"],
+      grab: ["Let go of the hood!", "Hey! No fair!", "I wasn't ready!", "Is this a test?"],
       thrown: ["Substitution!", "Ha! That's a log!", "Missed me!", "Trust the log!"],
       special: ["Clones!", "More of me!", "Which one is real?", "You can't catch all of us!"],
       cheer: ["Whoa, a giant fox!", "So many tails!", "It's so fluffy. And scary.", "Teach me that!"],
@@ -105,6 +133,13 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       thrown: ["Good thing I packed a log!", "Substitution, now!", "The panda will hear about this!", "Leaf on the wind!"],
       special: ["Summoning!", "Come out, big one!", "Hand on the ground, and...", "Meet my partner!"],
       cheer: ["That fox is bigger than my panda!", "My panda wants to be his friend.", "Nine tails? Nine?!", "He skipped the whole academy!"],
+    },
+    {
+      hello: ["I'm Gale. The storm's with me.", "One leg is plenty.", "Herons never hurry.", "I can smell rain."],
+      grab: ["Mind the feathers!", "Wings are not handles!", "Not the tail feathers!", "I was standing perfectly still!"],
+      thrown: ["Finally, some wind!", "That's just flying!", "Riding the gust!", "Up is my favorite direction!"],
+      special: ["A whole flock!", "Storm birds, now!", "Count the beaks!", "The flock is here!"],
+      cheer: ["Fur and feathers, what a team!", "Kareem took the paws, I took the wings.", "The storm likes you.", "Two spirits in one village!"],
     },
   ],
   saiyan: [
@@ -122,6 +157,13 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       special: ["Full power!", "Witness this!", "Stand clear of the light!", "You asked for it!"],
       cheer: ["The scouter just broke!", "Gold hair? That's a legend!", "That power! From Kareem?!", "I came to this planet for this."],
     },
+    {
+      hello: ["Call me Comet.", "I pass by every few years.", "There are real stars in this hair.", "Space is quiet. I like snacks better."],
+      grab: ["You caught a comet?!", "Watch the ring!", "My tail is still hot!", "Hands off, I'm in orbit!"],
+      thrown: ["Back into orbit!", "Make a wish!", "See you in seventy years!", "Shooting star, literally!"],
+      special: ["Light the sky!", "Burn bright!", "Hotter than the sun!", "Full glow!"],
+      cheer: ["Two bright lights in one sky!", "You shine, Kareem!", "Save some sky for me!", "We can be seen from space."],
+    },
   ],
   pirate: [
     {
@@ -137,6 +179,13 @@ export const LINES: Record<ThemeId, readonly [Lines, Lines]> = {
       thrown: ["Sharks don't fly!", "Aim for the water!", "I can't swim since the fruit!", "Tell the crew I was brave!"],
       special: ["Tidal fist!", "The sea says hello!", "One punch, whole ocean!", "High tide!"],
       cheer: ["That laugh! The drums!", "Raise his bounty!", "Which fruit did Kareem eat?!", "The captain has competition."],
+    },
+    {
+      hello: ["Captain Coral, at high tide.", "My hair is holding my keys.", "The reef voted me captain.", "A crab lives in this hat."],
+      grab: ["Slippery, aren't I?", "The hair grabs back!", "You woke the crab!", "That tentacle is ticklish!"],
+      thrown: ["Back to the sea!", "Splash first, ask later!", "Tell the reef I'll be late!", "Belly flop incoming!"],
+      special: ["Anchor from the deep!", "The reef says hi!", "Up from the deep!", "Reel it in, lads!"],
+      cheer: ["What a pair of sea monsters!", "Kareem, the tide suits you!", "The crew won't recognize us.", "Dry land is overrated."],
     },
   ],
 };

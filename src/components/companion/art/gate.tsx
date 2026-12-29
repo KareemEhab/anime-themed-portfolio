@@ -1,4 +1,4 @@
-import { Hand, locks, type BuddyArt } from "../rig";
+import { Hand, type BuddyArt } from "../rig";
 
 const ink = "#19130f";
 const skin = "#f7d2b1";
@@ -20,7 +20,7 @@ const art: BuddyArt = {
   skinShade,
   blush: "#ec9478",
   ghosts: 4,
-  eyes: { iris: "#a5642a", glow: "#f5b65c", pupil: "#231712", shape: "sharp", brow: "#2b2a27", browTilt: 0.6 },
+  eyes: { iris: "#3f8f6d", glow: "#a8e6c4", pupil: "#231712", shape: "open", brow: "#a34a1c", browTilt: 0.2 },
   back: (
     <>
       <path d="M38 60C33 68 30.6 78 29.6 88.4 37 91.4 46 92 52 90.4 58 92 66 91.4 72 88 71 78 67.6 68 62.4 60Z" fill={coatShade} />
@@ -29,9 +29,9 @@ const art: BuddyArt = {
   ),
   torso: (
     <>
-      <path d="M40.6 56.5C47 55 55 55 60.4 56.5L62.6 80.4C55 82.8 46.5 82.8 39 80.4Z" fill="#68806b" />
-      <path d="M46.6 57 52 63.6 57 57" fill={skin} strokeWidth="1.3" />
-      <path d="M47.6 70.4H57M48 73.4H57.4" stroke="#4d6353" strokeWidth="1.3" />
+      <path d="M40.6 56.5C47 55 55 55 60.4 56.5L62.6 80.4C55 82.8 46.5 82.8 39 80.4Z" fill="#d9693a" />
+      <path d="M40.6 60 39.4 80C42 81 44 81.2 46 81.4L45 60Z" fill="#a8481f" stroke="none" />
+      <path d="M43 60H59L60 81H42Z" fill="#fbf8f1" strokeWidth="1.3" /><path d="M46 66V71M49 65V71M52 66V71" stroke="#2f8f98" strokeWidth="1.9" strokeLinecap="round" />
     </>
   ),
   flap: (
@@ -70,21 +70,12 @@ const art: BuddyArt = {
       </>
     ),
   },
-  hairBack: (
-    <path
-      d={locks([[31, 46], [23.6, 45], [27, 38], [20.6, 32], [26, 26], [20, 16], [29, 14], [30, 4], [40, 6], [46, -3], [54, 4], [66, -1], [68, 7], [78, 9], [76, 18], [81, 27], [75.6, 32], [77.4, 41], [71, 42]], 0.13, -0.06)}
-      fill="#3a413c"
-    />
-  ),
-  faceMarks: <path d="M46.6 52.4H46.8M50 53.4H50.2M57.4 53.4H57.6M61 52.2H61.2M53.8 53.8H54" stroke="#a2765a" strokeWidth="1.1" strokeLinecap="round" />,
+  hairBack: <><circle cx="42" cy="-4" r="11" fill="#b9501c" /><path d="M29 36C24 14 36 3 52 3 68 3 80 14 75 36L70 44H34Z" fill="#8f3a12" /></>,
+  faceMarks: <g stroke={ink} strokeWidth="1.5"><circle cx="45.5" cy="37.4" r="8" /><circle cx="63" cy="37.4" r="7.4" /><path d="M53.5 36.4H55.6" /></g>,
   hair: (
     <>
-      <path
-        d={locks([[29.6, 33], [24, 21], [31, 14], [35, 5], [44, 6], [53, -1], [58, 5], [69, 4], [69.6, 11], [78, 18], [74, 23], [75.4, 36], [69.6, 25], [66, 33], [62, 21], [58.6, 32.6], [53.4, 20], [44, 32.6], [44.4, 21.4], [36.4, 32], [37, 23.6], [33, 38], [32, 28]], 0.13, -0.09)}
-        fill="#505a52"
-      />
-      <path d="M36 17C39 12 45 9.6 51 10 46 12 42 15 40.6 19.6ZM60 10C65 11 69 14.6 70.6 19 67 15.6 63.6 14.4 61 14.4Z" fill="#8b998b" stroke="none" />
-      <path d="M44 20.6Q47 15.6 52 13.6M62 20.6Q61.6 16.4 59 13.6" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M29 35C24 14 37 3 52 3 68 3 80 13 75 35 72 28 68 21 62 17 55 24 42 25 35 24 32 28 30 32 29 35Z" fill="#d9692a" />
+      <path d="M37 13C42 8 49 7 55 8" stroke="#f5a765" strokeWidth="2.2" strokeLinecap="round" /><path d="M29-10 56 3" stroke="#2f8f98" strokeWidth="3" strokeLinecap="round" />
     </>
   ),
   fxFront: (

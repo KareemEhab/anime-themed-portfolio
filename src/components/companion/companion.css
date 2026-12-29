@@ -657,6 +657,29 @@
 [data-theme="pirate"] .buddy-bubble-in { border-radius: 4px 16px 6px 14px; }
 [data-theme="saiyan"] .buddy-bubble-in { border-width: 3px; border-radius: 22px; }
 
+/* ---------- Transformed forms: bigger, and each with its own way of moving ---------- */
+.buddy-root[data-cast="form"] .buddy-pop { scale: 1.22; animation-name: buddy-become; animation-duration: 0.7s; }
+@keyframes buddy-become { 0% { transform: scale(0.8, 0.7); opacity: 0; } 30% { transform: scale(0.7, 1.35); opacity: 1; } 60% { transform: scale(1.12, 0.9); } 100% { transform: none; opacity: 1; } }
+.buddy-root[data-cast="form"] ~ .buddy-bubble { translate: 0 -24px; }
+[data-theme="titan"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) { --buddy-step: 0.8s; }
+[data-theme="titan"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-stomp 0.4s ease-in infinite alternate; }
+@keyframes buddy-stomp { from { transform: translateY(1px) rotate(-5deg); } to { transform: translateY(-4px) rotate(6deg); } }
+[data-theme="note"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-wing { animation: buddy-wing-beat 0.3s ease-in-out infinite; }
+[data-theme="note"] .buddy-root[data-cast="form"]:is([data-pose="idle"], [data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-hover 1.1s ease-in-out infinite alternate; }
+@keyframes buddy-hover { from { transform: translateY(-3px); } to { transform: translateY(-11px); } }
+[data-theme="gate"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-pendulum 0.6s ease-in-out infinite alternate; }
+@keyframes buddy-pendulum { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+[data-theme="sword"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-surf 0.4s ease-in-out infinite alternate; }
+[data-theme="ninja"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"], [data-pose="travel"]) .buddy-arm-n { animation: buddy-soar 0.3s ease-in-out infinite alternate; }
+[data-theme="ninja"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"], [data-pose="travel"]) .buddy-arm-f { animation: buddy-soar-f 0.3s ease-in-out infinite alternate; }
+@keyframes buddy-soar { from { transform: rotate(60deg); } to { transform: rotate(125deg); } }
+@keyframes buddy-soar-f { from { transform: rotate(-60deg); } to { transform: rotate(-125deg); } }
+[data-theme="ninja"] .buddy-root[data-cast="form"][data-pose="idle"] .buddy-leg-f { transform: rotate(-50deg); }
+[data-theme="ninja"] .buddy-root[data-cast="form"][data-pose="idle"] .buddy-shin-f { transform: rotate(110deg); }
+[data-theme="saiyan"] .buddy-root[data-cast="form"]:is([data-pose="idle"], [data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-hover 0.9s ease-in-out infinite alternate; }
+[data-theme="saiyan"] .buddy-root[data-cast="form"] .buddy-back { animation: buddy-sway 1.6s ease-in-out infinite; }
+[data-theme="pirate"] .buddy-root[data-cast="form"]:is([data-pose="walk"], [data-pose="run"]) .buddy-body { animation: buddy-pendulum 0.45s ease-in-out infinite alternate; }
+
 /* ---------- Reduced motion ---------- */
 .buddy-root[data-still] *, .buddy-root[data-still] { animation: none !important; transition: none !important; }
 .buddy-bubble[data-still] * { animation: none !important; }

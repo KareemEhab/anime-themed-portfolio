@@ -21,8 +21,8 @@ export interface Theme {
   /** One line under each section heading. */
   lines: Record<SectionKey, string>;
   hero: string;
-  /** The character at the bottom, then the one that joins after all six games. */
-  cast: readonly [string, string];
+  /** The character at the bottom, the one that joins after the games, and what the first turns into with the photo. */
+  cast: readonly [string, string, string];
   toy: { title: string; how: string };
   photoHint: string;
   /** Shown under the photo once it has changed. */
@@ -46,7 +46,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Every giant has a weak spot. Timing matters.",
       contact: "Send a messenger. I usually answer within a day.",
     },
-    cast: ["Scout", "Ember"],
+    cast: ["Rook", "Ember", "Cairn"],
     toy: { title: "Bring down the giant", how: "Three vines hold it together. Press Strike when the marker is inside the red band to cut one." },
     photoHint: "Click to transform",
     photoDone: "15 meters tall. Click to turn back",
@@ -67,7 +67,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "The bug whose name is written in this note shall be fixed.",
       contact: "Write your name and a message. Nothing bad happens, I promise.",
     },
-    cast: ["Shinigami", "Inspector Vale"],
+    cast: ["Blot", "Inspector Vale", "Vesper"],
     toy: { title: "Write a bug in the note", how: "Write the name of a bug that annoys you. It gets fixed in 40 seconds." },
     photoHint: "Click to write my name",
     photoDone: "Now I have the wings",
@@ -88,7 +88,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Send a message to the past and watch the number change.",
       contact: "Messages to the present are also welcome.",
     },
-    cast: ["Lab member", "Nixie"],
+    cast: ["Mika", "Nixie", "Pendula"],
     toy: { title: "Send a message back", how: "Type a short message to your past self. Every message leads to a different world line." },
     photoHint: "Click to shift the world line",
     photoDone: "World line 1.048596. Click to go back",
@@ -109,7 +109,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Chain your hits before the boss recovers.",
       contact: "Send a party invite.",
     },
-    cast: ["Swordsman", "Lysa"],
+    cast: ["Wren", "Lysa", "Prism"],
     toy: { title: "Boss fight", how: "Press Attack quickly to build a combo. The boss heals when you stop." },
     photoHint: "Click to start the link",
     photoDone: "Player KAREEM is online",
@@ -130,7 +130,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Repeat the hand signs in order to release the technique.",
       contact: "Send a hawk, or use the form.",
     },
-    cast: ["Young ninja", "Aoi"],
+    cast: ["Kite", "Aoi", "Gale"],
     toy: { title: "Hand signs", how: "Watch the signs, then repeat them. Each round adds one more." },
     photoHint: "Click to wake the fox",
     photoDone: "The fox is awake. Click to calm it down",
@@ -151,7 +151,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "Hold to charge. Let go to fire.",
       contact: "Make a wish. No orbs needed.",
     },
-    cast: ["Fighter", "Koru"],
+    cast: ["Tumble", "Koru", "Comet"],
     toy: { title: "Charge the beam", how: "Hold the button, or hold Space, to raise your power level. Let go to fire." },
     photoHint: "Click to power up",
     photoDone: "Power level 9,001. I liked that suit",
@@ -172,7 +172,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       play: "X marks the spot, but someone rubbed out the X.",
       contact: "Put a message in a bottle. I'm looking for a crew.",
     },
-    cast: ["Captain", "Brine"],
+    cast: ["Captain", "Brine", "Coral"],
     toy: { title: "Dig up the chest", how: "Pick a square to dig. The number tells you how many steps away the chest is." },
     photoHint: "Click to claim the reward",
     photoDone: "Reward: 500,000,000. Click to hide again",

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import photo from "@/assets/kareem.webp";
 import { forms } from "@/content/forms";
 import { burstFrom, cheer, showFinale } from "@/lib/bus";
+import { setFormWorld, useFormWorld } from "@/lib/form";
 import { markFormFound } from "@/lib/progress";
 import { play } from "@/lib/sound";
 import { useReducedMotion } from "@/lib/motion";
@@ -39,7 +40,7 @@ export function Portrait() {
   const reduced = useReducedMotion();
   const [ready, wake] = useAfterLoad();
   // Both are kept per world, so a new world starts from the photo.
-  const [changedIn, setChangedIn] = useState<ThemeId | null>(null);
+  const changedIn = useFormWorld();
   const [loadedIn, setLoadedIn] = useState<ThemeId | null>(null);
   const changed = changedIn === theme;
   const words = THEMES[theme];
@@ -80,7 +81,7 @@ export function Portrait() {
         aria-label="Photo of Kareem. Press to transform it to match this world."
         onClick={(event) => {
           wake();
-          setChangedIn(changed ? null : theme);
+          setFormWorld(changed ? null : theme);
           if (!changed) {
             if (markFormFound(theme)) finale.current = setTimeout(showFinale, FINALE_WAIT);
             cheer();

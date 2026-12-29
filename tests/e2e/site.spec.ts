@@ -211,7 +211,7 @@ test("both secrets are hinted at, under the photo and under the game", async ({ 
 test("playing the sixth game brings in the second characters, and the visitor can switch", async ({ page }) => {
   await page.addInitScript(() => localStorage.getItem("kh-games") ?? localStorage.setItem("kh-games", "titan,gate,sword,ninja,saiyan"));
   await page.goto("/?theme=note");
-  await expect(page.getByRole("button", { name: /^Shinigami, the companion/ })).toBeAttached();
+  await expect(page.getByRole("button", { name: /^Blot, the companion/ })).toBeAttached();
   await page.locator("#play").scrollIntoViewIfNeeded();
   const bug = page.getByPlaceholder("Login loops forever");
   await bug.fill("Flaky test");
@@ -219,12 +219,23 @@ test("playing the sixth game brings in the second characters, and the visitor ca
   await expect(page.getByRole("button", { name: /^Inspector Vale, the companion/ })).toBeAttached({ timeout: 15000 });
   await page.reload();
   await expect(page.getByRole("button", { name: /^Inspector Vale, the companion/ })).toBeAttached();
-  await page.locator(".dock").getByRole("button", { name: "Switch to Shinigami" }).click();
-  await expect(page.getByRole("button", { name: /^Shinigami, the companion/ })).toBeAttached();
+  await page.locator(".dock").getByRole("button", { name: "Switch to Blot" }).click();
+  await expect(page.getByRole("button", { name: /^Blot, the companion/ })).toBeAttached();
   await expect(page.locator(".dock").getByRole("button", { name: "Switch to Inspector Vale" })).toBeVisible();
 });
 
 for (const id of ["titan", "note", "gate", "sword", "ninja", "saiyan", "pirate"]) {
+  test(`${id}: the main character transforms with the photo and back`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("kh-forms", "titan,note,gate,sword,ninja,saiyan"));
+    await page.goto(`/?theme=${id}`);
+    await expect(page.locator('.buddy-root[data-cast="first"]')).toHaveAttribute("data-ready", "");
+    const photo = page.getByRole("button", { name: /Photo of Kareem/ });
+    await photo.click();
+    await expect(page.locator('.buddy-root[data-cast="form"]')).toHaveAttribute("data-ready", "");
+    await photo.click();
+    await expect(page.locator('.buddy-root[data-cast="first"]')).toHaveAttribute("data-ready", "");
+  });
+
   test(`${id}: the second character loads, uses its ability and doesn't repeat a line`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
