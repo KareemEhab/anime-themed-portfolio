@@ -1,0 +1,79 @@
+/* The same markup becomes a stone slab, notebook, CRT, HUD window, scroll or manga panel. */
+.panel { position: relative; background: var(--panel); color: var(--panel-ink); padding: clamp(1.5rem, 4.5vw, 3.6rem); }
+.dialog-body { background: var(--panel); position: relative; }
+
+/* Titan: a dressed stone slab with a cloak-green strap */
+[data-theme="titan"] .panel, [data-theme="titan"] .dialog-body {
+  clip-path: polygon(0 14px, 10px 0, 38% 0, 38.6% 7px, 41% 7px, 41.6% 0, calc(100% - 22px) 0, 100% 20px, 100% 62%, calc(100% - 7px) 62.8%, calc(100% - 7px) 66%, 100% 67%, 100% calc(100% - 12px), calc(100% - 14px) 100%, 24% 100%, 23.4% calc(100% - 6px), 20% calc(100% - 6px), 19.4% 100%, 16px 100%, 0 calc(100% - 20px));
+  background: linear-gradient(90deg, var(--second) 0 10px, #6c4a2e 10px 13px, transparent 13px), linear-gradient(transparent calc(100% - 34px), rgb(71 81 63 / 0.18) calc(100% - 34px)), var(--panel);
+}
+[data-theme="titan"] .project-shot { border: 5px solid #6c4a2e; }
+
+/* Note: ruled paper with a red margin and the edges of more pages under it */
+[data-theme="note"] .panel, [data-theme="note"] .dialog-body {
+  background: linear-gradient(90deg, transparent 0 clamp(14px, 3vw, 34px), rgb(192 31 56 / 0.55) clamp(14px, 3vw, 34px) calc(clamp(14px, 3vw, 34px) + 2px), transparent 0), repeating-linear-gradient(transparent 0 31px, #cdd3e2 31px 32px), var(--panel);
+  padding-left: clamp(2rem, 6vw, 5rem);
+}
+[data-theme="note"] .panel { box-shadow: 0 0 0 1px #000, 6px 6px 0 -1px #dcd8cd, 7px 7px 0 0 #000, 13px 13px 0 -1px #c9c5ba, 14px 14px 0 0 #000; }
+[data-theme="note"] .line { font-family: var(--f-note-hand); font-size: 2rem; line-height: 1; color: #1d1a55; }
+[data-theme="note"] .project-shot { padding: 8px 8px 26px; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 0.35); }
+[data-theme="note"] .project:nth-child(odd) .project-shot { transform: rotate(-1.2deg); }
+[data-theme="note"] .project:nth-child(even) .project-shot { transform: rotate(1deg); }
+[data-theme="note"] .dock, [data-theme="note"] .skills li { --chip-radius: 0; }
+
+/* Gate: a warm CRT in a bakelite case */
+[data-theme="gate"] { --btn-radius: 9px; --chip-radius: 9px; --dock-radius: 14px; }
+[data-theme="gate"] .panel, [data-theme="gate"] .dialog-body {
+  border: 12px solid #3f2a1b; border-radius: 26px;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.17) 0 1px, transparent 1px 4px), radial-gradient(120% 90% at 50% 40%, #35241a, #21160f);
+  box-shadow: inset 0 0 0 2px #120b06, 0 0 0 2px #6b4a31;
+}
+[data-theme="gate"] :is(.panel, .dialog) h2 { color: var(--panel-accent); text-shadow: 0 0 14px rgb(255 146 56 / 0.55); }
+[data-theme="gate"] .panel h3 { color: var(--second); }
+[data-theme="gate"] .project-shot { border-radius: 12px; border: 3px solid #6b4a31; }
+
+/* Sword: a floating menu window with a cut corner */
+[data-theme="sword"] { --chip-radius: 2px; --dock-radius: 4px; }
+[data-theme="sword"] .panel, [data-theme="sword"] .dialog-body {
+  clip-path: polygon(0 0, calc(100% - 46px) 0, 100% 46px, 100% 100%, 46px 100%, 0 calc(100% - 46px));
+  background: linear-gradient(var(--second), var(--second)) 0 0 / 34% 7px no-repeat, linear-gradient(var(--panel-accent), var(--panel-accent)) 34% 0 / 100% 3px no-repeat, linear-gradient(var(--line), var(--line)) 0 0 / 2px 100% no-repeat, linear-gradient(135deg, #fff, #edf4f9);
+}
+[data-theme="sword"] .section-head { border-bottom: 2px solid var(--line); padding-bottom: 1rem; }
+[data-theme="sword"] .skills li { border-left: 6px solid var(--second); }
+
+/* Ninja: a hanging scroll between two wooden rods */
+[data-theme="ninja"] { --chip-radius: 99px; --btn-radius: 8px; --dock-radius: 12px; }
+[data-theme="ninja"] .panel { margin: 26px 14px; padding-block: clamp(2.4rem, 5vw, 4rem); background: linear-gradient(90deg, #e2bd7c 0 10px, transparent 10px calc(100% - 10px), #e2bd7c calc(100% - 10px)), var(--panel); }
+[data-theme="ninja"] .panel::before, [data-theme="ninja"] .panel::after { content: ""; position: absolute; left: -14px; right: -14px; height: 26px; border-radius: 7px; background: linear-gradient(90deg, #17406f 0 16px, transparent 16px calc(100% - 16px), #17406f calc(100% - 16px)), linear-gradient(#a8642c, #7a431a 55%, #54290d); }
+[data-theme="ninja"] .panel::before { top: -20px; }
+[data-theme="ninja"] .panel::after { bottom: -20px; }
+[data-theme="ninja"] .dialog-body { border-block: 18px solid #7a431a; }
+[data-theme="ninja"] .project-shot { border: 3px solid #7a431a; border-radius: 6px; }
+
+/* Saiyan: a comic panel with halftone and a hard shadow */
+[data-theme="saiyan"] { --chip-radius: 99px; --btn-radius: 99px; --dock-radius: 99px; }
+[data-theme="saiyan"] .panel, [data-theme="saiyan"] .dialog-body {
+  border: 5px solid var(--ink); border-radius: 14px 40px 14px 40px;
+  background: radial-gradient(circle, #ffd62e 27%, transparent 29%) 100% 0 / 15px 15px, linear-gradient(#fff, #fff);
+  background: linear-gradient(215deg, transparent 0 16%, #fff 16.300%), radial-gradient(circle, #ffb81f 27%, #ffe064 29%) 100% 0 / 15px 15px;
+}
+[data-theme="saiyan"] .panel { box-shadow: 10px 10px 0 var(--ink); }
+[data-theme="saiyan"] :is(.section-head, .dialog) h2 { color: #ff7a14; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
+[data-theme="saiyan"] .project-shot { border: 4px solid var(--ink); border-radius: 10px 26px 10px 26px; }
+[data-theme="saiyan"] .btn { border-width: 3px; }
+
+/* Each world opens its dialogs its own way */
+.dialog[open] { animation: dlg-rise 380ms var(--ease-out); }
+.dialog[open]::backdrop { animation: dlg-fade 200ms ease-out; }
+[data-theme="note"] .dialog[open] { animation-name: dlg-page; transform-origin: 0 50%; }
+[data-theme="gate"] .dialog[open] { animation-name: dlg-crt; }
+[data-theme="sword"] .dialog[open] { animation-name: dlg-hud; }
+[data-theme="ninja"] .dialog[open] { animation-name: dlg-scroll; animation-duration: 480ms; }
+[data-theme="saiyan"] .dialog[open] { animation-name: dlg-slam; }
+@keyframes dlg-fade { from { opacity: 0; } }
+@keyframes dlg-rise { from { opacity: 0; transform: translateY(60px); } }
+@keyframes dlg-page { from { opacity: 0; transform: perspective(1400px) rotateY(-50deg); } }
+@keyframes dlg-crt { 0% { opacity: 0; transform: scale(0.4, 0.01); } 45% { opacity: 1; transform: scale(1, 0.012); } }
+@keyframes dlg-hud { from { opacity: 0; transform: translateX(-46px) scaleX(0.94); } }
+@keyframes dlg-scroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes dlg-slam { 0% { opacity: 0; transform: scale(1.25) rotate(-3deg); } 60% { opacity: 1; transform: scale(0.98) rotate(0.5deg); } }

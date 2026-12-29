@@ -10,7 +10,7 @@ export const profile = {
   about: [
     "I have over 4 years as a developer. At Link Development I build enterprise client sites in React, Next.js and TypeScript, from the Figma file to production, with a dedicated QC team checking every delivery.",
     "On my own I'm building Big Foot, an online store in Arabic and English with a storefront, an admin panel, an API and a mobile app.",
-    "I've loved anime for as long as I can remember, and I'm the one friends ask when they need something new to watch. Attack on Titan is my favorite. This site is my thank you to six of the shows I grew up with or stayed up too late for.",
+    "I've loved anime for as long as I can remember, and I'm the one friends ask when they need something new to watch. Attack on Titan is my favorite. This site is built around six shows I love.",
   ],
   links: [
     { label: "GitHub", href: "https://github.com/KareemEhab" },
