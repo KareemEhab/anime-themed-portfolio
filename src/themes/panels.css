@@ -93,7 +93,7 @@
 @keyframes dlg-slam { 0% { opacity: 0; transform: scale(1.25) rotate(-3deg); } 60% { opacity: 1; transform: scale(0.98) rotate(0.5deg); } }
 [data-theme="gate"] :is(h1, .panel h2, .panel h3, .dialog h2) { -webkit-text-stroke: 0.6px currentColor; }
 
-/* Fourfold: a letter with a border sewn from four cloths */
+/* Avatar: a letter with a border sewn from four cloths */
 [data-theme="element"] { --btn-radius: 14px; --chip-radius: 10px; --dock-radius: 20px; }
 [data-theme="element"] .panel, [data-theme="element"] .dialog-body {
   border-radius: 26px;

@@ -10,7 +10,7 @@ const tree = (x: number, y: number, s: number) => (
   <g key={x} transform={`translate(${x} ${y}) scale(${s})`}><path d="M-5 0V-40H5V0Z" fill="#7a5233" /><path d="M0-120C40-104 44-50 0-36-44-50-40-104 0-120Z" fill="#6f9a4c" /><path d="M0-120C-40-104-44-50 0-36-18-60-18-96 0-120Z" fill="#54793a" stroke="none" /></g>
 );
 
-/** Fourfold: a wind isle, a water stair, stone arches and a warm volcano around one valley. */
+/** Avatar: a wind isle, a water stair, stone arches and a warm volcano around one valley. */
 export default function ElementScene() {
   return (
     <>

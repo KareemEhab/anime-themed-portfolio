@@ -319,7 +319,7 @@
 @keyframes toy-chest { from { transform: translateY(70%) scale(0.4); } }
 @media (max-width: 640px) { .toy-pirate-map { height: 300px; } .toy-pirate-grid { grid-template-columns: repeat(5, 44px); grid-auto-rows: 44px; } }
 
-/* Fourfold: balance the elements */
+/* Avatar: balance the elements */
 .toy-element-stage { min-height: 220px; display: grid; place-items: center; align-content: center; gap: 0.6rem; border: 3px solid #14302b; border-radius: 18px; color: #14302b; transition: background 250ms ease; }
 .toy-element-asked { display: grid; justify-items: center; font-size: 1.6rem; animation: toy-element-in 320ms cubic-bezier(0.2, 1.5, 0.4, 1); }
 .toy-element-asked svg { width: 96px; height: 96px; }

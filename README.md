@@ -2,13 +2,13 @@
 
 Live at [anime-themed-portfolio-rho.vercel.app](https://anime-themed-portfolio-rho.vercel.app).
 
-My portfolio, set in six anime worlds and one I made up. Pick one and the whole site changes with it: colors, font, background, cursor, sounds, windows, and a small character that follows you down the page.
+My portfolio, set in seven anime worlds. Pick one and the whole site changes with it: colors, font, background, cursor, sounds, windows, and a small character that follows you down the page.
 
 ![The worlds side by side](./docs/worlds.webp)
 
 Here is what changing worlds looks like:
 
-![The page turning into the Death Note, Steins;Gate and Fourfold worlds](./docs/transitions.webp)
+![The page turning into the Death Note, Steins;Gate and Avatar worlds](./docs/transitions.webp)
 
 Click my photo and it turns into that world's version of me:
 
@@ -24,9 +24,9 @@ Click my photo and it turns into that world's version of me:
 | Sword Art Online | A tunnel of light | Link start, then I'm a swordsman with two swords | Fight a boss with combos |
 | Naruto | A smoke bomb | Smoke clears and there's a giant fox behind me | Repeat the hand signs |
 | Dragon Ball | An energy blast | Golden aura, golden hair, one ruined suit | Hold to charge, let go to fire |
-| Fourfold | Four colors close in and turn | Wind, water, stone and fire gather around me | Pick the element that balances the one you see |
+| Avatar: The Last Airbender | Four colors close in and turn | Wind, water, stone and fire gather around me | Pick the element that balances the one you see |
 
-Fourfold is an original world about the four elements, with its own valley and people.
+The Avatar world is a valley where the four elements meet. Its scenery and characters are original drawings.
 
 Each world also has a small game in the Play section. Click the photo again to turn it back.
 
@@ -48,7 +48,7 @@ Play the games of any six worlds and a second character joins in each one, with 
 | Sword Art Online | Wren | Prism | Lysa |
 | Naruto | Kite | Gale | Aoi |
 | Dragon Ball | Tumble | Comet | Koru |
-| Fourfold | Juniper | Quarta | Nana Clay |
+| Avatar: The Last Airbender | Juniper | Quarta | Nana Clay |
 
 You can link straight to a world by adding `?theme=` and one of `titan`, `note`, `gate`, `sword`, `ninja`, `saiyan` or `element`. The hidden one has a link too, but it only works once you have opened it.
 
@@ -114,7 +114,7 @@ I planned it with [Spec Kit](https://github.com/github/spec-kit). The spec, plan
 
 ## Credits
 
-This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball and One Piece belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The other versions of my photo were made from it with an AI image model (Higgsfield). The fonts come from Google Fonts under the SIL Open Font License.
+This is a personal fan project and makes no money. Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball, Avatar: The Last Airbender and One Piece belong to their creators and publishers. The drawings and sounds here were made for this site and are not taken from the shows. The other versions of my photo were made from it with an AI image model (Higgsfield). The fonts come from Google Fonts under the SIL Open Font License.
 
 ## Author
 

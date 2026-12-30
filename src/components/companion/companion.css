@@ -724,7 +724,7 @@
 [data-theme="pirate"] .buddy-root[data-cast="second"]:is([data-pose="walk"], [data-pose="run"]) .buddy-arm-f { animation: none; transform: rotate(-48deg); }
 @keyframes buddy-swagger { from { transform: rotate(-13deg); } to { transform: rotate(14deg); } }
 
-/* Fourfold: four elements circle Juniper, and Nana Clay raises her pots. */
+/* Avatar: four elements circle Juniper, and Nana Clay raises her pots. */
 [data-theme="element"] .buddy-root { --skill: 1.7s; }
 .buddy-orbit { transform-origin: 50px 58px; }
 .buddy-root[data-pose="special"] .buddy-orbit { animation: buddy-orbit 1.7s ease-in-out both; }

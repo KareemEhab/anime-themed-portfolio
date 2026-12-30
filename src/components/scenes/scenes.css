@@ -163,7 +163,7 @@ html:is([data-paused], [data-calm]) .layer [class*="-an-"] { animation-play-stat
   .pirate-king { transform: translate(180px, 300px) scale(0.6); }
 }
 
-/* Fourfold */
+/* Avatar */
 .element-an-drift { animation: element-drift 46s ease-in-out infinite alternate; }
 .element-an-float { animation: element-float 7s ease-in-out infinite alternate; }
 .element-an-smoke { animation: element-smoke 9s ease-in-out infinite alternate; }

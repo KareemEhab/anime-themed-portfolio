@@ -160,9 +160,9 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
   element: {
     id: "element",
-    series: "Fourfold",
-    short: "Fourfold",
-    kanji: "四つの力",
+    series: "Avatar: The Last Airbender",
+    short: "Avatar",
+    kanji: "伝説の少年",
     bar: "#d7ebe0",
     swatch: ["#d7ebe0", "#1f6a5a", "#e2683a"],
     hero: "Wind, water, stone and fire, plus one engineer to keep them in balance.",

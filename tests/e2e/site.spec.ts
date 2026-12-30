@@ -8,7 +8,7 @@ const worlds = {
   sword: "Sword Art Online",
   ninja: "Naruto",
   saiyan: "Dragon Ball",
-  element: "Fourfold",
+  element: "Avatar: The Last Airbender",
 } as const;
 const ALL_FORMS = "titan,note,gate,sword,ninja,saiyan";
 const theme = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme);

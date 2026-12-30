@@ -148,7 +148,7 @@ export function Footer() {
       <p>
         This is a personal fan project. Every drawing and sound was made for this site, and the
         other versions of my photo were made with AI. Attack on Titan, Death Note,
-        Steins;Gate, Sword Art Online, Naruto, Dragon Ball and One Piece belong to their creators and publishers.
+        Steins;Gate, Sword Art Online, Naruto, Dragon Ball, Avatar: The Last Airbender and One Piece belong to their creators and publishers.
       </p>
     </footer>
   );

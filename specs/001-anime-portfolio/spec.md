@@ -87,7 +87,7 @@ Search engines and link previews show the right name, description and image.
 
 ### Functional Requirements
 - **FR-001**: The site MUST show Kareem's introduction, experience, projects, skills, education and contact details in server-rendered HTML.
-- **FR-002**: Visitors MUST be able to switch between seven open themes: Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball and Fourfold, an original world about the four elements.
+- **FR-002**: Visitors MUST be able to switch between seven open themes: Attack on Titan, Death Note, Steins;Gate, Sword Art Online, Naruto, Dragon Ball and Avatar: The Last Airbender, a world about the four elements.
 - **FR-003**: Each theme MUST have its own colours, fonts, hero scene, panel style, cursor, click effect, ambient effect, sounds, companion, photo effect, toy and transition.
 - **FR-004**: The theme choice MUST be remembered, applied before first paint and shareable by link.
 - **FR-005**: The companion MUST respond to scrolling, hovering, clicking, dragging, throwing and the keyboard, and MUST be hideable.
